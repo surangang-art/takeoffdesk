@@ -135,60 +135,158 @@ tfoot td{font-weight:700;border-bottom:0}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 @media(max-width:1100px){main{grid-template-columns:230px minmax(0,1fr)}#right{position:absolute;right:0;top:0;bottom:0;width:min(330px,92vw);z-index:20;box-shadow:-10px 0 30px rgba(0,0,0,.18);display:none}body.showR #right{display:block}.only-narrow.r{display:inline-flex}}
 @media(max-width:720px){.banner{max-width:calc(100% - 24px);bottom:70px}main{grid-template-columns:minmax(0,1fr)}#left{position:absolute;left:0;top:0;bottom:0;width:min(280px,88vw);z-index:20;box-shadow:10px 0 30px rgba(0,0,0,.18);display:none}body.showL #left{display:block}.only-narrow.l{display:inline-flex}.tools .b kbd,.lbl{display:none}}
+
+/* ---- ribbon layout ---- */
+:root{--rb1:#f7f9fc;--rb2:#e1e8f2;--rbl:#b9c6d8;--cap:#5a6a83;--tabbg:#d9e3f0;--tree:#ffffff;--sel:#cde1ff;--accon1:#ffdca8;--accon2:#f6b45c;--link:#1d5bd6;--hov:rgba(255,255,255,.7)}
+:root[data-ui=dark]{--rb1:#25282d;--rb2:#1c1e22;--rbl:#363a41;--cap:#9097a1;--tabbg:#141618;--tree:#1a1c1f;--sel:#2a3f5e;--accon1:#6b4a1d;--accon2:#563a12;--link:#8fb8ff;--hov:rgba(255,255,255,.07)}
+:root[data-ui=blue]{--rb1:#17325f;--rb2:#10244b;--rbl:#2b4b82;--cap:#aabfe2;--tabbg:#0a1833;--tree:#0f2246;--sel:#24497f;--accon1:#2d5ea8;--accon2:#214b8c;--link:#9cc6ff;--hov:rgba(255,255,255,.08)}
+:root[data-ui=gray]{--rb1:#eef0f2;--rb2:#d5d8dc;--rbl:#a8adb4;--cap:#54585e;--tabbg:#c6cad0;--tree:#f5f6f7;--sel:#c8d8ee;--accon1:#ffdca8;--accon2:#efac54;--link:#1d5bd6;--hov:rgba(255,255,255,.6)}
+body{grid-template-rows:auto minmax(0,1fr) auto}
+.rb{background:var(--tabbg)}
+.tabs{display:flex;align-items:flex-end;gap:4px;padding:5px 8px 0;flex-wrap:wrap}
+.appbtn{display:flex;align-items:center;gap:7px;font-weight:800;font-size:15px;padding:0 10px 7px 2px;white-space:nowrap}
+.appbtn i{width:16px;height:16px;border-radius:4px;background:var(--acc);box-shadow:inset 0 -5px 0 rgba(0,0,0,.18)}
+.tablist{display:flex;gap:2px}
+.tab{border:1px solid transparent;border-bottom:0;background:none;padding:0 15px;border-radius:6px 6px 0 0;font-weight:600;font-size:14px;color:var(--ink);cursor:pointer;height:32px}
+.tab:hover{background:var(--hov)}.tab.on{background:var(--rb1);border-color:var(--rbl);margin-bottom:-1px;position:relative}
+.qs,.tb2{height:28px;border:1px solid var(--rbl);border-radius:5px;background:var(--btn);font-size:13px;color:var(--ink);margin-bottom:4px}
+.qs{width:170px;padding:0 8px;margin-left:12px}.tb2{padding:0 12px;cursor:pointer}
+.title{margin:0 0 9px auto;color:var(--mute);font-size:13px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
+.ribbon{display:flex;background:linear-gradient(var(--rb1),var(--rb2));border-top:1px solid var(--rbl);border-bottom:1px solid var(--rbl);padding:4px 4px 0;overflow-x:auto;scrollbar-width:thin}
+.ribbon[hidden]{display:none}
+.grp{display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--rbl);padding:0 3px;flex:none}
+.grp .btns{display:flex;gap:1px;align-items:flex-start}
+.cap{font-size:12px;color:var(--cap);text-align:center;padding:2px 0 3px}
+.rbtn{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:46px;height:68px;padding:5px 3px 3px;border:1px solid transparent;border-radius:5px;background:none;cursor:pointer;font-size:12px;line-height:1.12;color:var(--ink);text-align:center;white-space:nowrap}
+.rbtn svg{width:28px;height:28px;flex:none}
+.rbtn:hover{background:var(--hov);border-color:var(--rbl)}.rbtn.on{background:var(--sel);border-color:var(--acc)}
+.rbtn:disabled{opacity:.38;cursor:default}.rbtn:disabled:hover{background:none;border-color:transparent}
+.rfield{display:grid;gap:4px;font-size:12px;color:var(--cap);padding:6px 6px 0;min-width:130px;align-content:start}
+.rfield select,.rfield input{height:30px;border:1px solid var(--rbl);border-radius:5px;background:var(--btn);font-size:13px;color:var(--ink);padding:0 6px}
+.rfield .inl{display:flex;align-items:center;gap:5px;color:var(--ink)}.rfield .inl input{width:64px}
+main{grid-template-columns:var(--lw,300px) minmax(0,1fr) var(--rw,330px)}
+body.lcol{--lw:0px}body.rcol{--rw:30px}
+#left{grid-column:1;grid-row:1}#stage{grid-column:2;grid-row:1}#right{grid-column:3;grid-row:1}
+#left{display:flex;flex-direction:column;background:var(--tree);overflow:hidden;border-right:1px solid var(--rbl)}
+body.lcol #left{display:none}
+.rph{position:sticky;top:0;z-index:3}
+.lph,.rph{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 6px 6px 10px;font-size:15px;border-bottom:1px solid var(--rbl);background:linear-gradient(var(--rb1),var(--rb2));flex:none}
+.colbtn{border:0;background:none;font-size:17px;cursor:pointer;color:var(--mute);width:32px;height:28px;border-radius:5px}.colbtn:hover{background:var(--hov)}
+.lp{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}.lp[hidden]{display:none}
+.ltool{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:5px 6px;border-bottom:1px solid var(--line)}
+.pgc{margin-left:auto;font-size:12px;padding-right:4px}
+.ib{width:32px;height:30px;border:1px solid transparent;background:none;border-radius:5px;cursor:pointer;display:grid;place-items:center;padding:0;flex:none}.ib:hover{border-color:var(--rbl);background:var(--btn)}.ib svg{width:20px;height:20px}
+.lsearch{display:flex;align-items:center;gap:6px;padding:6px 6px 4px 10px;font-size:13px}.lsearch input{flex:1;height:28px;border:1px solid var(--rbl);border-radius:4px;background:var(--btn);padding:0 6px;font-size:13px;color:var(--ink)}
+.tree{padding:2px 4px 10px;font-size:13.5px}
+.tn{display:grid;align-items:center;gap:5px;padding:1px 4px;border-radius:4px;cursor:pointer;min-height:27px;border:1px solid transparent}
+.tn:hover{background:var(--btn)}.tn.sel{background:var(--sel);border-color:var(--rbl)}
+.tn .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgnode{grid-template-columns:16px 16px minmax(0,1fr) auto}
+.pgnode.cur .nm{color:var(--link);font-weight:700;font-size:14.5px}
+.pgnode .sc,.pg .sc{font-size:11.5px;padding:1px 6px;border-radius:4px;background:var(--okbg);color:var(--okfg);white-space:nowrap}
+.pgnode .sc.no{background:var(--nobg);color:var(--accd)}
+.itnode{grid-template-columns:16px 16px minmax(0,1fr) auto 14px 24px}
+.tw{width:15px;height:15px;border:1px solid var(--rbl);background:var(--btn);border-radius:2px;font:600 11px/11px var(--f);padding:0;cursor:pointer;color:var(--ink)}
+.ti{display:grid;place-items:center}.ti svg{width:16px;height:16px;display:block}
+.itnode .q{color:var(--link);font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.itnode .sw{width:14px;height:14px;border-radius:2px}
+.bulb{width:24px;height:24px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}.bulb svg{width:15px;height:15px}.bulb.off{opacity:.28;filter:grayscale(1)}
+.nt{grid-template-columns:18px minmax(0,1fr) auto}.nt .q{font-size:12px;color:var(--mute)}
+.acc{display:grid;border-top:1px solid var(--rbl);flex:none}
+.acc button{display:flex;align-items:center;gap:8px;text-align:left;padding:0 10px;border:0;border-bottom:1px solid var(--rbl);background:linear-gradient(var(--rb1),var(--rb2));font-weight:700;font-size:13.5px;cursor:pointer;color:var(--ink);min-height:34px}
+.acc button svg{width:17px;height:17px}.acc button.on{background:linear-gradient(var(--accon1),var(--accon2))}
+#right{display:flex;flex-direction:column;overflow:auto;background:var(--panel);border-left:1px solid var(--rbl)}
+#rstrip{display:none}
+body.rcol #right{overflow:hidden}body.rcol #right>*{display:none}
+body.rcol #right>#rstrip{display:flex;flex:1;align-items:center;justify-content:center;border:0;background:linear-gradient(90deg,var(--rb1),var(--rb2));cursor:pointer;padding:0;color:var(--ink)}
+#rstrip span{writing-mode:vertical-rl;font-weight:700;font-size:14px;letter-spacing:.01em}
+#tplList{display:grid;gap:3px}
+.tplr{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:7px;align-items:center;text-align:left;border:1px solid transparent;background:none;border-radius:6px;padding:6px;cursor:pointer;color:var(--ink);font-size:13.5px}
+.tplr:hover{border-color:var(--rbl);background:var(--btn)}.tplr small{color:var(--mute);font-size:12px}
+.grp2{font-size:12px;font-weight:700;color:var(--mute);margin:8px 6px 2px}
+.edgebtn{position:absolute;left:0;top:10px;z-index:5;width:22px;height:44px;border:1px solid var(--rbl);border-left:0;border-radius:0 6px 6px 0;background:var(--rb1);cursor:pointer;color:var(--mute);display:none}
+body.lcol .edgebtn{display:block}
+footer.sb{display:flex;align-items:stretch;gap:0;padding:0;min-height:27px;font-size:12.5px;background:linear-gradient(var(--rb1),var(--rb2));border-top:1px solid var(--rbl);color:var(--ink);flex-wrap:nowrap;overflow:hidden}
+footer.sb>*{display:flex;align-items:center;padding:0 10px;border-right:1px solid var(--rbl);white-space:nowrap;flex:none}
+#sbScale{min-width:150px}#sbScale.warn{color:var(--accd);font-weight:600}
+footer.sb .pos{min-width:150px}
+.sbt{border:0;border-right:1px solid var(--rbl);background:none;cursor:pointer;font-size:12.5px;color:var(--mute);font-family:var(--f)}
+.sbt.on{color:var(--ink);background:var(--sel);font-weight:700}
+footer.sb #hint{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--mute);display:block;line-height:27px}
+#sbPath{max-width:30vw;overflow:hidden;text-overflow:ellipsis;display:block;line-height:27px;color:var(--mute)}
+#props .sec,#right .sec{padding:12px}
+@media(max-width:1100px){main{grid-template-columns:var(--lw,280px) minmax(0,1fr)}#right{position:absolute;right:0;top:0;bottom:0;width:min(340px,92vw);z-index:20;box-shadow:-10px 0 30px rgba(0,0,0,.2);display:none}body.showR #right{display:flex}#sbPath{display:none}}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}#stage{grid-column:1}#left{position:absolute;left:0;top:0;bottom:0;width:min(300px,88vw);z-index:20;display:none;box-shadow:10px 0 30px rgba(0,0,0,.2)}body.showL #left{display:flex}.title,.qs{display:none}footer.sb #hint{display:none}}
 </style>
 </head>
 <body>
-<header class="tb">
-  <div class="brand"><i></i>TakeoffDesk</div>
-  <button class="b only-narrow l" id="tL" title="Pages and items">Items</button>
-  <button class="b" id="bOpen" title="Open PDF, TIF, PNG, JPG or a saved project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg><span class="lbl">Open</span></button>
-  <button class="b" id="bSave" title="Save project (.json) with drawings and takeoff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg><span class="lbl">Save</span></button>
-  <button class="b" id="bXlsx" title="Export takeoff to Excel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l8 8M16 8l-8 8"/></svg><span class="lbl">Excel</span></button>
-  <div class="sep"></div>
-  <div class="tools" id="tools"></div>
-  <div class="sep"></div>
-  <button class="b tog on" id="bSnap" title="Endpoint snap (S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="10" height="10"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span class="lbl">Snap</span></button>
-  <button class="b tog" id="bNear" title="Also snap onto lines (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20L21 4"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span class="lbl">On line</span></button>
-  <button class="b" id="bScale" title="Set page scale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15h18v5H3zM7 15v-3M11 15v-2M15 15v-3M19 15v-2"/></svg><span id="scaleLbl">No scale</span></button>
-  <select class="b" id="units" title="Units" aria-label="Units"><option value="metric">Metric (m)</option><option value="imperial">Imperial (ft)</option><option value="ftin">Imperial (ft-in)</option></select>
-  <div class="grow"></div>
-  <button class="b" id="bUndo" title="Undo (Ctrl/⌘+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/></svg></button>
-  <button class="b" id="bRedo" title="Redo (Ctrl/⌘+Shift+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 000 10h3"/></svg></button>
-  <button class="b only-narrow r" id="tR" title="Properties and summary">Summary</button>
-  <input type="file" id="fi" multiple accept=".pdf,.tif,.tiff,.png,.jpg,.jpeg,.webp,.json" hidden>
+<header class="rb">
+  <div class="tabs">
+    <div class="appbtn"><i></i>TakeoffDesk</div>
+    <button class="b only-narrow l" id="tL" title="Pages and takeoff">Pages</button>
+    <div class="tablist" role="tablist"><button class="tab on" data-tab="home" role="tab">Home</button><button class="tab" data-tab="page" role="tab">Page</button><button class="tab" data-tab="view" role="tab">View</button></div>
+    <input id="qsearch" class="qs" type="search" placeholder="Search items" aria-label="Search takeoff items">
+    <button class="tb2" id="bUndo" title="Undo (Ctrl/⌘+Z)">Undo</button><button class="tb2" id="bRedo" title="Redo (Ctrl/⌘+Shift+Z)">Redo</button>
+    <span class="title" id="title">TakeoffDesk</span>
+    <button class="b only-narrow r" id="tR" title="Templates, parts and inputs">Inputs</button>
+  </div>
+  <div class="ribbon" data-panel="home">
+    <div class="grp"><div class="btns"><button class="rbtn" id="bNew" data-ic="new" title="New takeoff"><span>New</span></button><button class="rbtn" id="bOpen" data-ic="open" title="Open drawings or a project (Ctrl/⌘+O)"><span>Open</span></button><button class="rbtn" id="bSave" data-ic="save" title="Save project (Ctrl/⌘+S)"><span>Save</span></button><button class="rbtn" id="bXlsx" data-ic="excel" title="Export to Excel"><span>Excel</span></button></div><div class="cap">Job</div></div>
+    <div class="grp"><div class="btns"><button class="rbtn" id="bBack" data-ic="back" title="Previous page viewed"><span>Back</span></button><button class="rbtn" id="bFwd" data-ic="fwd" title="Next page viewed"><span>Fwd</span></button></div><div class="cap">Navigate</div></div>
+    <div class="grp"><div class="btns"><button class="rbtn" data-tool="select" data-ic="select" title="Select and edit (V)"><span>Select</span></button><button class="rbtn" id="bFit" data-ic="fit" title="Fit page (F)"><span>Fit<br>Page</span></button><button class="rbtn" id="bZin" data-ic="zin" title="Zoom in (+)"><span>Zoom<br>In</span></button><button class="rbtn" id="bZout" data-ic="zout" title="Zoom out (−)"><span>Zoom<br>Out</span></button><button class="rbtn" data-tool="pan" data-ic="pan" title="Pan (H, or hold Space)"><span>Pan</span></button></div><div class="cap">Zoom / Pan</div></div>
+    <div class="grp"><div class="btns"><button class="rbtn" id="bScale" data-ic="scale" title="Set page scale"><span>Scale</span></button><button class="rbtn" data-tool="calib" data-ic="dimension" title="Calibrate scale from a dimension (K)"><span>Dimension</span></button><button class="rbtn" data-tool="measure" data-ic="measure" title="Measure, not saved (M)"><span>Measure</span></button></div><div class="cap">Measure</div></div>
+    <div class="grp"><div class="btns"><button class="rbtn" data-tool="area" data-ic="area" title="Area (A)"><span>Area</span></button><button class="rbtn" data-tool="rect" data-ic="rect" title="Rectangle area (R)"><span>Rect</span></button><button class="rbtn" data-tool="linear" data-ic="linear" title="Linear (L)"><span>Linear</span></button><button class="rbtn" data-tool="count" data-ic="count" title="Count (C)"><span>Count</span></button><button class="rbtn" data-tool="cut" data-ic="cut" title="Cut-out from the selected area (X)"><span>Cut-out</span></button><button class="rbtn" id="bTpl" data-ic="template" title="New item from a template"><span>Template</span></button></div><div class="cap">Takeoff</div></div>
+    <div class="grp"><div class="btns"><button class="rbtn" data-tool="note" data-ic="note" title="Text note (T)"><span>Note</span></button><button class="rbtn" data-tool="arrow" data-ic="arrow" title="Arrow with callout text (W)"><span>Arrow</span></button><button class="rbtn" data-tool="box" data-ic="highlight" title="Highlighter (B)"><span>Highlight</span></button><button class="rbtn" data-tool="cloud" data-ic="cloud" title="Revision cloud (U)"><span>Cloud</span></button><button class="rbtn" id="bImg" data-ic="image" title="Save this page with markups as an image"><span>Image</span></button></div><div class="cap">Annotations</div></div>
+  </div>
+  <div class="ribbon" data-panel="page" hidden>
+    <div class="grp"><div class="btns"><button class="rbtn" id="bPrev" data-ic="prev" title="Previous page (PageUp)"><span>Previous</span></button><button class="rbtn" id="bNext" data-ic="next" title="Next page (PageDown)"><span>Next</span></button><button class="rbtn" id="bRot" data-ic="rotate" title="Rotate page 90° clockwise"><span>Rotate</span></button><button class="rbtn" id="bRename" data-ic="rename" title="Rename page"><span>Rename</span></button><button class="rbtn" id="bScale2" data-ic="scale" title="Set page scale"><span>Page<br>Scale</span></button></div><div class="cap">Page</div></div>
+    <div class="grp"><div class="btns"><button class="rbtn" id="bXlsx3" data-ic="excel" title="Export to Excel"><span>Excel</span></button><button class="rbtn" id="bCsv2" data-ic="csv" title="Export to CSV"><span>CSV</span></button><button class="rbtn" id="bImg2" data-ic="image" title="Save this page with markups as an image"><span>Image</span></button></div><div class="cap">Export</div></div>
+  </div>
+  <div class="ribbon" data-panel="view" hidden>
+    <div class="grp"><div class="btns"><label class="rfield">Theme<select id="ui" aria-label="Colour theme"><option value="system">Auto</option><option value="light">Light</option><option value="dark">Dark</option><option value="blue">Blue</option><option value="gray">Gray</option></select></label><label class="rfield">Units<select id="units" aria-label="Units"><option value="metric">Metric (m)</option><option value="imperial">Imperial (ft)</option><option value="ftin">Imperial (ft-in)</option></select></label></div><div class="cap">Display</div></div>
+    <div class="grp"><div class="btns"><button class="rbtn on" id="bLabels" data-ic="labels" title="Show quantities on the drawing"><span>Labels</span></button><label class="rfield">Mouse wheel<select id="wheel"><option value="zoom">Zooms</option><option value="trackpad">Pans (trackpad)</option></select></label><label class="rfield" title="Ignore drawing lines shorter than this on paper (hatching, text outlines)">Snap: skip lines under<span class="inl"><input id="hatch" type="number" min="0" step="0.5" value="1"> mm</span></label></div><div class="cap">Options</div></div>
+  </div>
 </header>
 <main>
   <aside id="left">
-    <div class="sec"><h2><span>Pages <span id="pgCount"></span></span><button class="b sm" id="bRot" title="Rotate the current page 90° clockwise">Rotate page</button></h2><div id="pages"></div></div>
-    <div class="sec"><h2>Takeoff</h2>
-      <div class="addrow"><button class="b" data-new="area">+ Area</button><button class="b" data-new="linear">+ Linear</button><button class="b" data-new="count">+ Count</button></div>
-      <div class="addrow"><button class="b" id="bTpl">+ From template</button></div>
-      <div id="items"></div>
-    </div>
+    <div class="lph"><b id="lpTitle">Pages, Bookmarks</b><button class="colbtn" id="lpCol" title="Hide panel" aria-label="Hide left panel">«</button></div>
+    <section class="lp" data-lp="pages">
+      <div class="ltool"><button class="ib" id="bOpen2" data-ic="open" title="Open drawings"></button><button class="ib" data-new="area" data-ic="area" title="New area item"></button><button class="ib" data-new="linear" data-ic="linear" title="New linear item"></button><button class="ib" data-new="count" data-ic="count" title="New count item"></button><button class="ib" id="bTpl2" data-ic="template" title="New item from a template"></button><button class="ib" id="bDelItem" data-ic="delete" title="Delete selected item"></button><button class="ib" id="bRot2" data-ic="rotate" title="Rotate current page"></button><span id="pgCount" class="mute pgc"></span></div>
+      <div class="lsearch"><span>Search:</span><input id="lsearch" type="search" aria-label="Search pages and items"><button class="ib" id="lsx" data-ic="clear" title="Clear search"></button></div>
+      <div id="pages" class="tree"></div>
+    </section>
+    <section class="lp" data-lp="summary" hidden>
+      <div class="sec"><h2><span>Takeoff summary <span id="sumNote"></span></span><select id="scope" class="mini" aria-label="Summary scope"><option value="all">All pages</option><option value="page">This page</option></select></h2>
+      <div id="summary"></div>
+      <div class="exp"><button class="b" id="bXlsx2">Excel (.xlsx)</button><button class="b" id="bCsv">CSV</button><button class="b" id="bPng">Page image</button><button class="b" id="bCopy">Copy table</button></div></div>
+    </section>
+    <section class="lp" data-lp="notes" hidden><div id="notesList" class="tree"></div></section>
+    <nav class="acc"><button class="on" data-acc="pages"><span data-ic="pages"></span>Pages, Bookmarks</button><button data-acc="summary"><span data-ic="summary"></span>Takeoff Summary</button><button data-acc="notes"><span data-ic="note"></span>Notes</button></nav>
   </aside>
   <section id="stage">
     <canvas id="cv" tabindex="0" aria-label="Drawing sheet"></canvas>
+    <button class="edgebtn" id="lpExp" title="Show Pages, Bookmarks" aria-label="Show left panel">»</button>
     <div id="banner"></div>
     <div id="emptyStage"></div>
     <div class="zoomctl"><button class="b" id="zOut" title="Zoom out (−)" aria-label="Zoom out">−</button><button class="b" id="zl" title="Fit page (F)">100%</button><button class="b" id="zIn" title="Zoom in (+)" aria-label="Zoom in">+</button></div>
   </section>
   <aside id="right">
+    <div class="rph"><b>Templates, Parts, Inputs</b><button class="colbtn" id="rpCol" title="Hide panel" aria-label="Hide right panel">»</button></div>
     <div class="sec" id="props"></div>
-    <div class="sec"><h2><span>Summary <span id="sumNote"></span></span><select id="scope" class="mini" aria-label="Summary scope"><option value="all">All pages</option><option value="page">This page</option></select></h2>
-      <div id="summary"></div>
-      <div class="exp">
-        <button class="b" id="bXlsx2">Excel (.xlsx)</button><button class="b" id="bCsv">CSV</button><button class="b" id="bPng">Page image</button><button class="b" id="bCopy">Copy table</button>
-      </div>
-    </div>
+    <div class="sec"><h2>Templates <span>click to add</span></h2><div id="tplList"></div></div>
+    <button id="rstrip" title="Show Templates, Parts, Inputs"><span>Templates, Parts, Inputs</span></button>
   </aside>
 </main>
-<footer>
+<footer class="sb">
+  <span id="sbScale">Not scaled</span>
+  <span class="pos"><b id="pos">—</b></span>
+  <button class="sbt on" id="bSnap" title="Endpoint snap (S)">Snap</button>
+  <button class="sbt" id="bOrtho" title="Straight horizontal / vertical lines (O, or hold Shift)">Ortho</button>
+  <button class="sbt" id="bNear" title="Also snap onto lines (N)">On line</button>
   <span id="hint"></span>
-  <span>Cursor <b id="pos">—</b></span>
-  <label title="Ignore drawing lines shorter than this on paper (hatching, text outlines)">Skip lines &lt; <input id="hatch" type="number" min="0" step="0.5" value="1"> mm</label>
-  <label title="Interface colours">Theme <select id="ui" aria-label="Colour theme"><option value="system">Auto</option><option value="light">Light</option><option value="dark">Dark</option><option value="blue">Blue</option><option value="gray">Gray</option></select></label>
-  <label title="What the mouse wheel does">Wheel <select id="wheel"><option value="zoom">zooms</option><option value="trackpad">pans (trackpad)</option></select></label>
+  <span id="sbPath"></span>
 </footer>
+<input type="file" id="fi" multiple accept=".pdf,.tif,.tiff,.png,.jpg,.jpeg,.webp,.json" hidden>
 <div id="toast" role="status"></div>
 <datalist id="groups"></datalist>
 
@@ -441,6 +539,10 @@ function paint(){
  ctx.beginPath();ctx.rect(0,0,pg.w,pg.h);ctx.clip();
  drawSheet(ctx,pg);
  ctx.restore();
+ {const a=toS([0,0],v),b=toS([pg.w,pg.h],v),cs=getComputedStyle(document.documentElement);ctx.font='500 12px Archivo,system-ui,sans-serif';ctx.fillStyle=cs.getPropertyValue('--mute').trim()||'#666';
+  const iw=pg.w/(pg.dpi||72),ih=pg.h/(pg.dpi||72),size=pg.kind==='img'&&!pg.dpi?pg.w+' × '+pg.h+' px':S.units==='metric'?fmt(iw*25.4,0)+' × '+fmt(ih*25.4,0)+' mm':fmt(iw,2)+' × '+fmt(ih,2)+' in';
+  if(a[1]>20){ctx.textBaseline='bottom';ctx.textAlign='left';ctx.fillText(pg.scale?'Scaled '+(pg.slabel||''):'Not scaled',Math.max(6,a[0]),a[1]-5);ctx.textAlign='center';ctx.fillText(size,(a[0]+b[0])/2,a[1]-5)}
+  if(b[1]<H-20){const it=selItem();ctx.textBaseline='top';ctx.textAlign='center';ctx.fillText('Measurement type: '+(it?it.name:'<not assigned>'),(a[0]+b[0])/2,b[1]+6)}}
  drawItems(ctx,pg,v,false);drawNotes(ctx,pg,v,false);drawPreview(ctx,v);drawCursor(ctx,v,W,H);
 }
 function drawSheet(c,pg){
@@ -505,7 +607,7 @@ function updMouse(e){
  const t=S.tool,wantSnap=DRAWT.has(t)||(drag&&drag.vi!=null);
  M.snap=wantSnap?findSnap(M.b):null;let p=M.snap?M.snap.p:M.b;
  const last=drag&&drag.vi!=null?null:D.pts[D.pts.length-1];
- if(M.shift&&last&&!D.done){const dx=M.b[0]-last[0],dy=M.b[1]-last[1];p=Math.abs(dx)>=Math.abs(dy)?[(M.snap?M.snap.p[0]:M.b[0]),last[1]]:[last[0],(M.snap?M.snap.p[1]:M.b[1])]}
+ if((M.shift||S.ortho)&&last&&!D.done){const dx=M.b[0]-last[0],dy=M.b[1]-last[1];p=Math.abs(dx)>=Math.abs(dy)?[(M.snap?M.snap.p[0]:M.b[0]),last[1]]:[last[0],(M.snap?M.snap.p[1]:M.b[1])]}
  M.eff=[p[0],p[1]];
  const pg=S.cur;if(pg){const k=pg.scale;$('#pos').textContent=k?fmt(Lc(M.eff[0]*k))+', '+fmt(Lc(M.eff[1]*k))+' '+u().len:fmt(M.eff[0]/pg.dpi*25.4,1)+', '+fmt(M.eff[1]/pg.dpi*25.4,1)+' mm'}
 }
@@ -607,6 +709,7 @@ addEventListener('keydown',e=>{
  if(e.key==='Backspace'||e.key==='Delete'){e.preventDefault();if(D.pts.length){D.pts.pop();draw();return}if(S.selNote){commit();S.notes=S.notes.filter(n=>n.id!==S.selNote);S.selNote=null;changed();toast('Markup deleted');return}const s=getSelShape();if(s){commit();s.it.shapes.splice(S.selShape.i,1);S.selShape=null;changed();toast('Shape deleted')}return}
  if(e.key==='Shift'){M.shift=true;return}
  if(k==='s'){toggleSnap();return}
+ if(k==='o'){toggleOrtho();return}
  if(k==='n'){S.nearOn=!S.nearOn;renderTools();return}
  if(k==='f'){fit();return}
  if(e.key==='+'||e.key==='='){zoomAt(cv.clientWidth/2,cv.clientHeight/2,1.25);return}
@@ -629,10 +732,10 @@ const HINT={select:'Click a takeoff to select · drag its corners to edit · dra
  linear:'Click along the run · double-click, right-click or Enter to finish · hold Shift for straight lines',count:'Click each item to count it',
  cut:'Draw the opening inside the selected area — it is deducted',measure:'Click points to measure · Enter to finish · nothing is saved',calib:'Click both ends of a dimension you know (endpoint snap helps), then type its real length'};
 function renderTools(){
- $('#tools').innerHTML=TOOLS.map(([id,t,k])=>(id==='note'||id==='measure'?'<span class="tsep"></span>':'')+`<button class="b${S.tool===id?' on':''}" data-tool="${id}" title="${t} (${k})" aria-label="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${IC[id]}</svg><kbd>${k}</kbd></button>`).join('');
+ document.querySelectorAll('.rbtn[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===S.tool));const bo=$('#bOrtho');if(bo)bo.classList.toggle('on',!!S.ortho);const bl=$('#bLabels');if(bl)bl.classList.toggle('on',!!S.labels);
  $('#bSnap').classList.toggle('on',S.snapOn);$('#bNear').classList.toggle('on',S.nearOn);
 }
-$('#tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b)setTool(b.dataset.tool)});
+document.addEventListener('click',e=>{const b=e.target.closest('.rbtn[data-tool]');if(b)setTool(b.dataset.tool)});
 function toggleSnap(){S.snapOn=!S.snapOn;lastSnap=null;renderTools();renderStatus();toast('Snap '+(S.snapOn?'on':'off'))}
 $('#bSnap').onclick=toggleSnap;
 $('#bNear').onclick=()=>{S.nearOn=!S.nearOn;renderTools()};
@@ -646,24 +749,33 @@ $('#tL').onclick=()=>document.body.classList.toggle('showL');$('#tR').onclick=()
 
 /* ---------- UI panels ---------- */
 const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const TICON={area:'<svg viewBox="0 0 16 16"><path d="M2 5.5l6-3.5 6 3.5-2 8.5H4z" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',linear:'<svg viewBox="0 0 16 16"><path d="M2 13.5V4h6v6h6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',count:'<svg viewBox="0 0 16 16"><circle cx="4.5" cy="5" r="2.6" fill="currentColor"/><circle cx="11.5" cy="5.5" r="2.6" fill="currentColor"/><circle cx="7.5" cy="12" r="2.6" fill="currentColor"/></svg>'};
+const PGI='<svg viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z" fill="#fff" stroke="#d23b2a" stroke-width="1.3" stroke-linejoin="round"/><path d="M5.5 8.5h5M5.5 11.5h3.5" stroke="#d23b2a" stroke-width="1.2"/></svg>';
+const BULB='<svg viewBox="0 0 16 16"><path d="M8 1.3a4.6 4.6 0 00-2.7 8.4V12h5.4V9.7A4.6 4.6 0 008 1.3z" fill="#ffe36b" stroke="#a28a2c" stroke-width="1"/><path d="M6 13.5h4M6.6 15h2.8" stroke="#a28a2c" stroke-width="1.2"/></svg>';
+S.open=new Set();
 function renderPages(){
- $('#pgCount').textContent=S.pages.length?S.pages.length:'';
- $('#pages').innerHTML=S.pages.length?S.pages.map((p,i)=>`<button class="pg${p===S.cur?' sel':''}" data-pg="${i}" title="Double-click to rename"><span class="pn">${i+1}</span><span class="nm">${esc(p.name)}</span><span class="sc${p.scale?'':' no'}">${p.scale?esc(p.slabel||'Scaled'):'No scale'}</span></button>`).join(''):'<p class="mute pad">Open a PDF, TIF, PNG or JPG drawing.</p>';
+ $('#pgCount').textContent=S.pages.length?S.pages.length+' page'+(S.pages.length===1?'':'s'):'';
+ if(!S.pages.length){$('#pages').innerHTML='<p class="mute pad">Open a PDF, TIF, PNG or JPG drawing.</p>';return}
+ const q=(S.q||'').trim().toLowerCase();
+ $('#pages').innerHTML=S.pages.map((p,i)=>{
+  const its=S.items.filter(it=>it.shapes.some(s=>s.pg===p.id)||(p===S.cur&&!it.shapes.length));
+  const shown=q?its.filter(it=>it.name.toLowerCase().includes(q)||(it.group||'').toLowerCase().includes(q)):its;
+  if(q&&!p.name.toLowerCase().includes(q)&&!shown.length)return '';
+  const open=S.open.has(p.id)||!!q;
+  return `<div class="tn pgnode${p===S.cur?' cur':''}" data-pg="${i}" title="Double-click to rename">${its.length?`<button class="tw" data-tw="${i}" aria-label="${open?'Collapse':'Expand'} page">${open?'−':'+'}</button>`:'<span></span>'}<span class="ti">${PGI}</span><span class="nm">${esc(p.name)}</span><span class="sc${p.scale?'':' no'}">${p.scale?esc(p.slabel||'Scaled'):'No scale'}</span></div>`+
+   (open?shown.map(it=>{const qq=qty(it,p.id);return `<div class="tn itnode${it.id===S.sel?' sel':''}" data-id="${it.id}" data-on="${i}"><span></span><span class="ti" style="color:${it.color}">${TICON[it.type]}</span><span class="nm" title="${esc(it.group||'General')}">${esc(it.name)}</span><span class="q">${qq.unscaled&&!qq.main?'—':esc(fmtQ(qq))}</span><span class="sw" style="background:${it.color}"></span><button class="bulb${it.vis?'':' off'}" data-eye="${it.id}" title="Show / hide" aria-label="Show or hide ${esc(it.name)}">${BULB}</button></div>`}).join(''):'');
+ }).join('')||'<p class="mute pad">Nothing matches your search.</p>';
 }
-$('#pages').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(b){setPage(S.pages[+b.dataset.pg]);document.body.classList.remove('showL')}});
-$('#pages').addEventListener('dblclick',e=>{const b=e.target.closest('[data-pg]');if(!b)return;const p=S.pages[+b.dataset.pg];modal(`<h3>Rename page</h3><label class="fld"><span>Page name</span><input id="rn" value="${esc(p.name)}"></label>`,()=>{const v=$('#rn').value.trim();if(v){commit();p.name=v;renderPages()}})});
-function renderItems(){
- const groups=[...new Set(S.items.map(i=>i.group||'General'))];
- $('#items').innerHTML=S.items.length?groups.map(g=>`<div class="grp">${esc(g)}</div>`+S.items.filter(i=>(i.group||'General')===g).map(it=>{const q=qty(it);return `<div class="it${it.id===S.sel?' sel':''}" data-id="${it.id}"><button class="eye${it.vis?'':' off'}" data-eye="${it.id}" aria-label="Show or hide ${esc(it.name)}" title="Show / hide">${EYE}</button><span class="sw" style="background:${it.color}"></span><span class="nm">${esc(it.name)}</span><span class="q">${q.unscaled&&!q.main?'no scale':fmtQ(q)}</span></div>`}).join('')).join(''):'<p class="mute pad">No items yet. Pick a tool and click on the drawing — an item is created for you.</p>';
- $('#groups').innerHTML=groups.map(g=>`<option value="${esc(g)}">`).join('');
-}
-$('#items').addEventListener('click',e=>{
- const eye=e.target.closest('[data-eye]');if(eye){const it=S.items.find(i=>i.id===eye.dataset.eye);it.vis=!it.vis;renderItems();draw();return}
- const r=e.target.closest('[data-id]');if(!r)return;S.sel=r.dataset.id;S.selShape=null;const it=selItem();
- if(it&&S.cur&&!it.shapes.some(s=>s.pg===S.cur.id)){const sh=it.shapes[0];if(sh){const p=pageById(sh.pg);if(p)setPage(p)}}
- renderAll();
+function renderItems(){renderPages();$('#groups').innerHTML=[...new Set(S.items.map(i=>i.group||'General'))].map(g=>`<option value="${esc(g)}">`).join('')}
+$('#pages').addEventListener('click',e=>{
+ const tw=e.target.closest('[data-tw]');if(tw){const p=S.pages[+tw.dataset.tw];if(S.open.has(p.id))S.open.delete(p.id);else S.open.add(p.id);renderPages();return}
+ const eye=e.target.closest('[data-eye]');if(eye){const it=S.items.find(i=>i.id===eye.dataset.eye);if(it){it.vis=!it.vis;renderPages();draw()}return}
+ const r=e.target.closest('[data-id]');if(r){S.sel=r.dataset.id;S.selShape=null;S.selNote=null;const p=S.pages[+r.dataset.on];if(p&&p!==S.cur)setPage(p);renderAll();document.body.classList.remove('showL');return}
+ const pr=e.target.closest('[data-pg]');if(pr){const p=S.pages[+pr.dataset.pg];S.open.add(p.id);if(p!==S.cur)setPage(p);else renderPages();document.body.classList.remove('showL')}
 });
-document.querySelector('.addrow').addEventListener('click',e=>{const b=e.target.closest('[data-new]');if(!b)return;commit();const it=newItem(b.dataset.new);S.sel=it.id;S.selShape=null;setTool(b.dataset.new);renderAll();const n=$('#props .nm');if(n){n.focus();n.select()}});
+$('#pages').addEventListener('dblclick',e=>{const b=e.target.closest('[data-pg]');if(!b||e.target.closest('[data-tw]'))return;renamePage(S.pages[+b.dataset.pg])});
+function renamePage(p){if(!p)return toast('Open a drawing first');modal(`<h3>Rename page</h3><label class="fld"><span>Page name</span><input id="rn" value="${esc(p.name)}"></label>`,()=>{const v=$('#rn').value.trim();if(v){commit();p.name=v;renderPages();renderStatus()}})}
+$('#left').addEventListener('click',e=>{const b=e.target.closest('[data-new]');if(!b)return;commit();const it=newItem(b.dataset.new);S.sel=it.id;S.selShape=null;setTool(b.dataset.new);renderAll();document.body.classList.remove('rcol');const n=$('#props .nm');if(n){n.focus();n.select()}});
 function renderProps(){
  const el=$('#props'),it=selItem();
  if(!it){el.innerHTML='<div class="empty"><b>No item selected</b><p>Choose an item on the left, start from a template, or pick Area, Linear or Count and click on the drawing.</p></div>';return}
@@ -733,8 +845,10 @@ function renderSummary(){
 }
 function renderStatus(){
  const pg=S.cur;$('#hint').textContent=HINT[S.tool]||'';
- $('#scaleLbl').textContent=pg?(pg.scale?'Scale '+(pg.slabel||'set'):'Set scale'):'Scale';
- $('#bScale').classList.toggle('on',!!pg&&!pg.scale);
+ const sb=$('#sbScale');sb.textContent=pg?(pg.scale?'Scaled '+(pg.slabel||''):'Not scaled — click Scale'):'No drawing open';sb.classList.toggle('warn',!!pg&&!pg.scale);
+ const fl=pg&&S.files[pg.fileId];$('#sbPath').textContent=pg?((fl?fl.name:'Sample')+'  ›  '+pg.name):'';
+ $('#title').textContent='TakeoffDesk 1.2'+(pg?'  —  '+(fl?fl.name:pg.name):'');
+ $('#bBack').disabled=HIST.i<=0;$('#bFwd').disabled=HIST.i>=HIST.a.length-1;$('#bPrev').disabled=!pg||S.pages.indexOf(pg)<=0;$('#bNext').disabled=!pg||S.pages.indexOf(pg)>=S.pages.length-1;
  const ttl=pg&&pg.kind==='img'?'Snap works on vector PDFs; this page is a raster image':pg&&pg.snap?pg.snap.pts.length.toLocaleString()+' snap points on this page':'';
  $('#bSnap').title='Endpoint snap (S)'+(ttl?' — '+ttl:'');
 }
@@ -742,8 +856,8 @@ function renderEmpty(){
  $('#emptyStage').innerHTML=S.pages.length?'':`<div class="empty-stage"><div class="card"><h3>Open a drawing</h3><p class="mute">Drop PDF, TIF, PNG or JPG drawings here, or a saved TakeoffDesk project.</p><button class="b pri" data-open>Open drawings</button></div></div>`;
 }
 $('#emptyStage').addEventListener('click',e=>{if(e.target.closest('[data-open]'))$('#fi').click()});
-function renderAll(){renderTools();renderPages();renderItems();renderProps();renderSummary();renderStatus();renderEmpty();draw()}
-function changed(){renderItems();renderProps();renderSummary();renderPages();renderStatus();draw();autosave()}
+function renderAll(){renderTools();renderPages();renderItems();renderNotesList();renderTplList();renderProps();renderSummary();renderStatus();renderEmpty();draw()}
+function changed(){renderItems();renderNotesList();renderProps();renderSummary();renderPages();renderStatus();draw();autosave()}
 
 /* ---------- banner / toast / modal ---------- */
 let bnH={};
@@ -839,7 +953,7 @@ async function addFile(name,bytes,fid){
  S.files[fid]=file;renderPages();renderEmpty();return ids;
 }
 function setPage(pg){
- if(!pg)return;S.cur=pg;D.pts=[];D.done=false;lastSnap=null;hi=null;S.selShape=null;
+ if(!pg)return;if(!HIST.nav){HIST.a=HIST.a.slice(0,HIST.i+1);if(HIST.a[HIST.i]!==pg.id){HIST.a.push(pg.id);HIST.i=HIST.a.length-1}}HIST.nav=false;S.open.add(pg.id);S.cur=pg;D.pts=[];D.done=false;lastSnap=null;hi=null;S.selShape=null;
  renderPages();renderStatus();renderSummary();fit();
  if(pg.kind==='pdf'){ensureLow(pg);buildSnaps(pg)}
 }
@@ -998,7 +1112,7 @@ const TPL=[
 ];
 function savedTpls(){try{const a=JSON.parse(localStorage.getItem('tkd:tpl')||'[]');return Array.isArray(a)?a.filter(t=>t&&TYPE_LABEL[t.type]):[]}catch(e){return []}}
 function saveTemplate(it){const list=savedTpls().filter(x=>x.name!==it.name);list.push({name:it.name,type:it.type,group:it.group,color:it.color,props:{...it.props},parts:JSON.parse(JSON.stringify(it.parts||[])),vars:JSON.parse(JSON.stringify(it.vars||[]))});
- try{localStorage.setItem('tkd:tpl',JSON.stringify(list));toast('Saved “'+it.name+'” to My templates')}catch(e){toast('Could not save the template here')}}
+ try{localStorage.setItem('tkd:tpl',JSON.stringify(list));renderTplList();toast('Saved “'+it.name+'” to My templates')}catch(e){toast('Could not save the template here')}}
 function fromTemplate(t,saved){commit();const it=newItem(t.type,String(t.name));it.group=String(t.group||'General');if(saved&&okColor(t.color))it.color=t.color;Object.assign(it.props,t.props||{});
  it.parts=saved?JSON.parse(JSON.stringify(t.parts||[])):t.parts.map(([name,formula,unit])=>({name,formula,unit,mat:'',lab:''}));it.vars=JSON.parse(JSON.stringify(t.vars||[]));
  S.sel=it.id;S.selShape=null;setTool(t.type);renderAll();toast(it.name+' added — start drawing')}
@@ -1015,6 +1129,72 @@ function applyUI(m){S.ui=m;const r=m==='system'?(mqDark&&mqDark.matches?'dark':'
 try{const m=localStorage.getItem('tkd:ui');if(m&&[...$('#ui').options].some(o=>o.value===m))$('#ui').value=m}catch(e){}
 applyUI($('#ui').value);$('#ui').onchange=e=>applyUI(e.target.value);
 if(mqDark&&mqDark.addEventListener)mqDark.addEventListener('change',()=>{if(S.ui==='system')applyUI('system')});
+
+/* ---------- ribbon, panels, tree ---------- */
+const RIC={
+ new:'<path d="M8 3h11l6 6v20H8z" fill="#fff" stroke="#6b7a90" stroke-width="1.5" stroke-linejoin="round"/><path d="M19 3v6h6" fill="#dfe6ef" stroke="#6b7a90" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 16h9M12 20h9M12 24h6" stroke="#9aa8bb" stroke-width="1.5"/><circle cx="24" cy="25" r="5" fill="#ff8a1f"/><path d="M24 22v6M21 25h6" stroke="#fff" stroke-width="1.8"/>',
+ open:'<path d="M3 8h9l3 3h14v16H3z" fill="#e9a91f" stroke="#a8720b" stroke-width="1.2" stroke-linejoin="round"/><path d="M3 14h27l-4 13H3z" fill="#ffd25e" stroke="#a8720b" stroke-width="1.2" stroke-linejoin="round"/>',
+ save:'<rect x="4" y="4" width="24" height="24" rx="3" fill="#2f6fd6"/><rect x="9" y="4" width="14" height="9" fill="#e8eefb"/><rect x="18" y="6" width="3" height="5" fill="#2f6fd6"/><rect x="8" y="17" width="16" height="9" rx="1" fill="#fff"/>',
+ excel:'<rect x="7" y="4" width="21" height="24" rx="2" fill="#1d8f4e"/><path d="M7 11h21M7 18h21M17 4v24" stroke="#bfe8cf" stroke-width="1.4"/><rect x="3" y="9" width="14" height="14" rx="2" fill="#0f6b37"/><path d="M6.5 12.5l7 7M13.5 12.5l-7 7" stroke="#fff" stroke-width="2.2"/>',
+ csv:'<rect x="6" y="4" width="20" height="24" rx="2" fill="#fff" stroke="#6b7a90" stroke-width="1.5"/><path d="M10 11h12M10 16h12M10 21h8" stroke="#1d8f4e" stroke-width="2"/>',
+ back:'<path d="M27 16H8M15 8l-8 8 8 8" stroke="#4f86dc" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>',
+ fwd:'<path d="M5 16h19M17 8l8 8-8 8" stroke="#4f86dc" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>',
+ select:'<path d="M9 4l15 12-6.6 1.4 3.8 7.8-3.4 1.6-3.8-7.8L9 24z" fill="#fff" stroke="#2b3442" stroke-width="1.7" stroke-linejoin="round"/>',
+ fit:'<circle cx="13" cy="13" r="8.5" fill="#e8f1ff" stroke="#3567b8" stroke-width="2.6"/><path d="M19.6 19.6L28 28" stroke="#3567b8" stroke-width="4.2" stroke-linecap="round"/><rect x="9" y="9.5" width="8" height="7" fill="none" stroke="#3567b8" stroke-width="1.7"/>',
+ zin:'<circle cx="13" cy="13" r="8.5" fill="#e8f1ff" stroke="#3567b8" stroke-width="2.6"/><path d="M19.6 19.6L28 28" stroke="#3567b8" stroke-width="4.2" stroke-linecap="round"/><path d="M9 13h8M13 9v8" stroke="#3567b8" stroke-width="2.4"/>',
+ zout:'<circle cx="13" cy="13" r="8.5" fill="#e8f1ff" stroke="#3567b8" stroke-width="2.6"/><path d="M19.6 19.6L28 28" stroke="#3567b8" stroke-width="4.2" stroke-linecap="round"/><path d="M9 13h8" stroke="#3567b8" stroke-width="2.4"/>',
+ pan:'<path d="M16 3v26M3 16h26" stroke="#596579" stroke-width="2.4"/><path d="M16 3l-4 4M16 3l4 4M16 29l-4-4M16 29l4-4M3 16l4-4M3 16l4 4M29 16l-4-4M29 16l-4 4" stroke="#596579" stroke-width="2.4" stroke-linecap="round"/>',
+ scale:'<path d="M3 23L21 5l7 7-18 18z" fill="#f4c542" stroke="#9d780e" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 18l2.5 2.5M11.5 14.5l3.5 3.5M15 11l2.5 2.5M18.5 7.5l3.5 3.5" stroke="#6b520a" stroke-width="1.5"/>',
+ dimension:'<path d="M4 8v16M28 8v16" stroke="#2f6fd6" stroke-width="2.4"/><path d="M7 16h18" stroke="#2f6fd6" stroke-width="2.4"/><path d="M7 16l4-4M7 16l4 4M25 16l-4-4M25 16l-4 4" stroke="#2f6fd6" stroke-width="2.4" stroke-linecap="round"/>',
+ measure:'<rect x="3" y="7" width="19" height="19" rx="5" fill="#ffcf3f" stroke="#9d780e" stroke-width="1.2"/><circle cx="12.5" cy="16.5" r="4" fill="#fff" stroke="#9d780e" stroke-width="1.2"/><path d="M22 20h7v5h-7z" fill="#ffe89a" stroke="#9d780e" stroke-width="1.2"/><path d="M25 20v2M27 20v2" stroke="#9d780e"/>',
+ area:'<path d="M4 11l11-7 13 7-3 17H8z" fill="#3bb36b" stroke="#1d7440" stroke-width="1.5" stroke-linejoin="round"/>',
+ rect:'<rect x="5" y="7" width="22" height="18" fill="#62c88a" stroke="#1d7440" stroke-width="1.5"/>',
+ linear:'<path d="M4 26V9h12v10h12" stroke="#2f6fd6" stroke-width="3.2" stroke-linejoin="round"/><circle cx="4" cy="26" r="2.6" fill="#fff" stroke="#2f6fd6" stroke-width="1.6"/><circle cx="28" cy="19" r="2.6" fill="#fff" stroke="#2f6fd6" stroke-width="1.6"/>',
+ count:'<circle cx="10" cy="10" r="5.2" fill="#2f86d6"/><circle cx="22.5" cy="12" r="5.2" fill="#4aa3ee"/><circle cx="14" cy="23" r="5.2" fill="#2f86d6"/>',
+ cut:'<path d="M4 6h24v20H4z" fill="#3bb36b" stroke="#1d7440" stroke-width="1.5"/><rect x="11" y="11" width="10" height="10" fill="#fff" stroke="#d93a1c" stroke-width="2" stroke-dasharray="3 2"/>',
+ template:'<rect x="6" y="4" width="20" height="7" rx="2" fill="#7c4ddb"/><rect x="6" y="13" width="20" height="7" rx="2" fill="#9b78ec"/><rect x="6" y="22" width="20" height="7" rx="2" fill="#c0aaf6"/>',
+ note:'<path d="M5 5h22v15l-7 7H5z" fill="#ffd54a" stroke="#c09206" stroke-width="1.2" stroke-linejoin="round"/><path d="M20 27v-7h7" fill="#f0bb18" stroke="#c09206" stroke-width="1.2" stroke-linejoin="round"/><path d="M9 11h13M9 15h9" stroke="#a37a05" stroke-width="1.4"/>',
+ arrow:'<path d="M6 26L24 8" stroke="#e0362c" stroke-width="3.6" stroke-linecap="round"/><path d="M13 7h12v12" stroke="#e0362c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>',
+ highlight:'<path d="M20 3l9 9-12 12-9-9z" fill="#2f6fd6"/><path d="M8 15l9 9-4 3H5v-8z" fill="#ffe14d" stroke="#bf9b00" stroke-width="1"/><rect x="3" y="28" width="26" height="2.5" rx="1" fill="#ffe14d"/>',
+ cloud:'<path d="M9 25a6 6 0 01-.6-12A8 8 0 0123.6 11 6.6 6.6 0 0123.5 25z" fill="#fff" stroke="#e0362c" stroke-width="2.3" stroke-linejoin="round"/>',
+ image:'<rect x="3" y="6" width="26" height="21" rx="2" fill="#bfe0ff" stroke="#3567b8" stroke-width="1.5"/><path d="M3 24l8-8 6 6 4-4 8 8v1H3z" fill="#3bb36b"/><circle cx="22" cy="12" r="3" fill="#ffd54a"/>',
+ prev:'<path d="M9 4h14v24H9z" fill="#fff" stroke="#6b7a90" stroke-width="1.5" stroke-linejoin="round"/><path d="M20 16h-9M15 11.5L10.5 16l4.5 4.5" stroke="#2f6fd6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+ next:'<path d="M9 4h14v24H9z" fill="#fff" stroke="#6b7a90" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 16h9M17 11.5l4.5 4.5-4.5 4.5" stroke="#2f6fd6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+ rotate:'<path d="M25.5 17A9.5 9.5 0 1122 9" stroke="#2f6fd6" stroke-width="3" stroke-linecap="round"/><path d="M23 3v7h-7" stroke="#2f6fd6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+ rename:'<rect x="3" y="10" width="26" height="12" rx="2" fill="#fff" stroke="#6b7a90" stroke-width="1.5"/><path d="M8 13.5v5M21 6v20M18 6h6M18 26h6" stroke="#2b3442" stroke-width="1.8"/>',
+ labels:'<rect x="4" y="9" width="24" height="14" rx="3" fill="#fff" stroke="#2f6fd6" stroke-width="1.8"/><path d="M9 16h14" stroke="#2f6fd6" stroke-width="2.4"/>',
+ delete:'<circle cx="16" cy="16" r="11" fill="#e0362c"/><path d="M11.5 11.5l9 9M20.5 11.5l-9 9" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+ clear:'<path d="M9 9l14 14M23 9L9 23" stroke="#e0362c" stroke-width="3.2" stroke-linecap="round"/>',
+ pages:'<path d="M8 3h12l5 5v21H8z" fill="#fff" stroke="#6b7a90" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 13h9M12 18h9M12 23h6" stroke="#d23b2a" stroke-width="1.6"/>',
+ summary:'<rect x="4" y="5" width="24" height="22" rx="2" fill="#fff" stroke="#6b7a90" stroke-width="1.6"/><path d="M8 11h4M8 16h4M8 21h4" stroke="#3bb36b" stroke-width="2.6"/><path d="M15 11h9M15 16h9M15 21h6" stroke="#6b7a90" stroke-width="1.6"/>'};
+const svgI=k=>RIC[k]?`<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">${RIC[k]}</svg>`:'';
+document.querySelectorAll('[data-ic]').forEach(b=>b.insertAdjacentHTML('afterbegin',svgI(b.dataset.ic)));
+const HIST={a:[],i:-1,nav:false};
+function goHist(d){let i=HIST.i+d;while(HIST.a[i]&&!pageById(HIST.a[i]))i+=d;const pg=pageById(HIST.a[i]);if(!pg)return;HIST.i=i;HIST.nav=true;setPage(pg)}
+$('#bBack').onclick=()=>goHist(-1);$('#bFwd').onclick=()=>goHist(1);
+$('#bFit').onclick=fit;$('#bZin').onclick=()=>zoomAt(cv.clientWidth/2,cv.clientHeight/2,1.25);$('#bZout').onclick=()=>zoomAt(cv.clientWidth/2,cv.clientHeight/2,.8);
+const stepPage=d=>{const i=S.pages.indexOf(S.cur)+d;if(S.pages[i])setPage(S.pages[i])};
+$('#bPrev').onclick=()=>stepPage(-1);$('#bNext').onclick=()=>stepPage(1);
+$('#bRename').onclick=()=>renamePage(S.cur);$('#bScale2').onclick=()=>openScale();$('#bRot2').onclick=rotatePage;
+$('#bOpen2').onclick=()=>$('#fi').click();$('#bTpl2').onclick=openTemplates;
+$('#bXlsx3').onclick=exportXlsx;$('#bCsv2').onclick=()=>$('#bCsv').click();$('#bImg').onclick=()=>$('#bPng').click();$('#bImg2').onclick=()=>$('#bPng').click();
+$('#bDelItem').onclick=()=>{if(!selItem())return toast('Select an item in the list first');document.body.classList.remove('rcol');const d=$('#props [data-a=del]');if(d)d.click()};
+$('#bLabels').onclick=()=>{S.labels=!S.labels;renderTools();draw()};
+function toggleOrtho(){S.ortho=!S.ortho;renderTools();toast('Ortho '+(S.ortho?'on — straight lines only':'off'))}
+$('#bOrtho').onclick=toggleOrtho;
+$('#bNew').onclick=()=>modal('<h3>Start a new takeoff?</h3><p>This closes the drawings and takeoff that are open now. Save first if you want to keep them.</p>',()=>{S.files={};S.pages=[];S.items=[];S.notes=[];S.cur=null;S.sel=null;S.selShape=null;S.selNote=null;S.sample=false;UNDO.length=0;REDO.length=0;lowCache.clear();hi=null;HIST.a=[];HIST.i=-1;D.pts=[];banner('');renderAll()},'New takeoff');
+document.querySelector('.tablist').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(!t)return;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));document.querySelectorAll('.ribbon').forEach(r=>r.hidden=r.dataset.panel!==t.dataset.tab)});
+document.querySelector('.acc').addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(!b)return;document.querySelectorAll('.acc button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.lp').forEach(l=>l.hidden=l.dataset.lp!==b.dataset.acc);$('#lpTitle').textContent=b.textContent.trim()});
+$('#lpCol').onclick=()=>{document.body.classList.add('lcol');document.body.classList.remove('showL')};$('#lpExp').onclick=()=>document.body.classList.remove('lcol');
+$('#rpCol').onclick=()=>{document.body.classList.add('rcol');document.body.classList.remove('showR')};$('#rstrip').onclick=()=>document.body.classList.remove('rcol');
+const setQ=v=>{S.q=v;$('#qsearch').value=v;$('#lsearch').value=v;renderPages()};
+$('#qsearch').oninput=e=>setQ(e.target.value);$('#lsearch').oninput=e=>setQ(e.target.value);$('#lsx').onclick=()=>setQ('');
+function renderNotesList(){const el=$('#notesList');if(!el)return;const nm={text:'note',arrow:'arrow',box:'highlight',cloud:'cloud'},lab={text:'Note',arrow:'Arrow',box:'Highlight',cloud:'Revision cloud'};
+ el.innerHTML=S.notes.length?S.notes.map(n=>`<div class="tn nt${n.id===S.selNote?' sel':''}" data-note="${n.id}"><span class="ti">${svgI(nm[n.type])}</span><span class="nm">${esc(String(n.text||'').split('\n')[0]||lab[n.type])}</span><span class="q">${esc(pageById(n.pg)?.name||'')}</span></div>`).join(''):'<p class="mute pad">No notes yet. Use Note, Arrow, Highlighter or Cloud on the Home tab.</p>'}
+$('#notesList').addEventListener('click',e=>{const r=e.target.closest('[data-note]');if(!r)return;const n=S.notes.find(x=>x.id===r.dataset.note);if(!n)return;const pg=pageById(n.pg);if(pg&&pg!==S.cur)setPage(pg);S.selNote=n.id;S.selShape=null;setTool('select');renderNotesList();draw()});
+function renderTplList(){const el=$('#tplList');if(!el)return;const saved=savedTpls(),row=(t,k,i)=>`<button class="tplr" data-tk="${k}:${i}"><span class="ti" style="color:var(--mute)">${TICON[t.type]}</span><span>${esc(t.name)}</span><small>${(t.parts||[]).length} parts</small></button>`;
+ el.innerHTML=TPL.map((t,i)=>row(t,'b',i)).join('')+(saved.length?'<div class="grp2">My templates</div>'+saved.map((t,i)=>row(t,'s',i)).join(''):'')}
+$('#tplList').addEventListener('click',e=>{const b=e.target.closest('[data-tk]');if(!b)return;const [k,i]=b.dataset.tk.split(':');const t=k==='b'?TPL[+i]:savedTpls()[+i];if(t)fromTemplate(t,k==='s')});
 
 /* ---------- start ---------- */
 addDemo();setPage(S.pages[0]);renderAll();

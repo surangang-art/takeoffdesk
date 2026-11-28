@@ -4,7 +4,9 @@ Open-source quantity takeoff for construction drawings. Open a PDF or TIF, set t
 and measure areas, lengths and counts with snapping to the drawing's own line endpoints.
 Then export everything to Excel.
 
-Runs as a desktop app on **Windows** and **macOS**, or in any modern browser.
+Runs as a desktop app on **Windows** and **macOS**, or in any modern browser at https://surangang-art.github.io/takeoffdesk/.
+
+The layout is the familiar estimating-desk arrangement: a ribbon of tools across the top, pages and takeoff items in a tree on the left, the drawing in the middle, templates, parts and inputs on the right, and Snap / Ortho in the status bar.
 
 ![TakeoffDesk measuring a floor plan](docs/screenshot.png)
 
@@ -48,6 +50,7 @@ The installers are **not code-signed** yet, so the first launch needs one extra 
 | Key | Action | Key | Action |
 |---|---|---|---|
 | V | Select / edit | S | Snap on/off |
+| O | Ortho on/off | | |
 | H or Space-drag | Pan | N | Snap onto lines |
 | A | Area | F | Fit page |
 | R | Rectangle area | + / − | Zoom |

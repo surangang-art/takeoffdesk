@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 — 2026-11-28
+- New ribbon interface: Home, Page and View tabs with large tool buttons grouped as Job, Navigate, Zoom / Pan, Measure, Takeoff and Annotations.
+- Left panel "Pages, Bookmarks": a tree of pages with each page's takeoff items, quantities, colours and show/hide bulbs, plus search; accordion for Takeoff Summary and Notes.
+- Right panel "Templates, Parts, Inputs" that folds away to a side strip.
+- Status bar with scale status, cursor position, Snap, Ortho and On-line toggles, and the current file and page.
+- Back / Forward through pages you've viewed; New takeoff; Ortho mode (O).
+- Page size and "Measurement type" shown above and below the sheet.
+
 ## 1.1.0 — 2026-11-28
 - Colour themes: Auto, Light, Dark, Blue and Gray (Theme in the status bar).
 - Assemblies: each item can have parts (materials and labour) whose quantities come from formulas such as `Area*Depth*1.05` or `roundup(WallArea*12.5)`, with material and labour rates.
