@@ -1,0 +1,106 @@
+# TakeoffDesk
+
+Open-source quantity takeoff for construction drawings. Open a PDF or TIF, set the scale,
+and measure areas, lengths and counts with snapping to the drawing's own line endpoints.
+Then export everything to Excel.
+
+Runs as a desktop app on **Windows** and **macOS**, or in any modern browser.
+
+![TakeoffDesk measuring a floor plan](docs/screenshot.png)
+
+## Features
+
+- **Drawings:** PDF (multi-page, vector), TIF/TIFF (multi-page, LZW and CCITT G4, reads the scan DPI), PNG, JPG.
+- **Scale:** metric presets (1:1 to 1:2500), imperial presets (1/16" = 1'-0" to 1" = 100'), or **calibrate** from any known dimension (`6000` mm, `12'6"`). Apply to one page or the whole file.
+- **Takeoff tools:** Area, Rectangle, Linear, Count, Cut-out (deducts from an area), Measure.
+- **Snapping:** endpoint snap on vector PDFs, read from the drawing's line work. The cursor stays on a point instead of jumping between neighbours. Short hatch lines and text outlines are filtered out, and you set the threshold. Optional snap anywhere along a line. Hold Shift to draw straight horizontal or vertical lines.
+- **Items:** group, colour, depth / height / thickness, waste %, unit rate. Rates can apply to area, perimeter, length, wall area or volume.
+- **Editing:** select a shape and drag its corners, delete it, undo or redo.
+- **Output:**
+  - Excel (.xlsx) with a Summary sheet and a per-shape Shapes sheet for checking
+  - CSV
+  - Marked-up page as PNG
+  - Copy the table
+- **Projects:** one `.takeoff.json` file holds the drawings and the takeoff together.
+
+## Download
+
+Go to [**Releases**](../../releases) and download:
+
+| Computer | File |
+|---|---|
+| Windows 10 / 11 | `TakeoffDesk_x.y.z_x64-setup.exe` (or `.msi`) |
+| Mac (Apple silicon or Intel) | `TakeoffDesk_x.y.z_universal.dmg` |
+
+The installers are **not code-signed** yet, so the first launch needs one extra step:
+
+- **Windows:** on "Windows protected your PC", click **More info → Run anyway**.
+- **Mac:** open the app once, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
+
+## Keyboard
+
+| Key | Action | Key | Action |
+|---|---|---|---|
+| V | Select / edit | S | Snap on/off |
+| H or Space-drag | Pan | N | Snap onto lines |
+| A | Area | F | Fit page |
+| R | Rectangle area | + / − | Zoom |
+| L | Linear | Enter / double-click / right-click | Finish shape |
+| C | Count | Backspace | Remove last point / delete shape |
+| X | Cut-out | Esc | Cancel |
+| M | Measure | Ctrl/⌘+Z, Ctrl/⌘+Shift+Z | Undo / redo |
+| K | Calibrate scale | Ctrl/⌘+S | Save project |
+| PageUp / PageDown | Previous / next page | | |
+
+## Build it yourself
+
+You need [Node.js 20+](https://nodejs.org) and [Rust](https://rustup.rs). On Windows you also need
+the "Desktop development with C++" workload from Visual Studio Build Tools. On a Mac you need
+Xcode Command Line Tools (`xcode-select --install`).
+
+```bash
+git clone https://github.com/<your-username>/takeoffdesk.git
+cd takeoffdesk
+npm install
+npm run setup      # copies pdf.js / UTIF / pako into src/vendor and generates the app icons
+npm run dev        # opens the desktop app
+npm run build      # builds the installer for this computer into src-tauri/target/release/bundle
+```
+
+Browser version only (no Rust needed): `npm install && npm run vendor && npm run serve`, then open http://localhost:5173.
+
+## Releasing a new version
+
+1. Change the version number in `package.json`, `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`.
+2. Commit, then tag and push:
+   ```bash
+   git tag v1.0.1
+   git push origin main v1.0.1
+   ```
+3. GitHub Actions builds the Windows and Mac installers (about 15 minutes) and puts them in a **draft** release. Open **Releases**, check it, and click **Publish**.
+
+The browser version is published to GitHub Pages on every push to `main`. To turn this on once, go to **Settings → Pages → Source** and choose **GitHub Actions**.
+
+## Project layout
+
+```
+src/index.html            the whole app (UI, takeoff engine, snapping, Excel writer)
+src/vendor/               pdf.js, UTIF, pako, copied by `npm run vendor` (not committed)
+src-tauri/                desktop shell (Tauri 2): window, Save dialog, file writing
+scripts/                  vendor copy + local web server
+.github/workflows/        installer builds (release.yml) and web version (pages.yml)
+app-icon.png              source for all app icons (`npm run icons`)
+```
+
+## Roadmap
+
+- Assemblies: one item driving several materials, with formulas
+- Raster snapping for scanned TIFs
+- PDF export of marked-up pages, and printing
+- Typical takeoff templates (slabs, block walls, plaster, paint, skirting)
+
+## Licence
+
+[MIT](LICENSE) © 2026 Suranga. Third-party libraries are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+TakeoffDesk is an independent project and is not affiliated with any commercial takeoff software vendor.

@@ -1,0 +1,65 @@
+# Builds the Windows and macOS installers and attaches them to a draft GitHub Release.
+# Start it by pushing a version tag:   git tag v1.0.0 && git push origin v1.0.0
+# or from the Actions tab: "Build installers" > Run workflow.
+name: Build installers
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+            args: ''
+          - platform: macos-latest
+            args: '--target universal-apple-darwin'
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Install packages
+        run: npm install
+
+      - name: Bundle PDF/TIF libraries for offline use
+        run: npm run vendor
+
+      - name: Generate app icons
+        run: npx tauri icon app-icon.png
+
+      - name: Build and upload installers
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: 'TakeoffDesk v__VERSION__'
+          releaseBody: |
+            Download the installer for your computer below.
+            - **Windows:** `TakeoffDesk_x.y.z_x64-setup.exe` (or the `.msi`)
+            - **Mac (Apple silicon and Intel):** `TakeoffDesk_x.y.z_universal.dmg`
+
+            The installers are not code-signed yet. See the README for the one-time
+            "Run anyway" (Windows) and "Open anyway" (Mac) steps.
+          releaseDraft: true
+          prerelease: false
+          args: ${{ matrix.args }}

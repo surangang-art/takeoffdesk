@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "TakeoffDesk",
+  "version": "1.0.0",
+  "identifier": "com.suranga.takeoffdesk",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "TakeoffDesk",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 900,
+        "minHeight": 600,
+        "center": true,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "publisher": "Suranga",
+    "copyright": "Copyright (c) 2026 Suranga. MIT License.",
+    "shortDescription": "Quantity takeoff for PDF and TIF drawings",
+    "longDescription": "TakeoffDesk measures areas, lengths and counts on construction drawings, with scale calibration, endpoint snapping on vector PDFs, cut-outs, waste and rates, and Excel export.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}
