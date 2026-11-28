@@ -11,11 +11,17 @@ Runs as a desktop app on **Windows** and **macOS**, or in any modern browser.
 ## Features
 
 - **Drawings:** PDF (multi-page, vector), TIF/TIFF (multi-page, LZW and CCITT G4, reads the scan DPI), PNG, JPG.
-- **Scale:** metric presets (1:1 to 1:2500), imperial presets (1/16" = 1'-0" to 1" = 100'), or **calibrate** from any known dimension (`6000` mm, `12'6"`). Apply to one page or the whole file.
+- **Scale:** metric presets (1:1 to 1:2500), imperial presets (decimal feet or feet-and-inches) (1/16" = 1'-0" to 1" = 100'), or **calibrate** from any known dimension (`6000` mm, `12'6"`). Apply to one page or the whole file.
 - **Takeoff tools:** Area, Rectangle, Linear, Count, Cut-out (deducts from an area), Measure.
 - **Snapping:** endpoint snap on vector PDFs, read from the drawing's line work. The cursor stays on a point instead of jumping between neighbours. Short hatch lines and text outlines are filtered out, and you set the threshold. Optional snap anywhere along a line. Hold Shift to draw straight horizontal or vertical lines.
 - **Items:** group, colour, depth / height / thickness, waste %, unit rate. Rates can apply to area, perimeter, length, wall area or volume.
-- **Editing:** select a shape and drag its corners, delete it, undo or redo.
+- **Assemblies (parts):** give any item parts such as concrete, mesh, blocks or plaster. Each part's quantity comes from a formula (`Area*Depth*1.05`, `roundup(WallArea*12.5)`), and each part can carry a material rate and a labour rate. Add your own variables to use in formulas.
+- **Templates:** concrete slab, blockwork wall, plaster and paint, floor tiling, roof sheeting and doors are built in. Save any item as your own template.
+- **Slope:** set a roof pitch on area items to get the sloped area.
+- **Markups:** text notes, arrows with callout text, highlights and revision clouds.
+- **Editing:** select a shape and drag its corners or the whole shape. Copy, paste, duplicate and delete shapes; undo or redo.
+- **Pages:** rotate pages 90°; summary for all pages or just the current page.
+- **Themes:** Auto, Light, Dark, Blue and Gray.
 - **Output:**
   - Excel (.xlsx) with a Summary sheet and a per-shape Shapes sheet for checking
   - CSV
@@ -50,7 +56,9 @@ The installers are **not code-signed** yet, so the first launch needs one extra 
 | X | Cut-out | Esc | Cancel |
 | M | Measure | Ctrl/⌘+Z, Ctrl/⌘+Shift+Z | Undo / redo |
 | K | Calibrate scale | Ctrl/⌘+S | Save project |
-| PageUp / PageDown | Previous / next page | | |
+| T | Text note | W | Arrow / callout |
+| B | Highlight | U | Revision cloud |
+| Ctrl/⌘+C, V, D | Copy, paste, duplicate | PageUp / PageDown | Previous / next page |
 
 ## Build it yourself
 
@@ -94,10 +102,11 @@ app-icon.png              source for all app icons (`npm run icons`)
 
 ## Roadmap
 
-- Assemblies: one item driving several materials, with formulas
 - Raster snapping for scanned TIFs
 - PDF export of marked-up pages, and printing
-- Typical takeoff templates (slabs, block walls, plaster, paint, skirting)
+- Auto-count of repeated symbols
+- Overlay two drawing revisions to spot changes
+- Arc segments in areas and runs
 
 ## Licence
 
