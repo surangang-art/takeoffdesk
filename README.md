@@ -10,6 +10,8 @@ The layout is the familiar estimating-desk arrangement: a ribbon of tools across
 
 ![TakeoffDesk measuring a floor plan](docs/screenshot.png)
 
+![Estimating tab](docs/screenshot-estimating.png)
+
 ## Features
 
 - **Drawings:** PDF (multi-page, vector), TIF/TIFF (multi-page, LZW and CCITT G4, reads the scan DPI), PNG, JPG.
@@ -24,6 +26,10 @@ The layout is the familiar estimating-desk arrangement: a ribbon of tools across
 - **Editing:** select a shape and drag its corners or the whole shape. Copy, paste, duplicate and delete shapes; undo or redo.
 - **Pages:** rotate pages 90°; summary for all pages or just the current page.
 - **Themes:** Auto, Light, Dark, Blue and Gray.
+- **Estimating:** an estimate grid by folder with cost each, markup %, price each and price total, edited in place.
+- **Reports:** all items by type and folder, by folder, parts list, takeoff by page and quote summary; print or export to Excel, CSV or HTML.
+- **Tools:** rotate / flip takeoff, roof pitch calculator, triangulate, batch rename and batch rotate pages, close page, copy page to clipboard.
+- **Settings:** company, job name, currency, defaults, snapping, mouse wheel and hotkeys.
 - **Output:**
   - Excel (.xlsx) with a Summary sheet and a per-shape Shapes sheet for checking
   - CSV

@@ -217,6 +217,45 @@ footer.sb #hint{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:
 #props .sec,#right .sec{padding:12px}
 @media(max-width:1100px){main{grid-template-columns:var(--lw,280px) minmax(0,1fr)}#right{position:absolute;right:0;top:0;bottom:0;width:min(340px,92vw);z-index:20;box-shadow:-10px 0 30px rgba(0,0,0,.2);display:none}body.showR #right{display:flex}#sbPath{display:none}}
 @media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}#stage{grid-column:1}#left{position:absolute;left:0;top:0;bottom:0;width:min(300px,88vw);z-index:20;display:none;box-shadow:10px 0 30px rgba(0,0,0,.2)}body.showL #left{display:flex}.title,.qs{display:none}footer.sb #hint{display:none}}
+
+.tab{padding:0 11px}
+.view{grid-column:1/-1;grid-row:1;display:flex;flex-direction:column;min-height:0;background:var(--panel)}
+.view[hidden]{display:none}
+body[data-view]:not([data-view=draw]) #left,body[data-view]:not([data-view=draw]) #stage,body[data-view]:not([data-view=draw]) #right{display:none!important}
+.vh{display:flex;gap:12px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--rbl);background:linear-gradient(var(--rb1),var(--rb2));font-size:15px;flex:none}.vh .mute{font-size:13px}
+.vbody{flex:1;min-height:0;overflow:auto}
+.vsplit{display:grid;grid-template-columns:260px minmax(0,1fr);flex:1;min-height:0}
+.vside{border-right:1px solid var(--rbl);background:var(--tree);overflow:auto}
+.vside .tn{grid-template-columns:20px minmax(0,1fr);padding:3px 8px;margin:1px 4px}
+table.grid{border-collapse:collapse;width:100%;font-size:13px;background:var(--tree)}
+.grid th{position:sticky;top:0;background:linear-gradient(var(--rb1),var(--rb2));border:1px solid var(--rbl);padding:5px 6px;font-weight:600;text-align:left;white-space:nowrap;z-index:1}
+.grid th.n{text-align:right}
+.grid td{border:1px solid var(--line);padding:1px 6px;height:29px;white-space:nowrap;vertical-align:middle}
+.grid input.ce.n{max-width:120px;margin-left:auto;display:block}
+.grid td.n{text-align:right;font-variant-numeric:tabular-nums}
+.grid tr.fold td{font-weight:700;background:var(--btn)}
+.grid tr.sel td{background:var(--sel)}
+.grid tr[data-eid],.grid tr[data-ti]{cursor:pointer}
+.grid .ti{display:inline-grid;vertical-align:-3px;margin-right:4px}
+.grid input.ce{width:100%;min-width:70px;height:25px;border:1px solid transparent;background:transparent;font:inherit;color:inherit;padding:0 4px;border-radius:3px}
+.grid input.ce.n{text-align:right}.grid input.ce:hover,.grid input.ce:focus{border-color:var(--rbl);background:var(--btn)}
+.grid td.nmc{display:flex;align-items:center;gap:2px}
+.grid .q{color:var(--link)}.grid tr.pt td{color:var(--mute)}.grid tr.pt td:first-child{padding-left:58px}
+.grid tfoot td{font-weight:700;background:linear-gradient(var(--rb1),var(--rb2));position:sticky;bottom:0}
+.swb{display:inline-block;width:60px;height:14px;border-radius:2px;vertical-align:middle}
+.paperbg{background:#7d838b;padding:24px}
+.paper{background:#fff;color:#111;max-width:1000px;margin:0 auto;padding:40px 48px;box-shadow:0 4px 22px rgba(0,0,0,.35);font:13px/1.45 Archivo,system-ui,sans-serif}
+.paper h1{text-align:center;font-size:26px;text-decoration:underline;margin:4px 0 10px}.paper h2{text-align:center;font-size:17px;margin:20px 0 4px}.paper h3{text-align:center;font-size:15px;margin:12px 0 4px}
+.paper table{width:100%;border-collapse:collapse;margin-bottom:6px}.paper th{border-bottom:1.5px solid #111;text-align:left;padding:4px 5px;white-space:nowrap}.paper td{border-bottom:1px dashed #bbb;padding:4px 5px}
+.paper .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.paper tr.sub td{border:0;font-weight:700}.paper tr.sub td.n{text-decoration:underline}
+.paper .meta{display:flex;justify-content:space-between;color:#555;gap:20px}.paper .foot{display:flex;justify-content:space-between;color:#555;margin-top:28px;font-size:12px}
+.paper .grand{font-size:16px;font-weight:800;text-align:right;margin-top:14px}
+.paper kbd{font:600 12px Archivo,sans-serif;border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:1px 6px;background:#f5f5f5}
+.setform{padding:22px 26px;max-width:680px}.setform h2{margin:0 0 4px;font-size:20px}.setform>p{color:var(--mute);margin:0 0 16px}
+.setform .fld input,.setform .fld select{max-width:360px}
+a.rbtn{text-decoration:none}
+#printArea{display:none}
+@media print{html,body{display:block!important;height:auto!important;overflow:visible!important;background:#fff!important}body>*:not(#printArea){display:none!important}#printArea{display:block!important}#printArea img{width:100%;display:block}#printArea .paper{box-shadow:none;padding:0;max-width:none}#printArea .phead{font:600 13px Archivo,sans-serif;margin-bottom:6px;display:flex;justify-content:space-between}}
 </style>
 </head>
 <body>
@@ -224,28 +263,31 @@ footer.sb #hint{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:
   <div class="tabs">
     <div class="appbtn"><i></i>TakeoffDesk</div>
     <button class="b only-narrow l" id="tL" title="Pages and takeoff">Pages</button>
-    <div class="tablist" role="tablist"><button class="tab on" data-tab="home" role="tab">Home</button><button class="tab" data-tab="page" role="tab">Page</button><button class="tab" data-tab="view" role="tab">View</button></div>
+    <div class="tablist" role="tablist"><button class="tab on" data-tab="home" role="tab">Home</button><button class="tab" data-tab="page" role="tab">Page</button><button class="tab" data-tab="tools" role="tab">Tools</button><button class="tab" data-tab="view" role="tab">View</button><button class="tab" data-tab="est" role="tab">Estimating</button><button class="tab" data-tab="tpl" role="tab">Templates</button><button class="tab" data-tab="rep" role="tab">Reports</button><button class="tab" data-tab="set" role="tab">Settings</button><button class="tab" data-tab="help" role="tab">Help</button></div>
     <input id="qsearch" class="qs" type="search" placeholder="Search items" aria-label="Search takeoff items">
     <button class="tb2" id="bUndo" title="Undo (Ctrl/⌘+Z)">Undo</button><button class="tb2" id="bRedo" title="Redo (Ctrl/⌘+Shift+Z)">Redo</button>
     <span class="title" id="title">TakeoffDesk</span>
     <button class="b only-narrow r" id="tR" title="Templates, parts and inputs">Inputs</button>
   </div>
   <div class="ribbon" data-panel="home">
-    <div class="grp"><div class="btns"><button class="rbtn" id="bNew" data-ic="new" title="New takeoff"><span>New</span></button><button class="rbtn" id="bOpen" data-ic="open" title="Open drawings or a project (Ctrl/⌘+O)"><span>Open</span></button><button class="rbtn" id="bSave" data-ic="save" title="Save project (Ctrl/⌘+S)"><span>Save</span></button><button class="rbtn" id="bXlsx" data-ic="excel" title="Export to Excel"><span>Excel</span></button></div><div class="cap">Job</div></div>
+    <div class="grp"><div class="btns"><button class="rbtn" id="bNew" data-ic="new" title="New takeoff"><span>New</span></button><button class="rbtn" id="bOpen" data-ic="open" title="Open drawings or a project (Ctrl/⌘+O)"><span>Open</span></button><button class="rbtn" id="bSave" data-ic="save" title="Save project (Ctrl/⌘+S)"><span>Save</span></button><button class="rbtn" id="bXlsx" data-ic="excel" title="Export to Excel"><span>Excel</span></button><button class="rbtn" id="bPrint" data-ic="print" title="Print this page with its takeoff"><span>Print</span></button></div><div class="cap">Job</div></div>
     <div class="grp"><div class="btns"><button class="rbtn" id="bBack" data-ic="back" title="Previous page viewed"><span>Back</span></button><button class="rbtn" id="bFwd" data-ic="fwd" title="Next page viewed"><span>Fwd</span></button></div><div class="cap">Navigate</div></div>
     <div class="grp"><div class="btns"><button class="rbtn" data-tool="select" data-ic="select" title="Select and edit (V)"><span>Select</span></button><button class="rbtn" id="bFit" data-ic="fit" title="Fit page (F)"><span>Fit<br>Page</span></button><button class="rbtn" id="bZin" data-ic="zin" title="Zoom in (+)"><span>Zoom<br>In</span></button><button class="rbtn" id="bZout" data-ic="zout" title="Zoom out (−)"><span>Zoom<br>Out</span></button><button class="rbtn" data-tool="pan" data-ic="pan" title="Pan (H, or hold Space)"><span>Pan</span></button></div><div class="cap">Zoom / Pan</div></div>
     <div class="grp"><div class="btns"><button class="rbtn" id="bScale" data-ic="scale" title="Set page scale"><span>Scale</span></button><button class="rbtn" data-tool="calib" data-ic="dimension" title="Calibrate scale from a dimension (K)"><span>Dimension</span></button><button class="rbtn" data-tool="measure" data-ic="measure" title="Measure, not saved (M)"><span>Measure</span></button></div><div class="cap">Measure</div></div>
     <div class="grp"><div class="btns"><button class="rbtn" data-tool="area" data-ic="area" title="Area (A)"><span>Area</span></button><button class="rbtn" data-tool="rect" data-ic="rect" title="Rectangle area (R)"><span>Rect</span></button><button class="rbtn" data-tool="linear" data-ic="linear" title="Linear (L)"><span>Linear</span></button><button class="rbtn" data-tool="count" data-ic="count" title="Count (C)"><span>Count</span></button><button class="rbtn" data-tool="cut" data-ic="cut" title="Cut-out from the selected area (X)"><span>Cut-out</span></button><button class="rbtn" id="bTpl" data-ic="template" title="New item from a template"><span>Template</span></button></div><div class="cap">Takeoff</div></div>
     <div class="grp"><div class="btns"><button class="rbtn" data-tool="note" data-ic="note" title="Text note (T)"><span>Note</span></button><button class="rbtn" data-tool="arrow" data-ic="arrow" title="Arrow with callout text (W)"><span>Arrow</span></button><button class="rbtn" data-tool="box" data-ic="highlight" title="Highlighter (B)"><span>Highlight</span></button><button class="rbtn" data-tool="cloud" data-ic="cloud" title="Revision cloud (U)"><span>Cloud</span></button><button class="rbtn" id="bImg" data-ic="image" title="Save this page with markups as an image"><span>Image</span></button></div><div class="cap">Annotations</div></div>
   </div>
-  <div class="ribbon" data-panel="page" hidden>
-    <div class="grp"><div class="btns"><button class="rbtn" id="bPrev" data-ic="prev" title="Previous page (PageUp)"><span>Previous</span></button><button class="rbtn" id="bNext" data-ic="next" title="Next page (PageDown)"><span>Next</span></button><button class="rbtn" id="bRot" data-ic="rotate" title="Rotate page 90° clockwise"><span>Rotate</span></button><button class="rbtn" id="bRename" data-ic="rename" title="Rename page"><span>Rename</span></button><button class="rbtn" id="bScale2" data-ic="scale" title="Set page scale"><span>Page<br>Scale</span></button></div><div class="cap">Page</div></div>
-    <div class="grp"><div class="btns"><button class="rbtn" id="bXlsx3" data-ic="excel" title="Export to Excel"><span>Excel</span></button><button class="rbtn" id="bCsv2" data-ic="csv" title="Export to CSV"><span>CSV</span></button><button class="rbtn" id="bImg2" data-ic="image" title="Save this page with markups as an image"><span>Image</span></button></div><div class="cap">Export</div></div>
-  </div>
+  <div class="ribbon" data-panel="page" hidden><div class="grp"><div class="btns"><button class="rbtn" id="bAddPages" data-ic="addpage" title="Add PDF, TIF or image pages"><span>Add<br>Pages</span></button></div><div class="cap">Add</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bRename" data-ic="rename" title="Rename this page"><span>Rename</span></button><button class="rbtn" id="bBatchRen" data-ic="batchren" title="Rename many pages at once"><span>Batch Rename<br>Pages</span></button></div><div class="cap">Rename / Sort</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bRotL" data-ic="rotl" title="Rotate page 90° anticlockwise"><span>Rotate<br>Left</span></button><button class="rbtn" id="bRot" data-ic="rotate" title="Rotate page 90° clockwise"><span>Rotate<br>Right</span></button><button class="rbtn" id="bRot180" data-ic="rot180" title="Rotate page 180°"><span>Rotate<br>180</span></button><button class="rbtn" id="bBatchRot" data-ic="batchrot" title="Rotate every page of this file"><span>Batch Rotate<br>Pages</span></button></div><div class="cap">Rotate</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bPrev" data-ic="prev" title="Previous page (PageUp)"><span>Previous</span></button><button class="rbtn" id="bNext" data-ic="next" title="Next page (PageDown)"><span>Next</span></button></div><div class="cap">Navigate</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bScale2" data-ic="scale" title="Set page scale"><span>Page<br>Scale</span></button></div><div class="cap">Scale</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bCopyImg" data-ic="copyimg" title="Copy this page with takeoff as a picture"><span>Copy to<br>Clipboard</span></button><button class="rbtn" id="bClosePg" data-ic="closepg" title="Remove this page from the job"><span>Close<br>Page</span></button></div><div class="cap">Other</div></div></div>
+  <div class="ribbon" data-panel="tools" hidden><div class="grp"><div class="btns"><button class="rbtn" id="bItRotL" data-ic="rotl" title="Rotate the selected takeoff 90° anticlockwise"><span>Rotate<br>Left</span></button><button class="rbtn" id="bItRotR" data-ic="rotate" title="Rotate the selected takeoff 90° clockwise"><span>Rotate<br>Right</span></button><button class="rbtn" id="bItFlipV" data-ic="flipv" title="Flip the selected takeoff top to bottom"><span>Flip<br>Vertically</span></button><button class="rbtn" id="bItFlipH" data-ic="fliph" title="Flip the selected takeoff left to right"><span>Flip<br>Horizontally</span></button></div><div class="cap">Takeoff Item</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bPitch" data-ic="pitch" title="Roof pitch and slope factor calculator"><span>Pitch</span></button><button class="rbtn" id="bTri" data-ic="tri" title="Area of a triangle from three sides"><span>Triangulate</span></button></div><div class="cap">Calculations</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bXlsx3" data-ic="excel" title="Export the takeoff to Excel"><span>Export to<br>Excel</span></button></div><div class="cap">Excel Files</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bImg2" data-ic="image" title="Save this page with takeoff as a PNG"><span>Save<br>Screenshot</span></button></div><div class="cap">Other</div></div></div>
   <div class="ribbon" data-panel="view" hidden>
     <div class="grp"><div class="btns"><label class="rfield">Theme<select id="ui" aria-label="Colour theme"><option value="system">Auto</option><option value="light">Light</option><option value="dark">Dark</option><option value="blue">Blue</option><option value="gray">Gray</option></select></label><label class="rfield">Units<select id="units" aria-label="Units"><option value="metric">Metric (m)</option><option value="imperial">Imperial (ft)</option><option value="ftin">Imperial (ft-in)</option></select></label></div><div class="cap">Display</div></div>
-    <div class="grp"><div class="btns"><button class="rbtn on" id="bLabels" data-ic="labels" title="Show quantities on the drawing"><span>Labels</span></button><label class="rfield">Mouse wheel<select id="wheel"><option value="zoom">Zooms</option><option value="trackpad">Pans (trackpad)</option></select></label><label class="rfield" title="Ignore drawing lines shorter than this on paper (hatching, text outlines)">Snap: skip lines under<span class="inl"><input id="hatch" type="number" min="0" step="0.5" value="1"> mm</span></label></div><div class="cap">Options</div></div>
+    <div class="grp"><div class="btns"><button class="rbtn on" id="bLabels" data-ic="labels" title="Show quantities on the drawing"><span>Labels</span></button><label class="rfield">Mouse wheel<select id="wheel"><option value="zoom">Zooms</option><option value="trackpad">Pans (trackpad)</option></select></label><label class="rfield" title="Ignore drawing lines shorter than this on paper (hatching, text outlines)">Snap: skip lines under<span class="inl"><input id="hatch" type="number" min="0" step="0.5" value="1"> mm</span></label></div><div class="cap">Options</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bShowL" data-ic="pages" title="Show or hide Pages, Bookmarks"><span>Pages<br>Panel</span></button><button class="rbtn" id="bShowR" data-ic="inputs" title="Show or hide Templates, Parts, Inputs"><span>Inputs<br>Panel</span></button><button class="rbtn" id="bFit2" data-ic="fit" title="Fit the page to the window"><span>Fit<br>Page</span></button></div><div class="cap">Panels</div></div>
   </div>
+  <div class="ribbon" data-panel="est" hidden><div class="grp"><div class="btns"><button class="rbtn" id="bEFolder" data-ic="folder" title="New folder"><span>New<br>Folder</span></button><button class="rbtn" id="bEArea" data-ic="area" title="New area item"><span>New<br>Area</span></button><button class="rbtn" id="bELinear" data-ic="linear" title="New linear item"><span>New<br>Linear</span></button><button class="rbtn" id="bECount" data-ic="count" title="New count item"><span>New<br>Count</span></button><button class="rbtn" id="bEPart" data-ic="part" title="Add a part to the selected item"><span>New<br>Part</span></button><button class="rbtn" id="bEDel" data-ic="delete" title="Delete the selected item"><span>Delete</span></button><button class="rbtn" id="bEExp" data-ic="expand" title="Expand all folders"><span>Expand<br>All</span></button><button class="rbtn" id="bECol" data-ic="collapse" title="Collapse all folders"><span>Collapse<br>All</span></button></div><div class="cap">Estimate</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bEXlsx" data-ic="excel" title="Export to Excel"><span>Export<br>To Excel</span></button><button class="rbtn" id="bEPrint" data-ic="print" title="Print the estimate"><span>Print</span></button></div><div class="cap">Export</div></div></div>
+  <div class="ribbon" data-panel="tpl" hidden><div class="grp"><div class="btns"><button class="rbtn" id="bTNew" data-ic="template" title="Save the selected item as a template"><span>New from<br>Item</span></button><button class="rbtn" id="bTUse" data-ic="use" title="Add the selected template to the job"><span>Use<br>Template</span></button><button class="rbtn" id="bTDel" data-ic="delete" title="Delete the selected template"><span>Delete</span></button></div><div class="cap">Template Tools</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bTExp" data-ic="export" title="Save your templates to a file"><span>Export<br>Templates</span></button><button class="rbtn" id="bTImp" data-ic="import" title="Load templates from a file"><span>Import<br>Templates</span></button></div><div class="cap">Share</div></div></div>
+  <div class="ribbon" data-panel="rep" hidden><div class="grp"><div class="btns"><button class="rbtn" id="bRRefresh" data-ic="refresh" title="Refresh the report"><span>Refresh<br>Data</span></button><button class="rbtn" id="bRPrint" data-ic="print" title="Print the report"><span>Print</span></button></div><div class="cap">Report Actions</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bRXlsx" data-ic="excel" title="Export to Excel"><span>Export<br>To Excel</span></button><button class="rbtn" id="bCsv2" data-ic="csv" title="Export to CSV"><span>Export<br>to CSV</span></button><button class="rbtn" id="bRHtml" data-ic="html" title="Save the report as a web page you can open and print"><span>Export<br>to HTML</span></button></div><div class="cap">Export</div></div></div>
+  <div class="ribbon" data-panel="set" hidden><div class="grp"><div class="btns"><button class="rbtn" id="bSReset" data-ic="refresh" title="Reset settings to defaults"><span>Reset to<br>Defaults</span></button></div><div class="cap">Settings</div></div></div>
+  <div class="ribbon" data-panel="help" hidden><div class="grp"><div class="btns"><button class="rbtn" id="bHKeys" data-ic="key" title="Keyboard shortcuts"><span>Keyboard<br>Shortcuts</span></button><a class="rbtn" id="bHGit" data-ic="help" href="https://github.com/surangang-art/takeoffdesk" target="_blank" rel="noopener" title="Project page and downloads"><span>Project<br>Page</span></a></div><div class="cap">Help</div></div></div>
 </header>
 <main>
   <aside id="left">
@@ -276,6 +318,11 @@ footer.sb #hint{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:
     <div class="sec"><h2>Templates <span>click to add</span></h2><div id="tplList"></div></div>
     <button id="rstrip" title="Show Templates, Parts, Inputs"><span>Templates, Parts, Inputs</span></button>
   </aside>
+  <section class="view" data-view="est" hidden><div class="vh"><b>Estimating</b><span class="mute" id="estNote"></span><span class="grow"></span><span class="mute">Click a name, description, cost or markup to edit it</span></div><div class="vbody"><table class="grid" id="estGrid"></table></div></section>
+  <section class="view" data-view="tpl" hidden><div class="vh"><b>Templates</b><span class="mute">Select a row, then Use Template. Save your own from any item with New from Item.</span></div><div class="vbody"><table class="grid" id="tplGrid"></table></div></section>
+  <section class="view" data-view="rep" hidden><div class="vsplit"><aside class="vside"><div class="lph"><b>Report Layouts</b></div><div id="repList" class="tree"></div></aside><div class="vbody paperbg"><div id="repPaper" class="paper"></div></div></div></section>
+  <section class="view" data-view="set" hidden><div class="vsplit"><aside class="vside"><div id="setList" class="tree"></div></aside><div class="vbody"><div id="setBody" class="setform"></div></div></div></section>
+  <section class="view" data-view="help" hidden><div class="vbody paperbg"><div class="paper" id="helpBody"></div></div></section>
 </main>
 <footer class="sb">
   <span id="sbScale">Not scaled</span>
@@ -286,6 +333,8 @@ footer.sb #hint{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:
   <span id="hint"></span>
   <span id="sbPath"></span>
 </footer>
+<div id="printArea"></div>
+<input type="file" id="tplFi" accept=".json" hidden>
 <input type="file" id="fi" multiple accept=".pdf,.tif,.tiff,.png,.jpg,.jpeg,.webp,.json" hidden>
 <div id="toast" role="status"></div>
 <datalist id="groups"></datalist>
@@ -377,7 +426,7 @@ function qty(it,pgOnly){
  r.ww=r.bq*(1+num(p.waste)/100);r.cost=r.ww*num(p.cost);
  const V=itemVars(it,r);
  r.parts=(it.parts||[]).map(pt=>{let q=NaN,err='';try{q=evalF(pt.formula,V);if(!Number.isFinite(q)&&String(pt.formula||'').trim())err='result is not a number'}catch(e){err=e.message}return {pt,q,err,cost:Number.isFinite(q)?q*(num(pt.mat)+num(pt.lab)):0}});
- r.pcost=r.parts.reduce((s,x)=>s+x.cost,0);r.total=r.cost+r.pcost;
+ r.pcost=r.parts.reduce((s,x)=>s+x.cost,0);r.total=r.cost+r.pcost;r.markup=num(p.markup);r.price=r.total*(1+r.markup/100);
  return r;
 }
 function itemVars(it,r){const p=it.props;const V={area:r.area||0,flatarea:r.flat||0,perimeter:r.per||0,length:r.len||0,count:r.cnt||0,height:num(p.height),depth:num(p.depth),thickness:num(p.thick),slope:num(p.slope),volume:r.vol||0,wallarea:it.type==='linear'?r.area||0:0,waste:num(p.waste),qty:r.main||0,shapes:r.n||0,pi:Math.PI};
@@ -387,8 +436,8 @@ const fmtQ=q=>q.unit==='ea'?fmt(q.main,0)+' ea':q.unit===u().len?fmtL(q.main):fm
 /* ---------- items & undo ---------- */
 function newItem(type,name){
  const n=S.items.filter(i=>i.type===type).length+1;
- const it={id:'i'+(S.nid++),type,name:name||({area:'Area',linear:'Linear',count:'Count'}[type])+' '+n,group:'General',color:COLORS[S.items.length%COLORS.length],vis:true,shapes:[],parts:[],vars:[],props:{depth:'',height:'',thick:'',slope:'',waste:'',cost:'',basis:'main'}};
- S.items.push(it);return it;
+ const it={id:'i'+(S.nid++),type,name:name||({area:'Area',linear:'Linear',count:'Count'}[type])+' '+n,group:'General',color:COLORS[S.items.length%COLORS.length],vis:true,shapes:[],parts:[],vars:[],desc:'',props:{depth:'',height:'',thick:'',slope:'',waste:SET.defWaste||'',cost:'',markup:'',basis:'main'}};
+ if(type==='linear'&&SET.defHeight)it.props.height=String(SET.defHeight);S.items.push(it);return it;
 }
 const UNDO=[],REDO=[];
 const snapshot=()=>JSON.stringify({items:S.items,notes:S.notes,pages:S.pages.map(p=>[p.id,p.scale,p.dpi,p.slabel,p.name]),nid:S.nid,units:S.units});
@@ -399,7 +448,7 @@ function redo(){if(!REDO.length)return;UNDO.push(snapshot());restore(REDO.pop())
 
 /* ---------- autosave (this browser only) ---------- */
 let asT=0;
-function autosave(){clearTimeout(asT);asT=setTimeout(()=>{if(S.sample)return;try{localStorage.setItem('tkd:v1',JSON.stringify({name:S.name,units:S.units,nid:S.nid,items:S.items,notes:S.notes,pages:S.pages.map(p=>({id:p.id,scale:p.scale,dpi:p.dpi,slabel:p.slabel,name:p.name,rot:p.rot||0}))}))}catch(e){}},600)}
+function autosave(){clearTimeout(asT);asT=setTimeout(()=>{if(S.sample)return;try{localStorage.setItem('tkd:v1',JSON.stringify({name:S.name,units:S.units,nid:S.nid,items:S.items,notes:S.notes,folders:S.folders,pages:S.pages.map(p=>({id:p.id,scale:p.scale,dpi:p.dpi,slabel:p.slabel,name:p.name,rot:p.rot||0}))}))}catch(e){}},600)}
 function offerRestore(newIds){
  if(S.items.length)return;let o=null;try{o=JSON.parse(localStorage.getItem('tkd:v1')||'null')}catch(e){}
  if(!o||!o.items?.length)return;const ids=new Set(o.pages.map(p=>p.id));if(!newIds.some(id=>ids.has(id)))return;
@@ -407,6 +456,7 @@ function offerRestore(newIds){
 }
 function loadTakeoff(o){
  S.items=(o.items||[]).map(it=>({...it,color:okColor(it.color)?it.color:COLORS[0],props:{depth:'',height:'',thick:'',slope:'',waste:'',cost:'',basis:'main',...(it.props||{})},parts:Array.isArray(it.parts)?it.parts:[],vars:Array.isArray(it.vars)?it.vars:[],shapes:(it.shapes||[]).filter(s=>Array.isArray(s.pts))}));
+ S.folders=Array.isArray(o.folders)?o.folders.map(String):[];
  S.notes=(o.notes||[]).filter(n=>n&&Array.isArray(n.pts)&&n.pts.length).map(n=>({...n,text:String(n.text||''),color:okColor(n.color)?n.color:'#d93a1c'}));
  S.nid=Math.max(o.nid||1,S.items.length+1);if(o.units&&U[o.units])S.units=o.units;$('#units').value=S.units;
  for(const m of o.pages||[]){const p=pageById(m.id);if(p){p.scale=m.scale||null;p.dpi=m.dpi||p.dpi;p.slabel=m.slabel||'';if(m.name)p.name=String(m.name);if(p.kind!=='demo'&&[0,90,180,270].includes(m.rot)&&(p.rot||0)!==m.rot)applyRot(p,m.rot)}}
@@ -489,7 +539,7 @@ function indexSnaps(pg){
 }
 function findSnap(b){
  const pg=S.cur,g=pg&&pg.snap;if(!S.snapOn||!g)return null;
- const r=SNAP_PX/V.zoom,G=g.G,R=r*1.5;let best=null,bd=r;const sidx=new Set();
+ const r=(SET.snapPx||SNAP_PX)/V.zoom,G=g.G,R=r*1.5;let best=null,bd=r;const sidx=new Set();
  const i0=Math.floor((b[0]-R)/G),i1=Math.floor((b[0]+R)/G),j0=Math.floor((b[1]-R)/G),j1=Math.floor((b[1]+R)/G);
  if((i1-i0+1)*(j1-j0+1)>2500)return null;
  for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const c=g.grid.get(g.key(i,j));if(!c)continue;for(const pi of c.p){const d=dist(g.pts[pi],b);if(d<bd){bd=d;best={p:g.pts[pi],kind:'end'}}}if(S.nearOn)for(const si of c.s)sidx.add(si)}
@@ -789,7 +839,8 @@ function renderProps(){
  ${t==='area'?`<div class="grid2">${f('depth','Depth / thickness',un.len,'for volume')}${f('slope','Slope (roof pitch)','°','0')}</div>`:''}
  ${t==='linear'?`<div class="grid2">${f('height','Height',un.len,'wall area')}${f('thick','Thickness',un.len,'volume')}</div>`:''}
  <div class="grid2">${f('waste','Waste','%','0')}<label class="fld"><span>Rate applies to</span><select data-k="basis">${bo.map(([v,l])=>`<option value="${v}"${(it.props.basis||'main')===v?' selected':''}>${l}</option>`).join('')}</select></label></div>
- ${f('cost','Item rate','per unit','0.00')}
+ <div class="grid2">${f('cost','Item rate','per unit','0.00')}${f('markup','Markup','%','0')}</div>
+ <label class="fld"><span>Description</span><input data-f="desc" value="${esc(it.desc||'')}"></label>
  <div class="acts"><button class="b pri" data-a="draw">Draw more</button>${t==='area'?'<button class="b" data-a="cut">Cut-out</button>':''}<button class="b" data-a="dup">Duplicate</button><button class="b" data-a="tpl">Save as template</button><button class="b warn" data-a="del">Delete</button></div>
  <div class="parts"><h3>Parts <span>· materials and labour worked out from formulas</span></h3>
  ${parts.map((pt,i)=>`<div class="part"><div class="pr1"><input data-part="${i}" data-pk="name" value="${esc(pt.name)}" placeholder="Part name" aria-label="Part name"><button class="x" data-a="delpart" data-i="${i}" title="Remove part" aria-label="Remove part">×</button></div><input class="fx" data-part="${i}" data-pk="formula" value="${esc(pt.formula)}" placeholder="Formula, e.g. Area*Depth*1.05" aria-label="Formula" spellcheck="false" autocomplete="off"><div class="pr3"><input data-part="${i}" data-pk="unit" value="${esc(pt.unit)}" placeholder="Unit" aria-label="Unit"><input data-part="${i}" data-pk="mat" type="number" step="any" value="${esc(pt.mat)}" placeholder="Material rate" aria-label="Material rate"><input data-part="${i}" data-pk="lab" type="number" step="any" value="${esc(pt.lab)}" placeholder="Labour rate" aria-label="Labour rate"></div><div class="pq" data-pq="${i}"></div></div>`).join('')}
@@ -807,7 +858,8 @@ function renderQ(){
  if(num(it.props.waste))dl+=`<dt>Incl. ${fmt(num(it.props.waste),1)}% waste</dt><dd>${fmt(q.ww,q.bunit==='ea'?0:2)} ${q.bunit}</dd>`;
  if(num(it.props.cost))dl+=`<dt>Item cost</dt><dd>${fmt(q.cost)}</dd>`;
  if(q.pcost)dl+=`<dt>Parts cost</dt><dd>${fmt(q.pcost)}</dd>`;
- if(q.total&&(q.pcost||num(it.props.cost)))dl+=`<dt><b>Total cost</b></dt><dd><b>${fmt(q.total)}</b></dd>`;
+ if(q.total&&(q.pcost||num(it.props.cost)))dl+=`<dt>Total cost</dt><dd>${fmt(q.total)}</dd>`;
+ if(q.price&&q.markup)dl+=`<dt><b>Price incl. ${fmt(q.markup,1)}% markup</b></dt><dd><b>${fmt(q.price)}</b></dd>`;
  el.innerHTML=`<div class="big">${q.unit==='ea'?fmt(q.main,0):q.unit===un.len&&un.fi?esc(fmtL(q.main)):fmt(q.main)}<small>${q.unit===un.len&&un.fi?'':q.unit}</small></div>${dl?`<dl>${dl}</dl>`:''}${q.unscaled?'<div class="warn">Some shapes are on a page without a scale and are not counted.</div>':''}`;
  const ci=$('#props [data-k=cost]');if(ci)ci.nextElementSibling.textContent='per '+q.bunit;
  q.parts.forEach((x,i)=>{const d=document.querySelector(`#props [data-pq="${i}"]`);if(!d)return;const whole=/^(nr|no|ea|each|set|sets|pcs?|bags?|sheets?)$/i.test(String(x.pt.unit||'').trim());
@@ -820,6 +872,7 @@ $('#props').addEventListener('input',e=>{const it=selItem();if(!it)return;const 
  if(t.dataset.vk){const v=(it.vars||[])[+t.dataset.var];if(v){v[t.dataset.vk]=t.value;renderQ();renderSummary();autosave()}return}
  if(t.dataset.k){it.props[t.dataset.k]=t.value;renderQ();renderItems();renderSummary();autosave()}
  else if(t.dataset.f==='name'){it.name=t.value;renderItems();renderSummary();autosave()}
+ else if(t.dataset.f==='desc'){it.desc=t.value;autosave()}
  else if(t.dataset.f==='color'&&okColor(t.value)){it.color=t.value;$('#props .sw').style.background=t.value;renderItems();draw();autosave()}});
 $('#props').addEventListener('change',e=>{const it=selItem();if(!it)return;const t=e.target;if(preEdit){UNDO.push(preEdit);REDO.length=0;preEdit=snapshot()}
  if(t.dataset.f==='group'){it.group=t.value.trim()||'General';renderItems();renderSummary()}
@@ -839,15 +892,15 @@ function summaryRows(){return S.items.map(it=>({it,q:qty(it)}))}
 function renderSummary(){
  const pgId=S.scope==='page'?S.cur?.id:null;
  const rows=S.items.map(it=>({it,q:qty(it,pgId)})).filter(r=>!pgId||r.q.n);let tot=0,anyCost=false;
- for(const r of rows){tot+=r.q.total||0;if(r.q.total)anyCost=true}
+ for(const r of rows){tot+=r.q.price||0;if(r.q.price)anyCost=true}
  $('#sumNote').textContent=rows.length?rows.length+' items':'';
- $('#summary').innerHTML=rows.length?`<table><thead><tr><th>Item</th><th class="n">Quantity</th>${anyCost?'<th class="n">Cost</th>':''}</tr></thead><tbody>${rows.map(({it,q})=>`<tr><td><span class="sw" style="background:${it.color}"></span> ${esc(it.name)}${q.unscaled?' <span style="color:var(--accd)">*</span>':''}${q.parts.length?` <span class="mute">(${q.parts.length} parts)</span>`:''}</td><td class="n">${esc(fmtQ(q))}</td>${anyCost?`<td class="n">${q.total?fmt(q.total):''}</td>`:''}</tr>`).join('')}</tbody>${anyCost?`<tfoot><tr><td>Total</td><td></td><td class="n">${fmt(tot)}</td></tr></tfoot>`:''}</table>${rows.some(r=>r.q.unscaled)?'<p class="mute" style="font-size:13px">* has shapes on a page without a scale</p>':''}`:`<p class="mute pad">${pgId?'No takeoff on this page.':'Your quantities appear here.'}</p>`;
+ $('#summary').innerHTML=rows.length?`<table><thead><tr><th>Item</th><th class="n">Quantity</th>${anyCost?'<th class="n">Cost</th>':''}</tr></thead><tbody>${rows.map(({it,q})=>`<tr><td><span class="sw" style="background:${it.color}"></span> ${esc(it.name)}${q.unscaled?' <span style="color:var(--accd)">*</span>':''}${q.parts.length?` <span class="mute">(${q.parts.length} parts)</span>`:''}</td><td class="n">${esc(fmtQ(q))}</td>${anyCost?`<td class="n">${q.price?fmt(q.price):''}</td>`:''}</tr>`).join('')}</tbody>${anyCost?`<tfoot><tr><td>Total</td><td></td><td class="n">${fmt(tot)}</td></tr></tfoot>`:''}</table>${rows.some(r=>r.q.unscaled)?'<p class="mute" style="font-size:13px">* has shapes on a page without a scale</p>':''}`:`<p class="mute pad">${pgId?'No takeoff on this page.':'Your quantities appear here.'}</p>`;
 }
 function renderStatus(){
  const pg=S.cur;$('#hint').textContent=HINT[S.tool]||'';
  const sb=$('#sbScale');sb.textContent=pg?(pg.scale?'Scaled '+(pg.slabel||''):'Not scaled — click Scale'):'No drawing open';sb.classList.toggle('warn',!!pg&&!pg.scale);
  const fl=pg&&S.files[pg.fileId];$('#sbPath').textContent=pg?((fl?fl.name:'Sample')+'  ›  '+pg.name):'';
- $('#title').textContent='TakeoffDesk 1.2'+(pg?'  —  '+(fl?fl.name:pg.name):'');
+ $('#title').textContent='TakeoffDesk 1.3'+(pg?'  —  '+(fl?fl.name:pg.name):'');
  $('#bBack').disabled=HIST.i<=0;$('#bFwd').disabled=HIST.i>=HIST.a.length-1;$('#bPrev').disabled=!pg||S.pages.indexOf(pg)<=0;$('#bNext').disabled=!pg||S.pages.indexOf(pg)>=S.pages.length-1;
  const ttl=pg&&pg.kind==='img'?'Snap works on vector PDFs; this page is a raster image':pg&&pg.snap?pg.snap.pts.length.toLocaleString()+' snap points on this page':'';
  $('#bSnap').title='Endpoint snap (S)'+(ttl?' — '+ttl:'');
@@ -977,7 +1030,7 @@ function unb64(s){const b=atob(s),o=new Uint8Array(b.length);for(let i=0;i<b.len
 $('#bSave').onclick=()=>saveProject();
 async function saveProject(){
  if(!S.pages.length)return toast('Nothing to save yet');
- const o={app:'TakeoffDesk',v:1,name:S.name,units:S.units,nid:S.nid,sample:S.sample,items:S.items,notes:S.notes,pages:S.pages.map(p=>({id:p.id,name:p.name,scale:p.scale,dpi:p.dpi,slabel:p.slabel,rot:p.rot||0})),files:Object.values(S.files).map(f=>({id:f.id,name:f.name,b64:b64(f.bytes)}))};
+ const o={app:'TakeoffDesk',v:1,name:S.name,units:S.units,nid:S.nid,sample:S.sample,items:S.items,notes:S.notes,folders:S.folders,pages:S.pages.map(p=>({id:p.id,name:p.name,scale:p.scale,dpi:p.dpi,slabel:p.slabel,rot:p.rot||0})),files:Object.values(S.files).map(f=>({id:f.id,name:f.name,b64:b64(f.bytes)}))};
  await saveFile(safeName()+'.takeoff.json',new Blob([JSON.stringify(o)],{type:'application/json'}));
 }
 async function loadProject(text){
@@ -990,15 +1043,15 @@ async function loadProject(text){
  loadTakeoff(o);S.name=String(o.name||'Untitled takeoff');setPage(S.pages[0]);renderAll();toast('Project opened');
 }
 function exportRows(){
- const un=u();const head=['Group','Item','Type','Quantity','Unit','Perimeter ('+un.len+')','Wall area ('+un.area+')','Volume ('+un.vol+')','Depth / height ('+un.len+')','Thickness ('+un.len+')','Slope °','Waste %','Priced on','Qty incl. waste','Item rate','Item cost','Parts cost','Total cost','Shapes','Pages'];
+ const un=u();const head=['Group','Item','Type','Quantity','Unit','Perimeter ('+un.len+')','Wall area ('+un.area+')','Volume ('+un.vol+')','Depth / height ('+un.len+')','Thickness ('+un.len+')','Slope °','Waste %','Priced on','Qty incl. waste','Item rate','Item cost','Parts cost','Total cost','Markup %','Price total','Description','Shapes','Pages'];
  const r3=v=>Number.isFinite(v)?Math.round(v*1000)/1000:'',r2=v=>Math.round(v*100)/100;
- const rows=[],parts=[['Group','Item','Part','Formula','Quantity','Unit','Material rate','Labour rate','Cost','Check']];let tot=0;
+ let ptot=0;const rows=[],parts=[['Group','Item','Part','Formula','Quantity','Unit','Material rate','Labour rate','Cost','Check']];let tot=0;
  for(const {it,q} of summaryRows()){const p=it.props,A=it.type==='area';const pages=[...new Set(it.shapes.map(s=>pageById(s.pg)?.name).filter(Boolean))].join('; ');
-  rows.push([it.group||'General',it.name,it.type,r3(q.main),q.unit,A?r3(q.per):'',it.type==='linear'&&num(p.height)?r3(q.area):'',num(p.depth)||num(p.thick)?r3(q.vol):'',A?num(p.depth)||'':num(p.height)||'',num(p.thick)||'',A?num(p.slope)||'':'',num(p.waste)||'',q.bunit,r3(q.ww),num(p.cost)||'',num(p.cost)?r2(q.cost):'',q.pcost?r2(q.pcost):'',q.total?r2(q.total):'',it.shapes.length,pages]);
-  tot+=q.total||0;
+  rows.push([it.group||'General',it.name,it.type,r3(q.main),q.unit,A?r3(q.per):'',it.type==='linear'&&num(p.height)?r3(q.area):'',num(p.depth)||num(p.thick)?r3(q.vol):'',A?num(p.depth)||'':num(p.height)||'',num(p.thick)||'',A?num(p.slope)||'':'',num(p.waste)||'',q.bunit,r3(q.ww),num(p.cost)||'',num(p.cost)?r2(q.cost):'',q.pcost?r2(q.pcost):'',q.total?r2(q.total):'',num(p.markup)||'',q.price?r2(q.price):'',it.desc||'',it.shapes.length,pages]);
+  tot+=q.total||0;ptot+=q.price||0;
   for(const x of q.parts)parts.push([it.group||'General',it.name,x.pt.name||'',x.pt.formula||'',Number.isFinite(x.q)?r3(x.q):'',x.pt.unit||'',num(x.pt.mat)||'',num(x.pt.lab)||'',x.cost?r2(x.cost):'',x.err||'']);
  }
- if(tot){const tr=head.map(()=> '');tr[1]='Total';tr[17]=r2(tot);rows.push(tr)}
+ if(tot||ptot){const tr=head.map(()=> '');tr[1]='Total';tr[17]=r2(tot);tr[19]=r2(ptot);rows.push(tr)}
  const det=[['Item','Shape','Page','Kind','Value','Unit','Points']];
  for(const it of S.items)it.shapes.forEach((sh,i)=>{const pg=pageById(sh.pg),k=pg?.scale;let v='',unit='';
   if(it.type==='count'){v=1;unit='ea'}else if(k){if(it.type==='area'){v=r3(Ac(parea(sh.pts)*k*k)*(sh.cut?-1:1));unit=un.area}else{v=r3(Lc(plen(sh.pts)*k));unit=un.len}}else{unit='no scale'}
@@ -1093,13 +1146,13 @@ function applyRot(pg,rot){pg.rot=rot;
  if(pg.kind==='pdf'){pg.vp=vpAt(pg,1);pg.w=pg.vp.width;pg.h=pg.vp.height}
  else if(pg.kind==='img'){const s0=pg.src0||(pg.src0=pg.src),W=s0.width,H=s0.height;if(!rot){pg.src=s0;pg.w=W;pg.h=H}else{const sw=rot%180?H:W,sh=rot%180?W:H,c=document.createElement('canvas');c.width=sw;c.height=sh;const x=c.getContext('2d');x.translate(sw/2,sh/2);x.rotate(rot*Math.PI/180);x.drawImage(s0,-W/2,-H/2);pg.src=c;pg.w=sw;pg.h=sh}}
  lowCache.delete(pg.id);if(hi&&hi.pid===pg.id)hi=null}
-function rotatePage(){const pg=S.cur;if(!pg)return toast('Open a drawing first');if(pg.kind==='demo')return toast('The sample plan cannot be rotated');
+function rotatePage(quiet){const pg=S.cur;if(!pg)return toast('Open a drawing first');if(pg.kind==='demo')return toast('The sample plan cannot be rotated');
  const H=pg.h,f=p=>[H-p[1],p[0]];
  for(const it of S.items)for(const sh of it.shapes)if(sh.pg===pg.id)sh.pts=sh.pts.map(f);
  for(const n of S.notes)if(n.pg===pg.id)n.pts=n.pts.map(f);
  if(pg.rawSegs)pg.rawSegs=pg.rawSegs.map(s=>[f(s[0]),f(s[1]),s[2]]);
- applyRot(pg,((pg.rot||0)+90)%360);indexSnaps(pg);UNDO.length=0;REDO.length=0;D.pts=[];fit();if(pg.kind==='pdf')ensureLow(pg);changed();toast('Page rotated 90° — this step clears undo history')}
-$('#bRot').onclick=rotatePage;
+ applyRot(pg,((pg.rot||0)+90)%360);indexSnaps(pg);UNDO.length=0;REDO.length=0;D.pts=[];fit();if(pg.kind==='pdf')ensureLow(pg);changed();if(!quiet)toast('Page rotated — this step clears undo history')}
+$('#bRot').onclick=()=>rotatePage();
 
 /* ---------- templates (assemblies) ---------- */
 const TPL=[
@@ -1175,7 +1228,7 @@ $('#bBack').onclick=()=>goHist(-1);$('#bFwd').onclick=()=>goHist(1);
 $('#bFit').onclick=fit;$('#bZin').onclick=()=>zoomAt(cv.clientWidth/2,cv.clientHeight/2,1.25);$('#bZout').onclick=()=>zoomAt(cv.clientWidth/2,cv.clientHeight/2,.8);
 const stepPage=d=>{const i=S.pages.indexOf(S.cur)+d;if(S.pages[i])setPage(S.pages[i])};
 $('#bPrev').onclick=()=>stepPage(-1);$('#bNext').onclick=()=>stepPage(1);
-$('#bRename').onclick=()=>renamePage(S.cur);$('#bScale2').onclick=()=>openScale();$('#bRot2').onclick=rotatePage;
+$('#bRename').onclick=()=>renamePage(S.cur);$('#bScale2').onclick=()=>openScale();$('#bRot2').onclick=()=>rotatePage();
 $('#bOpen2').onclick=()=>$('#fi').click();$('#bTpl2').onclick=openTemplates;
 $('#bXlsx3').onclick=exportXlsx;$('#bCsv2').onclick=()=>$('#bCsv').click();$('#bImg').onclick=()=>$('#bPng').click();$('#bImg2').onclick=()=>$('#bPng').click();
 $('#bDelItem').onclick=()=>{if(!selItem())return toast('Select an item in the list first');document.body.classList.remove('rcol');const d=$('#props [data-a=del]');if(d)d.click()};
@@ -1183,7 +1236,7 @@ $('#bLabels').onclick=()=>{S.labels=!S.labels;renderTools();draw()};
 function toggleOrtho(){S.ortho=!S.ortho;renderTools();toast('Ortho '+(S.ortho?'on — straight lines only':'off'))}
 $('#bOrtho').onclick=toggleOrtho;
 $('#bNew').onclick=()=>modal('<h3>Start a new takeoff?</h3><p>This closes the drawings and takeoff that are open now. Save first if you want to keep them.</p>',()=>{S.files={};S.pages=[];S.items=[];S.notes=[];S.cur=null;S.sel=null;S.selShape=null;S.selNote=null;S.sample=false;UNDO.length=0;REDO.length=0;lowCache.clear();hi=null;HIST.a=[];HIST.i=-1;D.pts=[];banner('');renderAll()},'New takeoff');
-document.querySelector('.tablist').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(!t)return;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));document.querySelectorAll('.ribbon').forEach(r=>r.hidden=r.dataset.panel!==t.dataset.tab)});
+document.querySelector('.tablist').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t)showTab(t.dataset.tab)});
 document.querySelector('.acc').addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(!b)return;document.querySelectorAll('.acc button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.lp').forEach(l=>l.hidden=l.dataset.lp!==b.dataset.acc);$('#lpTitle').textContent=b.textContent.trim()});
 $('#lpCol').onclick=()=>{document.body.classList.add('lcol');document.body.classList.remove('showL')};$('#lpExp').onclick=()=>document.body.classList.remove('lcol');
 $('#rpCol').onclick=()=>{document.body.classList.add('rcol');document.body.classList.remove('showR')};$('#rstrip').onclick=()=>document.body.classList.remove('rcol');
@@ -1195,6 +1248,165 @@ $('#notesList').addEventListener('click',e=>{const r=e.target.closest('[data-not
 function renderTplList(){const el=$('#tplList');if(!el)return;const saved=savedTpls(),row=(t,k,i)=>`<button class="tplr" data-tk="${k}:${i}"><span class="ti" style="color:var(--mute)">${TICON[t.type]}</span><span>${esc(t.name)}</span><small>${(t.parts||[]).length} parts</small></button>`;
  el.innerHTML=TPL.map((t,i)=>row(t,'b',i)).join('')+(saved.length?'<div class="grp2">My templates</div>'+saved.map((t,i)=>row(t,'s',i)).join(''):'')}
 $('#tplList').addEventListener('click',e=>{const b=e.target.closest('[data-tk]');if(!b)return;const [k,i]=b.dataset.tk.split(':');const t=k==='b'?TPL[+i]:savedTpls()[+i];if(t)fromTemplate(t,k==='s')});
+
+/* ---------- full ribbon: page, tools, estimating, templates, reports, settings, help ---------- */
+Object.assign(RIC,{
+ print:'<rect x="8" y="3" width="16" height="9" fill="#fff" stroke="#6b7a90" stroke-width="1.4"/><rect x="3" y="11" width="26" height="12" rx="2" fill="#5d6b80"/><rect x="8" y="19" width="16" height="10" fill="#fff" stroke="#6b7a90" stroke-width="1.4"/><circle cx="25" cy="15" r="1.4" fill="#7fe08a"/>',
+ addpage:'<circle cx="16" cy="16" r="12" fill="#2f86d6"/><path d="M16 9v14M9 16h14" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>',
+ batchren:'<text x="3" y="15" font-family="Arial" font-weight="700" font-size="11" fill="#d23b2a">A</text><path d="M12 11h7M16 7.5l3.5 3.5-3.5 3.5" stroke="#2b3442" stroke-width="1.8" fill="none"/><text x="20" y="15" font-family="Arial" font-weight="700" font-size="11" fill="#2f6fd6">B</text><rect x="4" y="19" width="24" height="9" rx="2" fill="#fff" stroke="#6b7a90" stroke-width="1.3"/><path d="M8 23.5h10" stroke="#6b7a90" stroke-width="1.6"/>',
+ rotl:'<path d="M6.5 17A9.5 9.5 0 1010 9" stroke="#2f6fd6" stroke-width="3" stroke-linecap="round"/><path d="M9 3v7h7" stroke="#2f6fd6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+ rot180:'<path d="M7 20a9 9 0 1118 0" stroke="#2f6fd6" stroke-width="3" stroke-linecap="round"/><path d="M3 15l4 6 5-5" stroke="#2f6fd6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="10" y="31" font-family="Arial" font-weight="700" font-size="8" fill="#2f6fd6">180</text>',
+ batchrot:'<rect x="9" y="3" width="15" height="19" fill="#fff" stroke="#6b7a90" stroke-width="1.4"/><rect x="5" y="7" width="15" height="19" fill="#fff" stroke="#6b7a90" stroke-width="1.4"/><path d="M24 20a7 7 0 01-10 7" stroke="#2f6fd6" stroke-width="2.6" stroke-linecap="round"/><path d="M27 18l-3 3-3-3" stroke="#2f6fd6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+ copyimg:'<rect x="10" y="3" width="17" height="20" rx="2" fill="#fff" stroke="#6b7a90" stroke-width="1.4"/><rect x="4" y="9" width="17" height="20" rx="2" fill="#e9f1ff" stroke="#3567b8" stroke-width="1.4"/><path d="M6 25l5-5 4 4 2-2 3 3" stroke="#3bb36b" stroke-width="1.8" fill="none"/>',
+ closepg:'<rect x="5" y="5" width="22" height="22" rx="3" fill="#2f6fd6"/><path d="M11 11l10 10M21 11L11 21" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>',
+ flipv:'<path d="M5 13L16 4l11 9z" fill="#2f6fd6"/><path d="M5 19l11 9 11-9z" fill="#a9c6f2"/><path d="M3 16h26" stroke="#6b7a90" stroke-width="1.6" stroke-dasharray="3 2"/>',
+ fliph:'<path d="M13 5L4 16l9 11z" fill="#2f6fd6"/><path d="M19 5l9 11-9 11z" fill="#a9c6f2"/><path d="M16 3v26" stroke="#6b7a90" stroke-width="1.6" stroke-dasharray="3 2"/>',
+ pitch:'<text x="5" y="13" font-family="Arial" font-weight="700" font-size="11" fill="#2b3442">12</text><path d="M4 16h14" stroke="#d23b2a" stroke-width="2"/><text x="5" y="28" font-family="Arial" font-weight="700" font-size="11" fill="#2b3442">4</text><path d="M18 28L28 16v12z" fill="#ffcf3f" stroke="#9d780e" stroke-width="1.2"/>',
+ tri:'<path d="M16 5L4 26h24z" fill="#e8f1ff" stroke="#2f6fd6" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="5" r="2.4" fill="#2f6fd6"/><circle cx="4" cy="26" r="2.4" fill="#2f6fd6"/><circle cx="28" cy="26" r="2.4" fill="#2f6fd6"/>',
+ inputs:'<rect x="4" y="4" width="24" height="24" rx="2" fill="#fff" stroke="#6b7a90" stroke-width="1.5"/><rect x="18" y="4" width="10" height="24" fill="#cfe0f7" stroke="#6b7a90" stroke-width="1.5"/><path d="M8 10h7M8 15h7M8 20h5" stroke="#9aa8bb" stroke-width="1.6"/>',
+ folder:'<path d="M3 8h10l3 3h13v16H3z" fill="#f2b632" stroke="#a8720b" stroke-width="1.2" stroke-linejoin="round"/>',
+ part:'<path d="M16 3l11 6v14l-11 6-11-6V9z" fill="#f4c542" stroke="#9d780e" stroke-width="1.3" stroke-linejoin="round"/><path d="M5 9l11 6 11-6M16 15v14" stroke="#9d780e" stroke-width="1.3"/>',
+ expand:'<circle cx="16" cy="16" r="12" fill="#33a852"/><path d="M16 9v14M9 16h14" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>',
+ collapse:'<circle cx="16" cy="16" r="12" fill="#e0362c"/><path d="M9 16h14" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>',
+ use:'<rect x="6" y="4" width="20" height="7" rx="2" fill="#7c4ddb"/><rect x="6" y="13" width="20" height="7" rx="2" fill="#9b78ec"/><circle cx="24" cy="25" r="6" fill="#33a852"/><path d="M21 25l2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ export:'<path d="M3 12h10l3 3h13v13H3z" fill="#f2b632" stroke="#a8720b" stroke-width="1.2"/><path d="M16 22V5M10.5 10L16 4.5 21.5 10" stroke="#d23b2a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
+ import:'<path d="M3 12h10l3 3h13v13H3z" fill="#f2b632" stroke="#a8720b" stroke-width="1.2"/><path d="M16 4v17M10.5 15.5L16 21l5.5-5.5" stroke="#33a852" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
+ refresh:'<path d="M25 13A9.5 9.5 0 107 19" stroke="#2f6fd6" stroke-width="3" stroke-linecap="round"/><path d="M26 5v8h-8" stroke="#2f6fd6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+ html:'<rect x="5" y="3" width="22" height="26" rx="2" fill="#fff" stroke="#6b7a90" stroke-width="1.4"/><path d="M12 12l-4 4 4 4M20 12l4 4-4 4M17.5 10l-3 12" stroke="#e07a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+ key:'<circle cx="11" cy="14" r="7" fill="#f4c542" stroke="#9d780e" stroke-width="1.3"/><circle cx="9" cy="12" r="2" fill="#fff"/><path d="M16 18l11 9M22 23l2-3M25 26l2-3" stroke="#9d780e" stroke-width="2.6" stroke-linecap="round"/>',
+ help:'<circle cx="16" cy="16" r="12" fill="#2f6fd6"/><path d="M12 12.5a4 4 0 117 2.5c-1.6 1.1-3 1.8-3 4" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="16" cy="23.5" r="1.7" fill="#fff"/>',
+ gear:'<circle cx="16" cy="16" r="5" fill="none" stroke="#3567b8" stroke-width="3"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5M6.8 6.8l3.5 3.5M21.7 21.7l3.5 3.5M6.8 25.2l3.5-3.5M21.7 10.3l3.5-3.5" stroke="#3567b8" stroke-width="3" stroke-linecap="round"/>'});
+document.querySelectorAll('[data-ic]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svgI(b.dataset.ic))});
+S.folders=[];S.estClosed=new Set();S.rep='type';S.setSec='general';S.tsel=null;
+const SET=(()=>{const d={company:'',cur:'',snapPx:12,defWaste:'',defHeight:''};try{return {...d,...JSON.parse(localStorage.getItem('tkd:set')||'{}')}}catch(e){return d}})();
+const saveSET=()=>{try{localStorage.setItem('tkd:set',JSON.stringify(SET))}catch(e){}};
+const money=v=>(SET.cur?SET.cur+' ':'')+fmt(v);
+function showTab(tab){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.tab===tab));document.querySelectorAll('.ribbon').forEach(r=>r.hidden=r.dataset.panel!==tab);
+ const v=['est','tpl','rep','set','help'].includes(tab)?tab:'draw';document.body.dataset.view=v;document.querySelectorAll('.view').forEach(x=>x.hidden=x.dataset.view!==v);refreshView();if(v==='draw'){draw();scheduleHi()}}
+function refreshView(){const v=document.body.dataset.view;if(v==='est')renderEst();if(v==='tpl')renderTplGrid();if(v==='rep')renderReport();if(v==='set')renderSettings();if(v==='help')renderHelp()}
+function printHTML(html){$('#printArea').innerHTML=html;try{window.print()}catch(e){toast('Printing is not available here — use Export to HTML or Excel')}}
+async function pageCanvas(pg){const s=pg.kind==='img'?Math.min(1,8000/Math.max(pg.w,pg.h)):Math.min(3,6000/Math.max(pg.w,pg.h));const c=document.createElement('canvas');c.width=Math.round(pg.w*s);c.height=Math.round(pg.h*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+ if(pg.kind==='pdf')await pg.pdfPage.render({canvasContext:x,viewport:vpAt(pg,s)}).promise;else{x.save();x.scale(s,s);drawSheet(x,pg);x.restore()}
+ const f=Math.max(1,s/1.5);x.save();x.scale(f,f);drawItems(x,pg,{z:s/f,ox:0,oy:0},true);drawNotes(x,pg,{z:s/f,ox:0,oy:0},true);x.restore();return c}
+$('#bPrint').onclick=async()=>{const pg=S.cur;if(!pg)return toast('Open a drawing first');toast('Preparing page…');const c=await pageCanvas(pg);printHTML(`<div class="phead"><span>${esc(pg.name)}</span><span>${pg.scale?esc(pg.slabel):'Not scaled'}</span></div><img src="${c.toDataURL('image/png')}" alt="">`)};
+$('#bCopyImg').onclick=async()=>{const pg=S.cur;if(!pg)return toast('Open a drawing first');try{const c=await pageCanvas(pg);const blob=await new Promise(r=>c.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);toast('Page copied — paste it into an email or document')}catch(e){toast('Copying pictures is blocked here — use Save Screenshot instead')}};
+/* page tab */
+$('#bAddPages').onclick=()=>$('#fi').click();
+$('#bRotL').onclick=()=>{for(let i=0;i<3;i++)rotatePage(true);toast('Page rotated left')};
+$('#bRot180').onclick=()=>{rotatePage(true);rotatePage(true);toast('Page rotated 180°')};
+$('#bBatchRot').onclick=()=>{const cur=S.cur;if(!cur)return toast('Open a drawing first');if(cur.kind==='demo')return toast('The sample plan cannot be rotated');const list=S.pages.filter(p=>p.fileId===cur.fileId);for(const p of list){S.cur=p;rotatePage(true)}setPage(cur);toast(list.length+(list.length===1?' page':' pages')+' rotated 90°')};
+$('#bBatchRen').onclick=()=>{if(!S.pages.length)return toast('Open a drawing first');modal(`<h3>Batch rename pages</h3><p>Use {n} for the page number and {name} for the current name.</p><label class="fld"><span>New name</span><input id="brP" value="Page {n}"></label><div class="grid2"><label class="fld"><span>Start number</span><input id="brS" type="number" value="1"></label><label class="fld"><span>Pages</span><select id="brW"><option value="file">This file</option><option value="all">All pages</option></select></label></div>`,()=>{const pat=$('#brP').value||'Page {n}';let n=Math.round(num($('#brS').value))||1;const list=$('#brW').value==='all'?S.pages:S.pages.filter(p=>p.fileId===S.cur?.fileId);commit();for(const p of list){p.name=pat.replace(/\{n\}/g,String(n++)).replace(/\{name\}/g,p.name)}renderPages();renderStatus();toast(list.length+(list.length===1?' page':' pages')+' renamed')},'Rename')};
+$('#bClosePg').onclick=()=>{const pg=S.cur;if(!pg)return toast('Open a drawing first');const n=S.items.reduce((s,it)=>s+it.shapes.filter(x=>x.pg===pg.id).length,0);
+ modal(`<h3>Close “${esc(pg.name)}”?</h3><p>The page and its ${n} takeoff shape${n===1?'':'s'} are removed from this job. This cannot be undone.</p>`,()=>{const i=S.pages.indexOf(pg);for(const it of S.items)it.shapes=it.shapes.filter(x=>x.pg!==pg.id);S.notes=S.notes.filter(x=>x.pg!==pg.id);S.pages.splice(i,1);if(pg.kind==='demo')S.sample=false;if(!S.pages.some(p=>p.fileId===pg.fileId))delete S.files[pg.fileId];lowCache.delete(pg.id);UNDO.length=0;REDO.length=0;S.cur=null;S.selShape=null;const nx=S.pages[Math.min(i,S.pages.length-1)];if(nx)setPage(nx);else{banner('');renderAll()}changed()},'Close page')};
+/* tools tab */
+function targetShapes(){const s=getSelShape();if(s)return [s.sh];const it=selItem();if(!it||!S.cur)return [];return it.shapes.filter(x=>x.pg===S.cur.id)}
+function xform(fn,label){const shs=targetShapes();if(!shs.length)return toast('Select a takeoff item or shape on this page first');const all=shs.flatMap(s=>s.pts),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),c=[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2];
+ commit();for(const sh of shs)sh.pts=sh.pts.map(p=>{const q=fn(p[0]-c[0],p[1]-c[1]);return [q[0]+c[0],q[1]+c[1]]});changed();toast(label)}
+$('#bItRotL').onclick=()=>xform((x,y)=>[y,-x],'Takeoff rotated left');$('#bItRotR').onclick=()=>xform((x,y)=>[-y,x],'Takeoff rotated right');
+$('#bItFlipV').onclick=()=>xform((x,y)=>[x,-y],'Takeoff flipped vertically');$('#bItFlipH').onclick=()=>xform((x,y)=>[-x,y],'Takeoff flipped horizontally');
+$('#bPitch').onclick=()=>{const it=selItem();const ov=modal(`<h3>Pitch calculator</h3><p>Enter rise and run (for example 4 in 12), or an angle.</p><div class="grid2"><label class="fld"><span>Rise</span><input id="pR" type="number" step="any" value="4"></label><label class="fld"><span>Run</span><input id="pN" type="number" step="any" value="12"></label></div><label class="fld"><span>or angle (°)</span><input id="pA" type="number" step="any" placeholder="e.g. 22.5"></label><div class="qbox" id="pOut"></div>`,()=>{const a=pitchCalc().a;if(!(a>0&&a<89)){toast('Enter a pitch first');return false}if(!it||it.type!=='area'){toast('Angle '+fmt(a,2)+'° — select an area item to apply it');return}commit();it.props.slope=String(Math.round(a*100)/100);changed();toast('Slope '+fmt(a,2)+'° applied to '+it.name)},it&&it.type==='area'?'Apply to '+it.name:'Close');
+ const upd=()=>{const r=pitchCalc();$('#pOut').innerHTML=r.a>0?`<dl><dt>Angle</dt><dd>${fmt(r.a,2)}°</dd><dt>Slope factor (area)</dt><dd>${fmt(1/Math.cos(r.a*Math.PI/180),4)}</dd><dt>Hip / valley factor</dt><dd>${fmt(Math.sqrt(2+Math.tan(r.a*Math.PI/180)**2)/Math.SQRT2,4)}</dd><dt>Pitch</dt><dd>${fmt(12*Math.tan(r.a*Math.PI/180),2)} in 12</dd></dl>`:'<span class="mute">Enter values</span>'};ov.addEventListener('input',upd);upd()};
+function pitchCalc(){const A=num($('#pA')?.value);if(A>0)return {a:A};const r=num($('#pR')?.value),n=num($('#pN')?.value);return {a:n>0?Math.atan(r/n)*180/Math.PI:0}}
+$('#bTri').onclick=()=>{const ov=modal(`<h3>Triangulate</h3><p>Area of a triangle from its three sides (${esc(u().len)}).</p><div class="grid2"><label class="fld"><span>Side A</span><input id="tA" type="number" step="any"></label><label class="fld"><span>Side B</span><input id="tB" type="number" step="any"></label></div><label class="fld"><span>Side C</span><input id="tC" type="number" step="any"></label><div class="qbox" id="tOut"><span class="mute">Enter three sides</span></div>`,null,'Close');
+ const upd=()=>{const a=num($('#tA').value),b=num($('#tB').value),c=num($('#tC').value),s2=(a+b+c)/2,v=s2*(s2-a)*(s2-b)*(s2-c);$('#tOut').innerHTML=a&&b&&c?(v>0?`<div class="big">${fmt(Math.sqrt(v))}<small>${esc(u().area)}</small></div><dl><dt>Perimeter</dt><dd>${fmt(a+b+c)} ${esc(u().len)}</dd></dl>`:'<span class="warn">These sides cannot make a triangle</span>'):'<span class="mute">Enter three sides</span>'};ov.addEventListener('input',upd);const no=ov.querySelector('[data-m=no]');if(no)no.remove()};
+/* view tab */
+$('#bShowL').onclick=()=>document.body.classList.toggle('lcol');$('#bShowR').onclick=()=>document.body.classList.toggle('rcol');$('#bFit2').onclick=fit;
+/* estimating */
+const allGroups=()=>[...new Set([...S.folders,...S.items.map(i=>i.group||'General')])];
+function renderEst(){
+ const groups=allGroups();let gp=0;const rows=[];
+ for(const g of groups){const rs=S.items.filter(i=>(i.group||'General')===g).map(it=>({it,q:qty(it)}));const fp=rs.reduce((s,x)=>s+(x.q.price||0),0);gp+=fp;const closed=S.estClosed.has(g);
+  rows.push(`<tr class="fold"><td><span class="nmc"><button class="tw" data-fx="${esc(g)}" aria-label="${closed?'Expand':'Collapse'} folder">${closed?'+':'−'}</button><span class="ti">${svgI('folder')}</span>${esc(g)} <span class="mute" style="font-weight:500">(${rs.length})</span></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="n">${fp?money(fp):''}</td><td></td></tr>`);
+  if(closed)continue;
+  for(const {it,q} of rs){const pq=q.ww,each=pq?q.price/pq:0;
+   rows.push(`<tr class="${it.id===S.sel?'sel':''}" data-eid="${it.id}"><td style="padding-left:28px"><span class="nmc"><span class="ti" style="color:${it.color}">${TICON[it.type]}</span><input class="ce" data-ek="name" value="${esc(it.name)}" aria-label="Item name"></span></td><td><input class="ce" data-ek="desc" value="${esc(it.desc||'')}" aria-label="Description"></td><td class="n q">${q.unit==='ea'?fmt(pq,0):fmt(pq)}</td><td>${esc(q.bunit)}</td><td class="n"><input class="ce n" data-ek="cost" type="number" step="any" value="${esc(it.props.cost)}" placeholder="0.00" aria-label="Cost each"></td><td class="n"><input class="ce n" data-ek="markup" type="number" step="any" value="${esc(it.props.markup||'')}" placeholder="0" aria-label="Markup percent"></td><td class="n">${each?money(each):''}</td><td class="n">${q.price?money(q.price):''}</td><td><span class="swb" style="background:${it.color}"></span></td></tr>`);
+   q.parts.forEach((x,i)=>{const rate=num(x.pt.mat)+num(x.pt.lab);rows.push(`<tr class="pt" data-eid="${it.id}"><td><span class="ti">${svgI('part')}</span>${esc(x.pt.name||'Part '+(i+1))}</td><td>${esc(x.pt.formula||'')}</td><td class="n">${Number.isFinite(x.q)?fmt(x.q):'—'}</td><td>${esc(x.pt.unit||'')}</td><td class="n">${rate?money(rate):''}</td><td class="n">${q.markup?fmt(q.markup,1):''}</td><td></td><td class="n">${x.cost?money(x.cost*(1+q.markup/100)):''}</td><td></td></tr>`)});
+  }}
+ $('#estGrid').innerHTML=`<thead><tr><th style="width:30%;min-width:260px">Name</th><th style="width:22%;min-width:150px">Description</th><th class="n">Qty</th><th>Units</th><th class="n">Cost each</th><th class="n">Markup %</th><th class="n">Price each</th><th class="n">Price total</th><th>Colour</th></tr></thead><tbody>${rows.join('')||'<tr><td colspan="9" class="mute">No takeoff items yet. Use New Area, New Linear or New Count.</td></tr>'}</tbody><tfoot><tr><td>Estimate total</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="n">${money(gp)}</td><td></td></tr></tfoot>`;
+ $('#estNote').textContent=S.items.length+' items · '+groups.length+' folders';
+}
+let estPre=null;
+$('#estGrid').addEventListener('focusin',e=>{if(e.target.dataset.ek)estPre=snapshot()});
+$('#estGrid').addEventListener('change',e=>{const t=e.target,k=t.dataset.ek;if(!k)return;const it=S.items.find(i=>i.id===t.closest('[data-eid]')?.dataset.eid);if(!it)return;if(estPre){UNDO.push(estPre);REDO.length=0;estPre=null}
+ if(k==='name')it.name=t.value||it.name;else if(k==='desc')it.desc=t.value;else it.props[k]=t.value;renderEst();renderItems();renderSummary();autosave()});
+$('#estGrid').addEventListener('click',e=>{const fx=e.target.closest('[data-fx]');if(fx){const g=fx.dataset.fx;S.estClosed.has(g)?S.estClosed.delete(g):S.estClosed.add(g);renderEst();return}
+ const r=e.target.closest('[data-eid]');if(r&&S.sel!==r.dataset.eid){S.sel=r.dataset.eid;S.selShape=null;document.querySelectorAll('#estGrid tr.sel').forEach(x=>x.classList.remove('sel'));document.querySelectorAll(`#estGrid tr[data-eid="${r.dataset.eid}"]:not(.pt)`).forEach(x=>x.classList.add('sel'));renderProps();renderItems()}});
+const curFolder=()=>selItem()?.group||S.folders[S.folders.length-1]||'General';
+$('#bEFolder').onclick=()=>modal('<h3>New folder</h3><label class="fld"><span>Folder name</span><input id="fN" placeholder="e.g. Substructure"></label>',()=>{const v=$('#fN').value.trim();if(!v){toast('Type a folder name');return false}if(!allGroups().includes(v)){commit();S.folders.push(v)}S.estClosed.delete(v);refreshView();autosave()},'Create');
+const estNew=type=>{commit();const g=curFolder();const it=newItem(type);it.group=g;S.sel=it.id;S.selShape=null;renderItems();renderSummary();refreshView();toast(it.name+' added to '+g+' — draw it on the Home tab')};
+$('#bEArea').onclick=()=>estNew('area');$('#bELinear').onclick=()=>estNew('linear');$('#bECount').onclick=()=>estNew('count');
+$('#bEPart').onclick=()=>{const it=selItem();if(!it)return toast('Select an item first');modal(`<h3>New part for ${esc(it.name)}</h3><label class="fld"><span>Part name</span><input id="npN" placeholder="e.g. Concrete"></label><label class="fld"><span>Formula</span><input id="npF" placeholder="e.g. Area*Depth*1.05" spellcheck="false"></label><div class="grid2"><label class="fld"><span>Unit</span><input id="npU" placeholder="m³"></label><label class="fld"><span>Material rate</span><input id="npM" type="number" step="any"></label></div><label class="fld"><span>Labour rate</span><input id="npL" type="number" step="any"></label>`,()=>{commit();(it.parts=it.parts||[]).push({name:$('#npN').value.trim(),formula:$('#npF').value.trim(),unit:$('#npU').value.trim(),mat:$('#npM').value,lab:$('#npL').value});changed();refreshView()},'Add part')};
+function deleteItem(it){modal(`<h3>Delete “${esc(it.name)}”?</h3><p>Its ${it.shapes.length} shape${it.shapes.length===1?'':'s'} will be removed. You can undo this.</p>`,()=>{commit();S.items=S.items.filter(i=>i!==it);S.sel=null;S.selShape=null;changed();refreshView()},'Delete')}
+$('#bEDel').onclick=()=>{const it=selItem();if(!it)return toast('Select an item first');deleteItem(it)};
+$('#bEExp').onclick=()=>{S.estClosed.clear();renderEst()};$('#bECol').onclick=()=>{allGroups().forEach(g=>S.estClosed.add(g));renderEst()};
+$('#bEXlsx').onclick=exportXlsx;$('#bRXlsx').onclick=exportXlsx;
+$('#bEPrint').onclick=()=>printHTML(`<div class="paper">${reportHTML('folder')}</div>`);
+/* templates manager */
+function tplRows(){return [...TPL.map((t,i)=>({t,k:'b:'+i,src:'Built-in'})),...savedTpls().map((t,i)=>({t,k:'s:'+i,src:'My template'}))]}
+function renderTplGrid(){const rows=tplRows();$('#tplGrid').innerHTML=`<thead><tr><th style="min-width:220px">Name</th><th>Type</th><th>Folder</th><th>Parts</th><th>Source</th></tr></thead><tbody>${rows.map(({t,k,src})=>`<tr data-ti="${k}" class="${S.tsel===k?'sel':''}"><td><span class="ti" style="color:var(--mute)">${TICON[t.type]}</span>${esc(t.name)}</td><td>${TYPE_LABEL[t.type]}</td><td>${esc(t.group||'General')}</td><td style="white-space:normal">${esc((t.parts||[]).map(p=>Array.isArray(p)?p[0]:p.name).filter(Boolean).join(', '))}</td><td>${src}</td></tr>`).join('')}</tbody>`}
+$('#tplGrid').addEventListener('click',e=>{const r=e.target.closest('[data-ti]');if(!r)return;S.tsel=r.dataset.ti;renderTplGrid()});
+$('#tplGrid').addEventListener('dblclick',e=>{const r=e.target.closest('[data-ti]');if(r){S.tsel=r.dataset.ti;$('#bTUse').click()}});
+const tplBySel=()=>{if(!S.tsel)return null;const [k,i]=S.tsel.split(':');return k==='b'?{t:TPL[+i],saved:false}:{t:savedTpls()[+i],saved:true,i:+i}};
+$('#bTUse').onclick=()=>{const x=tplBySel();if(!x||!x.t)return toast('Select a template first');fromTemplate(x.t,x.saved);showTab('home')};
+$('#bTNew').onclick=()=>{const it=selItem();if(!it)return toast('Select an item in the job first');saveTemplate(it);renderTplGrid()};
+$('#bTDel').onclick=()=>{const x=tplBySel();if(!x||!x.t)return toast('Select a template first');if(!x.saved)return toast('Built-in templates cannot be deleted');modal(`<h3>Delete template “${esc(x.t.name)}”?</h3>`,()=>{const l=savedTpls();l.splice(x.i,1);try{localStorage.setItem('tkd:tpl',JSON.stringify(l))}catch(e){}S.tsel=null;renderTplGrid();renderTplList()},'Delete')};
+$('#bTExp').onclick=()=>{const l=savedTpls();if(!l.length)return toast('You have no saved templates yet');saveFile('takeoffdesk-templates.json',JSON.stringify({app:'TakeoffDesk',templates:l},null,1))};
+$('#bTImp').onclick=()=>$('#tplFi').click();
+$('#tplFi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());const inc=(o.templates||[]).filter(t=>t&&TYPE_LABEL[t.type]&&t.name).map(t=>({name:String(t.name),type:t.type,group:String(t.group||'General'),color:okColor(t.color)?t.color:COLORS[0],props:typeof t.props==='object'&&t.props?t.props:{},parts:Array.isArray(t.parts)?t.parts:[],vars:Array.isArray(t.vars)?t.vars:[]}));const l=savedTpls().filter(x=>!inc.some(y=>y.name===x.name));localStorage.setItem('tkd:tpl',JSON.stringify([...l,...inc]));renderTplGrid();renderTplList();toast(inc.length+' templates imported')}catch(err){toast('That file is not a TakeoffDesk templates file')}};
+/* reports */
+const REPS=[['type','All items (by type, by folder)'],['folder','All items (by folder)'],['parts','Parts list'],['pages','Takeoff by page'],['quote','Quote summary']];
+function reportHTML(kind){
+ const title=Object.fromEntries(REPS)[kind];const rows=summaryRows();const d=new Date().toLocaleDateString();
+ const head=`<div class="meta"><span>${esc(SET.company||'')}</span><span>${esc(S.name||'')}</span></div><h1>${esc(title)}</h1>`;
+ const th='<tr><th>Name</th><th>Description</th><th class="n">Qty</th><th>Units</th><th class="n">Cost</th><th class="n">Markup %</th><th class="n">Price each</th><th class="n">Price total</th></tr>';
+ const tr=({it,q})=>`<tr><td>${esc(it.name)}</td><td>${esc(it.desc||'')}</td><td class="n">${q.bunit==='ea'?fmt(q.ww,0):fmt(q.ww)}</td><td>${esc(q.bunit)}</td><td class="n">${money(num(it.props.cost))}</td><td class="n">${fmt(q.markup,2)}</td><td class="n">${money(q.ww?q.price/q.ww:0)}</td><td class="n">${money(q.price)}</td></tr>`;
+ const sub=rs=>{const units=[...new Set(rs.map(r=>r.q.bunit))];const qs=units.length===1?fmt(rs.reduce((s,r)=>s+r.q.ww,0)):'';return `<tr class="sub"><td></td><td></td><td class="n">${qs}</td><td></td><td></td><td></td><td></td><td class="n">${money(rs.reduce((s,r)=>s+(r.q.price||0),0))}</td></tr>`};
+ const grand=`<div class="grand">Total: ${money(rows.reduce((s,r)=>s+(r.q.price||0),0))}</div>`;
+ let body='';
+ if(!rows.length)body='<p style="text-align:center;color:#777">No takeoff items yet.</p>';
+ else if(kind==='type'){for(const ty of ['area','linear','count']){const rt=rows.filter(r=>r.it.type===ty);if(!rt.length)continue;body+=`<h2>Type: ${({area:'Area',linear:'Linear',count:'Count'})[ty]}</h2>`;for(const g of [...new Set(rt.map(r=>r.it.group||'General'))]){const rs=rt.filter(r=>(r.it.group||'General')===g);body+=`<h3>Folder: ${esc(g)}</h3><table>${th}${rs.map(tr).join('')}${sub(rs)}</table>`}}body+=grand}
+ else if(kind==='folder'){for(const g of [...new Set(rows.map(r=>r.it.group||'General'))]){const rs=rows.filter(r=>(r.it.group||'General')===g);body+=`<h3>Folder: ${esc(g)}</h3><table>${th}${rs.map(tr).join('')}${sub(rs)}</table>`}body+=grand}
+ else if(kind==='parts'){const withP=rows.filter(r=>r.q.parts.length);body=withP.length?withP.map(({it,q})=>`<h3>${esc(it.name)} — ${q.unit==='ea'?fmt(q.main,0):fmt(q.main)} ${esc(q.unit)}</h3><table><tr><th>Part</th><th>Formula</th><th class="n">Qty</th><th>Units</th><th class="n">Material</th><th class="n">Labour</th><th class="n">Cost</th></tr>${q.parts.map(x=>`<tr><td>${esc(x.pt.name||'')}</td><td>${esc(x.pt.formula||'')}</td><td class="n">${Number.isFinite(x.q)?fmt(x.q):'—'}</td><td>${esc(x.pt.unit||'')}</td><td class="n">${money(num(x.pt.mat))}</td><td class="n">${money(num(x.pt.lab))}</td><td class="n">${money(x.cost)}</td></tr>`).join('')}<tr class="sub"><td></td><td></td><td></td><td></td><td></td><td></td><td class="n">${money(q.pcost)}</td></tr></table>`).join(''):'<p style="text-align:center;color:#777">No items have parts yet. Add parts in the Templates, Parts, Inputs panel.</p>'}
+ else if(kind==='pages'){for(const pg of S.pages){const rs=S.items.map(it=>({it,q:qty(it,pg.id)})).filter(r=>r.q.n);if(!rs.length)continue;body+=`<h3>${esc(pg.name)} <span style="font-weight:500;color:#666">(${pg.scale?esc(pg.slabel):'not scaled'})</span></h3><table><tr><th>Name</th><th>Folder</th><th class="n">Quantity</th><th>Units</th><th class="n">Shapes</th></tr>${rs.map(({it,q})=>`<tr><td>${esc(it.name)}</td><td>${esc(it.group||'General')}</td><td class="n">${q.unit==='ea'?fmt(q.main,0):fmt(q.main)}</td><td>${esc(q.unit)}</td><td class="n">${q.n}</td></tr>`).join('')}</table>`}}
+ else if(kind==='quote'){const gs=[...new Set(rows.map(r=>r.it.group||'General'))];body=`<table><tr><th>Section</th><th class="n">Items</th><th class="n">Cost</th><th class="n">Price</th></tr>${gs.map(g=>{const rs=rows.filter(r=>(r.it.group||'General')===g);return `<tr><td>${esc(g)}</td><td class="n">${rs.length}</td><td class="n">${money(rs.reduce((s,r)=>s+(r.q.total||0),0))}</td><td class="n">${money(rs.reduce((s,r)=>s+(r.q.price||0),0))}</td></tr>`}).join('')}</table>${grand}`}
+ return head+body+`<div class="foot"><span>${esc(d)}</span><span>Generated by TakeoffDesk</span><span>${esc(u().len==='m'?'Metric':'Imperial')}</span></div>`;
+}
+function renderReport(){$('#repList').innerHTML=REPS.map(([k,l])=>`<div class="tn${S.rep===k?' sel':''}" data-rep="${k}"><span class="ti">${svgI('summary')}</span><span class="nm">${esc(l)}</span></div>`).join('');$('#repPaper').innerHTML=reportHTML(S.rep)}
+$('#repList').addEventListener('click',e=>{const r=e.target.closest('[data-rep]');if(r){S.rep=r.dataset.rep;renderReport()}});
+$('#bRRefresh').onclick=()=>{renderReport();toast('Report refreshed')};
+$('#bRPrint').onclick=()=>printHTML(`<div class="paper">${reportHTML(S.rep)}</div>`);
+$('#bRHtml').onclick=()=>{const css=[...document.styleSheets].flatMap(ss=>{try{return [...ss.cssRules].map(r=>r.cssText).filter(t=>t.startsWith('.paper'))}catch(e){return []}}).join('\n');
+ saveFile(safeName()+' report.html',`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(Object.fromEntries(REPS)[S.rep])}</title><style>body{background:#eee;margin:0;padding:20px}${css}@media print{body{background:#fff;padding:0}.paper{box-shadow:none}}</style></head><body><div class="paper">${reportHTML(S.rep)}</div></body></html>`)};
+/* settings */
+const SETS=[['general','General'],['interface','Interface'],['takeoff','Takeoff Tools'],['snapping','Snapping'],['zoom','Zoom / Pan'],['keys','Keyboard Hotkeys'],['advanced','Advanced']];
+const KEYLIST=[['V','Select and edit'],['H or hold Space','Pan'],['A','Area'],['R','Rectangle area'],['L','Linear'],['C','Count'],['X','Cut-out'],['M','Measure'],['K','Calibrate scale (Dimension)'],['T','Text note'],['W','Arrow'],['B','Highlighter'],['U','Revision cloud'],['S','Snap on / off'],['O','Ortho on / off'],['N','Snap onto lines'],['F','Fit page'],['+ / −','Zoom in / out'],['Enter, double-click, right-click','Finish shape'],['Backspace','Remove last point / delete selected'],['Esc','Cancel'],['Shift (hold)','Straight lines while drawing'],['Ctrl/⌘+Z, Ctrl/⌘+Shift+Z','Undo / redo'],['Ctrl/⌘+C, V, D','Copy, paste, duplicate'],['Ctrl/⌘+S, Ctrl/⌘+O','Save / open'],['PageUp / PageDown','Previous / next page']];
+function renderSettings(){
+ $('#setList').innerHTML=SETS.map(([k,l])=>`<div class="tn${S.setSec===k?' sel':''}" data-sec="${k}"><span class="ti">${svgI('gear')}</span><span class="nm">${l}</span></div>`).join('');
+ const fi=(id,lab,val,type='text',ph='')=>`<label class="fld"><span>${lab}</span><input id="${id}" type="${type}" ${type==='number'?'step="any"':''} value="${esc(val??'')}" placeholder="${esc(ph)}"></label>`;
+ const b=$('#setBody'),sec=S.setSec;
+ if(sec==='general')b.innerHTML=`<h2>General</h2><p>Shown on reports and saved files.</p>${fi('sCo','Company name',SET.company,'text','Your company')}${fi('sJob','Job name',S.name,'text','e.g. Villa 12, Al Barsha')}${fi('sCur','Currency symbol',SET.cur,'text','e.g. AED, $, LKR')}`;
+ if(sec==='interface')b.innerHTML=`<h2>Interface</h2><p>Colours and units.</p><label class="fld"><span>Theme</span><select id="sUi">${[...$('#ui').options].map(o=>`<option value="${o.value}"${o.value===$('#ui').value?' selected':''}>${o.text}</option>`).join('')}</select></label><label class="fld"><span>Units</span><select id="sUn">${[...$('#units').options].map(o=>`<option value="${o.value}"${o.value===S.units?' selected':''}>${o.text}</option>`).join('')}</select></label><label class="chk"><input type="checkbox" id="sLab"${S.labels?' checked':''}> Show quantities on the drawing</label>`;
+ if(sec==='takeoff')b.innerHTML=`<h2>Takeoff Tools</h2><p>Defaults for new items.</p>${fi('sWaste','Default waste %',SET.defWaste,'number','0')}${fi('sHt','Default height for new linear items ('+esc(u().len)+')',SET.defHeight,'number','')}`;
+ if(sec==='snapping')b.innerHTML=`<h2>Snapping</h2><p>Endpoint snapping works on vector PDFs.</p>${fi('sSnap','Snap radius (screen pixels)',SET.snapPx,'number','12')}${fi('sSkip','Skip drawing lines shorter than (mm on paper)',S.hatch,'number','1')}<label class="chk"><input type="checkbox" id="sSnapOn"${S.snapOn?' checked':''}> Snap is on</label><label class="chk"><input type="checkbox" id="sNear"${S.nearOn?' checked':''}> Also snap onto lines</label>`;
+ if(sec==='zoom')b.innerHTML=`<h2>Zoom / Pan</h2><p>Mouse and trackpad behaviour.</p><label class="fld"><span>Mouse wheel</span><select id="sWh"><option value="zoom"${S.wheel==='zoom'?' selected':''}>Zooms (mouse)</option><option value="trackpad"${S.wheel==='trackpad'?' selected':''}>Pans, pinch zooms (trackpad)</option></select></label>`;
+ if(sec==='keys')b.innerHTML=`<h2>Keyboard Hotkeys</h2><p>Shortcuts work when the drawing has focus.</p><table class="grid"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody>${KEYLIST.map(([k,a])=>`<tr><td><b>${esc(k)}</b></td><td>${esc(a)}</td></tr>`).join('')}</tbody></table>`;
+ if(sec==='advanced')b.innerHTML=`<h2>Advanced</h2><p>Data kept in this browser or app only.</p><div class="acts"><button class="b" id="sClrAuto">Clear autosaved takeoff</button><button class="b warn" id="sClrTpl">Delete my templates</button></div>`;
+}
+$('#setList').addEventListener('click',e=>{const r=e.target.closest('[data-sec]');if(r){S.setSec=r.dataset.sec;renderSettings()}});
+$('#setBody').addEventListener('change',e=>{const t=e.target,id=t.id;
+ if(id==='sCo')SET.company=t.value;if(id==='sCur')SET.cur=t.value.trim();if(id==='sJob'){S.name=t.value.trim()||'Untitled takeoff';autosave()}
+ if(id==='sWaste')SET.defWaste=t.value;if(id==='sHt')SET.defHeight=t.value;if(id==='sSnap')SET.snapPx=clamp(num(t.value)||12,4,40);
+ if(id==='sSkip'){$('#hatch').value=t.value;$('#hatch').dispatchEvent(new Event('change'))}
+ if(id==='sSnapOn'&&t.checked!==S.snapOn)toggleSnap();if(id==='sNear'){S.nearOn=t.checked;renderTools()}
+ if(id==='sUi'){$('#ui').value=t.value;applyUI(t.value)}if(id==='sUn'){$('#units').value=t.value;$('#units').dispatchEvent(new Event('change'))}
+ if(id==='sLab'){S.labels=t.checked;renderTools()}if(id==='sWh'){$('#wheel').value=t.value;$('#wheel').dispatchEvent(new Event('change'))}
+ saveSET();toast('Setting saved')});
+$('#setBody').addEventListener('click',e=>{if(e.target.id==='sClrAuto'){try{localStorage.removeItem('tkd:v1')}catch(x){}toast('Autosaved takeoff cleared')}if(e.target.id==='sClrTpl')modal('<h3>Delete all my templates?</h3><p>Built-in templates stay.</p>',()=>{try{localStorage.removeItem('tkd:tpl')}catch(x){}renderTplList();toast('Your templates were deleted')},'Delete')});
+$('#bSReset').onclick=()=>modal('<h3>Reset settings to defaults?</h3>',()=>{Object.assign(SET,{company:'',cur:'',snapPx:12,defWaste:'',defHeight:''});saveSET();renderSettings();toast('Settings reset')},'Reset');
+/* help */
+function renderHelp(){$('#helpBody').innerHTML=`<h1>TakeoffDesk help</h1><h2>Getting started</h2><ol><li><b>Open</b> a PDF, TIF, PNG or JPG drawing (Home › Open, or drag files onto the page).</li><li>Set the <b>Scale</b> from a preset, or use <b>Dimension</b> to click a known dimension and type its length.</li><li>Choose <b>Area</b>, <b>Linear</b> or <b>Count</b> and click on the drawing. Double-click, right-click or press Enter to finish.</li><li>Add depth, height, waste, rates and parts in the <b>Templates, Parts, Inputs</b> panel, or start from a template.</li><li>Check totals on the <b>Estimating</b> tab and print or export them from <b>Reports</b>.</li></ol><h2>Keyboard shortcuts</h2><table><tr><th>Key</th><th>Action</th></tr>${KEYLIST.map(([k,a])=>`<tr><td><kbd>${esc(k)}</kbd></td><td>${esc(a)}</td></tr>`).join('')}</table><h2>About</h2><p style="text-align:center">TakeoffDesk 1.3 · open source (MIT) · <a href="https://github.com/surangang-art/takeoffdesk" target="_blank" rel="noopener">github.com/surangang-art/takeoffdesk</a></p>`}
+$('#bHKeys').onclick=()=>{S.setSec='keys';showTab('set')};
+document.body.dataset.view='draw';
 
 /* ---------- start ---------- */
 addDemo();setPage(S.pages[0]);renderAll();

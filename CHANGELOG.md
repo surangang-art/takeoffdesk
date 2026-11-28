@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.0 — 2026-11-28
+- Full ribbon: Home, Page, Tools, View, Estimating, Templates, Reports, Settings and Help tabs.
+- Page tab: add pages, rename and batch rename, rotate left / right / 180, batch rotate, page scale, copy page to clipboard, close page.
+- Tools tab: rotate and flip the selected takeoff, roof pitch calculator (angle, slope and hip/valley factors, apply to item), triangulate (area from three sides), export to Excel, save screenshot.
+- Estimating tab: full-screen estimate grid by folder with description, quantity, units, cost each, markup %, price each and price total, editable in place; parts shown under their items; new folder / area / linear / count / part, delete, expand / collapse all, print.
+- Templates tab: template manager — use, save from item, delete, export and import templates.
+- Reports tab: report layouts (all items by type and folder, by folder, parts list, takeoff by page, quote summary) on a printable page; print, export to Excel, CSV and HTML.
+- Settings tab: company name, job name, currency, theme, units, default waste and wall height, snap radius, skip-line size, mouse wheel, keyboard hotkeys, clearing saved data.
+- Help tab: getting started and shortcuts.
+- Items now have a description and markup %; Excel export adds markup, price total and description.
+- Home tab: Print the current page with its takeoff.
+
 ## 1.2.0 — 2026-11-28
 - New ribbon interface: Home, Page and View tabs with large tool buttons grouped as Job, Navigate, Zoom / Pan, Measure, Takeoff and Annotations.
 - Left panel "Pages, Bookmarks": a tree of pages with each page's takeoff items, quantities, colours and show/hide bulbs, plus search; accordion for Takeoff Summary and Notes.
