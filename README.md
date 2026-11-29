@@ -14,6 +14,7 @@ The layout is the familiar estimating-desk arrangement: a ribbon of tools across
 
 ## Features
 
+- **PlanSwift files:** open and save `.SwiftJob` jobs without losing PlanSwift data (see below).
 - **Drawings:** PDF (multi-page, vector), TIF/TIFF (multi-page, LZW and CCITT G4, reads the scan DPI), PNG, JPG.
 - **Scale:** metric presets (1:1 to 1:2500), imperial presets (decimal feet or feet-and-inches) (1/16" = 1'-0" to 1" = 100'), or **calibrate** from any known dimension (`6000` mm, `12'6"`). Apply to one page or the whole file.
 - **Takeoff tools:** Area, Rectangle, Linear, Count, Cut-out (deducts from an area), Measure.
@@ -52,6 +53,29 @@ Work is organised in **jobs**, the same way estimating desks work:
 ```
 job.json                 job number, description, notes, units, pages, scales, takeoff items, parts, markups, folders
 drawings/<id>.pdf|.tif…  the original drawing files, unchanged
+```
+
+## PlanSwift .SwiftJob files
+
+TakeoffDesk opens and saves PlanSwift `.SwiftJob` job files, so you can pass a job back and forth.
+
+- **Open:** Home › Open › *Open SwiftJob*, Tools › PlanSwift › *Open SwiftJob*, or drop a `.SwiftJob` file on the window. It becomes a new TakeoffDesk job with its pages, scales, folders, takeoff items (Area, Linear, Segment, Count), sections, cut-outs, arcs, colours, Qty and Price Each formulas, custom number properties, material parts and notes.
+- **Save:** Home › *SwiftJob* or Tools › PlanSwift › *Save as SwiftJob* writes one `.SwiftJob` file.
+- **Nothing is lost on the way through.** TakeoffDesk keeps the original PlanSwift data and only rewrites what you changed. Opening a PlanSwift job and saving it again without edits gives a byte-for-byte identical file. PlanSwift features TakeoffDesk does not show (legends, overlays, dimensions, phases, divisions, hatch and texture fills and so on) are kept untouched.
+- TakeoffDesk-only settings ride along in hidden properties named *TakeoffDesk Data* and *TakeoffDesk Job*; PlanSwift ignores them.
+
+Limits worth knowing:
+
+- Please check the first few files by opening them in PlanSwift. The format was worked out from sample PlanSwift 12 jobs (metric); imperial scales are assumed to be per foot.
+- PlanSwift keeps separate X and Y scales per page; TakeoffDesk uses one. Areas match exactly; lengths can differ slightly if the X and Y scales differ.
+- TakeoffDesk arrows, highlight boxes, clouds and images have no PlanSwift equivalent, so PlanSwift does not show them (they come back when the file is reopened in TakeoffDesk). Text notes become PlanSwift notes.
+- Count items: PlanSwift's `[Section Count]` counts each point separately in TakeoffDesk.
+
+`.SwiftJob` layout: a zip file containing
+
+```
+XMLData.XML                       the job tree: pages, folders, items, sections, properties
+Pages/<page name>/{GUID}.pdf      one single-page PDF per page
 ```
 
 ## Download
@@ -132,7 +156,7 @@ app-icon.png              source for all app icons (`npm run icons`)
 - PDF export of marked-up pages, and printing
 - Auto-count of repeated symbols
 - Overlay two drawing revisions to spot changes
-- Arc segments in areas and runs
+- Arc segments in areas and runs (arcs from PlanSwift files are already read)
 
 ## Licence
 

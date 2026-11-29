@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.0 — 2026-11-29
+- Open and save PlanSwift `.SwiftJob` files (Home › SwiftJob, Tools › PlanSwift, or the Open Job window). Opening one brings in its pages and scales, folders, Area / Linear / Segment / Count items with their sections, cut-outs and arcs, colours, Qty and Price Each formulas, custom number properties such as Pitch, material parts and notes.
+- Saving keeps everything TakeoffDesk does not change exactly as it was. A job opened from PlanSwift and saved again without edits gives a byte-for-byte identical `XMLData.XML` and the same page PDFs. Edits change only the items, sections, pages and notes you touched.
+- New jobs made in TakeoffDesk can be saved as `.SwiftJob` too: each page becomes a single-page PDF (multi-page PDFs are split; TIF and image pages are turned into PDF pages).
+- TakeoffDesk-only settings (waste %, markup, labour rates, other markups) travel inside the `.SwiftJob` in hidden properties so they come back when you reopen the file in TakeoffDesk.
+- Formulas understand COS, SIN, TAN, PI, RoundUp, RoundDown, Power, Mod, Log and more, so PlanSwift formulas like `[Area]/COS([Pitch]*PI/180)` calculate.
+- Jobs opened from PlanSwift keep the original PlanSwift data with the job and inside `.tdjob` backups.
+
 ## 1.5.0 — 2026-11-29
 - Properties window for every takeoff item (double-click it in the tree, or Properties… in the side panel): grouped grid of Name, Formula, Input units, Result and Output units for Item, Estimating, Takeoff Data, Work Breakdown Structure and Custom properties; Input and Advanced views; Show Normal / All.
 - Formulas use names in square brackets like `[Area] * [Depth] * 1.05`; Qty, Waste, Cost Each, Markup, Depth, Height, Thickness and Slope can be formulas; add your own custom properties with units and use them in parts.

@@ -15,11 +15,13 @@ const files = [
   ['pdfjs-dist/build/pdf.worker.min.js', 'pdf.worker.min.js'],
   ['pako/dist/pako.min.js', 'pako.min.js'],
   ['utif/UTIF.js', 'UTIF.js'],
+  ['pdf-lib/dist/pdf-lib.min.js', 'pdf-lib.min.js'],
 ];
 const licenses = [
   ['pdfjs-dist/LICENSE', 'pdfjs-LICENSE.txt'],
   ['pako/LICENSE', 'pako-LICENSE.txt'],
   ['utif/LICENSE', 'utif-LICENSE.txt'],
+  ['pdf-lib/LICENSE.md', 'pdf-lib-LICENSE.txt'],
 ];
 
 let missing = 0;
