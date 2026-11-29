@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
 <defs>
- <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A4D"/><stop offset="1" stop-color="#E8590C"/></linearGradient>
+ <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8EDBE"/><stop offset="1" stop-color="#22A862"/></linearGradient>
  <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
- <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#7A2A00" flood-opacity=".35"/></filter>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#0B4A2A" flood-opacity=".35"/></filter>
  <clipPath id="c"><rect x="204" y="196" width="616" height="640" rx="34"/></clipPath>
 </defs>
 <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#tile)"/>
@@ -39,11 +39,11 @@
 <g stroke="#2F6FD6" stroke-width="11.0" stroke-linecap="round" fill="none"><line x1="282.0" y1="311.0" x2="582.0" y2="311.0"/><line x1="282.0" y1="283.0" x2="282.0" y2="339.0"/><line x1="582.0" y1="283.0" x2="582.0" y2="339.0"/></g>
 <polygon points="282.0,311.0 324.0,291.0 324.0,331.0" fill="#2F6FD6"/>
 <polygon points="582.0,311.0 540.0,291.0 540.0,331.0" fill="#2F6FD6"/>
-<polygon points="282.0,366.0 582.0,366.0 582.0,516.0 712.0,516.0 712.0,736.0 282.0,736.0" fill="#E8590C" fill-opacity="0.3" stroke="#1B2638" stroke-width="20.0" stroke-linejoin="round"/>
-<rect x="260.0" y="344.0" width="44.0" height="44.0" rx="5.0" fill="#fff" stroke="#1B2638" stroke-width="11.0"/>
-<rect x="560.0" y="344.0" width="44.0" height="44.0" rx="5.0" fill="#fff" stroke="#1B2638" stroke-width="11.0"/>
-<rect x="560.0" y="494.0" width="44.0" height="44.0" rx="5.0" fill="#fff" stroke="#1B2638" stroke-width="11.0"/>
-<rect x="682.1" y="486.1" width="59.8" height="59.8" rx="8.0" fill="#1FA463" stroke="#fff" stroke-width="10.0"/>
-<rect x="690.0" y="714.0" width="44.0" height="44.0" rx="5.0" fill="#fff" stroke="#1B2638" stroke-width="11.0"/>
-<rect x="260.0" y="714.0" width="44.0" height="44.0" rx="5.0" fill="#fff" stroke="#1B2638" stroke-width="11.0"/>
+<polygon points="282.0,366.0 582.0,366.0 582.0,516.0 712.0,516.0 712.0,736.0 282.0,736.0" fill="#22A862" fill-opacity="0.28" stroke="#16324A" stroke-width="20.0" stroke-linejoin="round"/>
+<rect x="260.0" y="344.0" width="44.0" height="44.0" rx="5.0" fill="#fff" stroke="#16324A" stroke-width="11.0"/>
+<rect x="560.0" y="344.0" width="44.0" height="44.0" rx="5.0" fill="#fff" stroke="#16324A" stroke-width="11.0"/>
+<rect x="560.0" y="494.0" width="44.0" height="44.0" rx="5.0" fill="#fff" stroke="#16324A" stroke-width="11.0"/>
+<rect x="682.1" y="486.1" width="59.8" height="59.8" rx="8.0" fill="#FFB020" stroke="#fff" stroke-width="10.0"/>
+<rect x="690.0" y="714.0" width="44.0" height="44.0" rx="5.0" fill="#fff" stroke="#16324A" stroke-width="11.0"/>
+<rect x="260.0" y="714.0" width="44.0" height="44.0" rx="5.0" fill="#fff" stroke="#16324A" stroke-width="11.0"/>
 </svg>

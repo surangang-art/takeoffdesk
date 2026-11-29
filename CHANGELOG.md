@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.0 — 2026-11-29
+- Light green is the new TakeoffDesk colour: the app icon, `.tdjob` job-file icon and installer icon are a matching family, and the Light, Dark and Gray themes use a light green accent (buttons, selected items, panel headers). New takeoff items start in green.
+- Branded installers: the Windows setup file has its own icon (the app icon with a download badge) and green welcome and header pictures; on a Mac the disk window shows a green background with an arrow to drag TakeoffDesk into Applications.
+- Note: macOS always shows a downloaded `.dmg` file with the standard disk-image icon; the TakeoffDesk look appears once it is opened.
+
 ## 1.8.0 — 2026-11-29
 - Update notices. The desktop app checks GitHub for a newer published version when it starts and every few hours, and shows what's new with a button to download the right installer for Windows or Mac. Choose Later, or Skip this version.
 - The website shows "TakeoffDesk has been updated — Reload now" as soon as a new version is live, even if the page is already open.

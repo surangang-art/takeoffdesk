@@ -1,6 +1,6 @@
 [package]
 name = "takeoffdesk"
-version = "1.8.0"
+version = "1.9.0"
 description = "Open-source quantity takeoff for PDF and TIF construction drawings"
 authors = ["Suranga"]
 license = "MIT"
