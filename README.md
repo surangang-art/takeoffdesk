@@ -139,8 +139,17 @@ Browser version only (no Rust needed): `npm install && npm run vendor && npm run
    git push origin main v1.0.1
    ```
 3. GitHub Actions builds the Windows and Mac installers (about 15 minutes) and puts them in a **draft** release. Open **Releases**, check it, and click **Publish**.
+4. As soon as the release is published, everyone running the desktop app sees an update notice (at start-up and every few hours) with the release notes and a download button. Write the release notes in the release description — that is what they see.
 
-The browser version is published to GitHub Pages on every push to `main`. To turn this on once, go to **Settings → Pages → Source** and choose **GitHub Actions**.
+The version number shown in the app comes from `package.json` (`scripts/stamp.mjs` writes it in during the builds).
+
+The browser version is published to GitHub Pages on every push to `main`. To turn this on once, go to **Settings → Pages → Source** and choose **GitHub Actions**. Anyone with the page open gets a "TakeoffDesk has been updated — Reload now" notice within about 30 minutes (or as soon as they come back to the tab). The notes it shows are the top section of `CHANGELOG.md`.
+
+### Updates never touch your data
+
+- **Desktop:** jobs live in `Documents/TakeoffDesk/Jobs`, and settings are kept by the app, outside the program folder. Installing a new version replaces only the program. The current job is saved before the download starts.
+- **Website:** jobs and settings are kept in the browser on that computer. Reloading for a new version keeps them, and the current job is saved first.
+- Job files are read by newer versions; nothing is converted or deleted. For extra safety, use **Tools › Zip Job** for backups.
 
 ## Project layout
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.0 — 2026-11-29
+- Update notices. The desktop app checks GitHub for a newer published version when it starts and every few hours, and shows what's new with a button to download the right installer for Windows or Mac. Choose Later, or Skip this version.
+- The website shows "TakeoffDesk has been updated — Reload now" as soon as a new version is live, even if the page is already open.
+- Your current job is saved before you download or reload. Jobs, drawings and settings are kept: the installer replaces the app in place, and the website keeps jobs in your browser.
+- Help › Check for Updates checks straight away; Settings › General has a switch to turn automatic checks off.
+- Links such as Project Page now open in your web browser from the desktop app.
+
 ## 1.7.0 — 2026-11-29
 - New app icon: a drawing sheet with a measured area, vertex handles and a dimension line. Small sizes (16–48 px) are drawn separately so they stay clear in the taskbar and Dock.
 - `.tdjob` job files get their own matching file icon (a page with the same drawing, a zip strip and an orange TDJOB band) on Windows and Mac.

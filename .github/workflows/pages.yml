@@ -29,6 +29,8 @@ jobs:
           node-version: 20
       - run: npm install --omit=dev
       - run: npm run vendor
+      - name: Stamp version and build id for update notices
+        run: node scripts/stamp.mjs ${{ github.sha }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

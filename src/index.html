@@ -293,6 +293,10 @@ a.rbtn{text-decoration:none}
 .setform .chk{max-width:640px}
 .pglist{border:1px solid var(--line);background:var(--tree);border-radius:6px;max-width:360px;min-height:180px;padding:4px}
 .pglist div{padding:6px 10px;cursor:pointer;border-radius:4px}.pglist div.sel{background:var(--sel)}
+#upd{position:fixed;right:16px;bottom:44px;z-index:9000;width:360px;max-width:calc(100vw - 32px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:14px 16px;font-size:13px}
+#upd h4{margin:0 0 4px;font-size:15px;display:flex;align-items:center;gap:8px}#upd h4 svg{width:22px;height:22px}
+#upd .notes{max-height:140px;overflow:auto;margin:8px 0;padding:8px 10px;background:var(--bg);border-radius:6px;white-space:pre-wrap;font-size:12px;line-height:1.45}
+#upd .safe{color:var(--mute);font-size:12px;margin:6px 0 10px}#upd .row{display:flex;gap:8px;flex-wrap:wrap}#upd .x{position:absolute;right:8px;top:6px;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -324,7 +328,7 @@ a.rbtn{text-decoration:none}
   <div class="ribbon" data-panel="tpl" hidden><div class="grp"><div class="btns"><button class="rbtn" id="bTNew" data-ic="template" title="Save the selected item as a template"><span>New from<br>Item</span></button><button class="rbtn" id="bTUse" data-ic="use" title="Add the selected template to the job"><span>Use<br>Template</span></button><button class="rbtn" id="bTDel" data-ic="delete" title="Delete the selected template"><span>Delete</span></button></div><div class="cap">Template Tools</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bTExp" data-ic="export" title="Save your templates to a file"><span>Export<br>Templates</span></button><button class="rbtn" id="bTImp" data-ic="import" title="Load templates from a file"><span>Import<br>Templates</span></button></div><div class="cap">Share</div></div></div>
   <div class="ribbon" data-panel="rep" hidden><div class="grp"><div class="btns"><button class="rbtn" id="bRRefresh" data-ic="refresh" title="Refresh the report"><span>Refresh<br>Data</span></button><button class="rbtn" id="bRPrint" data-ic="print" title="Print the report"><span>Print</span></button></div><div class="cap">Report Actions</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bRXlsx" data-ic="excel" title="Export to Excel"><span>Export<br>To Excel</span></button><button class="rbtn" id="bCsv2" data-ic="csv" title="Export to CSV"><span>Export<br>to CSV</span></button><button class="rbtn" id="bRHtml" data-ic="html" title="Save the report as a web page you can open and print"><span>Export<br>to HTML</span></button></div><div class="cap">Export</div></div></div>
   <div class="ribbon" data-panel="set" hidden><div class="grp"><div class="btns"><button class="rbtn" id="bSReset" data-ic="refresh" title="Reset settings to defaults"><span>Reset to<br>Defaults</span></button></div><div class="cap">Settings</div></div></div>
-  <div class="ribbon" data-panel="help" hidden><div class="grp"><div class="btns"><button class="rbtn" id="bHKeys" data-ic="key" title="Keyboard shortcuts"><span>Keyboard<br>Shortcuts</span></button><a class="rbtn" id="bHGit" data-ic="help" href="https://github.com/surangang-art/takeoffdesk" target="_blank" rel="noopener" title="Project page and downloads"><span>Project<br>Page</span></a></div><div class="cap">Help</div></div></div>
+  <div class="ribbon" data-panel="help" hidden><div class="grp"><div class="btns"><button class="rbtn" id="bHKeys" data-ic="key" title="Keyboard shortcuts"><span>Keyboard<br>Shortcuts</span></button><a class="rbtn" id="bHGit" data-ic="help" href="https://github.com/surangang-art/takeoffdesk" target="_blank" rel="noopener" title="Project page and downloads"><span>Project<br>Page</span></a><button class="rbtn" id="bUpd" data-ic="update" title="Check for a newer version of TakeoffDesk"><span>Check for<br>Updates</span></button></div><div class="cap">Help</div></div></div>
 </header>
 <main>
   <aside id="left">
@@ -391,6 +395,7 @@ a.rbtn{text-decoration:none}
 <script>window.UTIF||document.write('<script src="https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js"><\/script>')</script>
 <script>
 {
+const APP_VERSION='1.8.0',APP_BUILD='__BUILD__',REPO='surangang-art/takeoffdesk'; // stamped by scripts/stamp.mjs
 /* ---------- basics ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -950,7 +955,7 @@ function renderStatus(){
  const pg=S.cur;$('#hint').textContent=HINT[S.tool]||'';$('#hint').style.visibility=SET.statusHints===false?'hidden':'';
  const sb=$('#sbScale');sb.textContent=pg?(pg.scale?'Scaled '+(pg.slabel||''):'Not scaled — click Scale'):'No drawing open';sb.classList.toggle('warn',!!pg&&!pg.scale);
  const fl=pg&&S.files[pg.fileId];$('#sbPath').textContent=S.job?('Local  ›  '+S.job.number+(pg?'  ›  '+pg.name:'')):pg?((fl?fl.name:'Sample')+'  ›  '+pg.name+'  (not saved as a job)'):'';
- $('#title').textContent='TakeoffDesk 1.7'+(S.job?'  —  '+jobTitle():pg?'  —  '+(fl?fl.name:pg.name):'');
+ $('#title').textContent='TakeoffDesk '+APP_VERSION.replace(/\.0$/,'')+(S.job?'  —  '+jobTitle():pg?'  —  '+(fl?fl.name:pg.name):'');
  $('#bBack').disabled=HIST.i<=0;$('#bFwd').disabled=HIST.i>=HIST.a.length-1;$('#bPrev').disabled=!pg||S.pages.indexOf(pg)<=0;$('#bNext').disabled=!pg||S.pages.indexOf(pg)>=S.pages.length-1;
  const ttl=pg&&pg.kind==='img'?'Snap works on vector PDFs; this page is a raster image':pg&&pg.snap?pg.snap.pts.length.toLocaleString()+' snap points on this page':'';
  $('#bSnap').title='Endpoint snap (S)'+(ttl?' — '+ttl:'');
@@ -1330,7 +1335,7 @@ Object.assign(RIC,{
  gear:'<circle cx="16" cy="16" r="5" fill="none" stroke="#3567b8" stroke-width="3"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5M6.8 6.8l3.5 3.5M21.7 21.7l3.5 3.5M6.8 25.2l3.5-3.5M21.7 10.3l3.5-3.5" stroke="#3567b8" stroke-width="3" stroke-linecap="round"/>'});
 document.querySelectorAll('[data-ic]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svgI(b.dataset.ic))});
 S.folders=[];S.estClosed=new Set();S.rep='type';S.setSec='general';S.tsel=null;
-const SET_DEF={company:'',address:'',phone:'',email:'',cur:'',snapPx:12,defWaste:'',defHeight:'',defDepth:'',defMarkup:'',autoOpen:true,openFirst:true,lastView:false,defUnits:'metric',autoNum:true,fullCursor:true,toolHints:true,statusHints:true,zoomSpeed:'1',noteColor:'#c81e1e',noteSize:'14',arrowColor:'#d93a1c',hlColor:'#ffdd00',cloudColor:'#d93a1c',legend:false,legVals:true,legUnits:true,invert:false,smooth:'high',hiRes:true,toasts:true,pgOrder:['Item','Estimating','Takeoff Data','Work Breakdown Structure','Custom']};
+const SET_DEF={updCheck:true,company:'',address:'',phone:'',email:'',cur:'',snapPx:12,defWaste:'',defHeight:'',defDepth:'',defMarkup:'',autoOpen:true,openFirst:true,lastView:false,defUnits:'metric',autoNum:true,fullCursor:true,toolHints:true,statusHints:true,zoomSpeed:'1',noteColor:'#c81e1e',noteSize:'14',arrowColor:'#d93a1c',hlColor:'#ffdd00',cloudColor:'#d93a1c',legend:false,legVals:true,legUnits:true,invert:false,smooth:'high',hiRes:true,toasts:true,pgOrder:['Item','Estimating','Takeoff Data','Work Breakdown Structure','Custom']};
 const SET=(()=>{const d=SET_DEF;try{return {...d,...JSON.parse(localStorage.getItem('tkd:set')||'{}')}}catch(e){return d}})();
 const saveSET=()=>{try{localStorage.setItem('tkd:set',JSON.stringify(SET))}catch(e){}};
 const money=v=>(SET.cur?SET.cur+' ':'')+fmt(v);
@@ -1442,7 +1447,7 @@ function renderSettings(){
  const box=(t,h)=>`<div class="grpbox"><h3>${t}</h3>${h}</div>`;
  const b=$('#setBody'),sec=S.setSec;let h='';
  if(sec==='storage')h=`<h2>Data Storage Locations</h2><p>Where your jobs are kept.</p><table class="grid" style="max-width:640px"><thead><tr><th>Location</th><th>Path</th><th class="n">Jobs</th></tr></thead><tbody><tr class="sel"><td><span class="ti">${svgI('local')}</span>Local</td><td style="white-space:normal">${esc(Store.label())}</td><td class="n" id="setJobCount">…</td></tr></tbody></table>${ck('autoNum','Automatic job numbering for new jobs')}<p class="help">Use Tools › Zip Job to back up a job or move it to another computer.</p>`;
- if(sec==='general')h=`<h2>General</h2><p>Start-up and job behaviour.</p>${ck('autoOpen','Automatically open the last job when TakeoffDesk opens')}${ck('openFirst','Automatically open the first page of a job when opening')}${ck('lastView','Automatically jump to the last view when opening a page')}${box('Units and currency',sel('defUnits','Measurement type for new jobs',[['metric','Metric'],['imperial','Imperial (ft)'],['ftin','Imperial (ft-in)']])+sel('units','Measurement type for this job',[['metric','Metric'],['imperial','Imperial (ft)'],['ftin','Imperial (ft-in)']],true)+fi('cur','Default currency','text','e.g. AED, $, LKR'))}${sel('lang','Language',[['en','English']])}`;
+ if(sec==='general')h=`<h2>General</h2><p>Start-up and job behaviour.</p>${ck('updCheck','Check for updates and tell me when a new version is ready')}${ck('autoOpen','Automatically open the last job when TakeoffDesk opens')}${ck('openFirst','Automatically open the first page of a job when opening')}${ck('lastView','Automatically jump to the last view when opening a page')}${box('Units and currency',sel('defUnits','Measurement type for new jobs',[['metric','Metric'],['imperial','Imperial (ft)'],['ftin','Imperial (ft-in)']])+sel('units','Measurement type for this job',[['metric','Metric'],['imperial','Imperial (ft)'],['ftin','Imperial (ft-in)']],true)+fi('cur','Default currency','text','e.g. AED, $, LKR'))}${sel('lang','Language',[['en','English']])}`;
  if(sec==='company')h=`<h2>Company</h2><p>Printed at the top of reports.</p>${fi('company','Company name','text','Your company')}${fi('address','Address','text','Street, city')}${fi('phone','Phone','text','')}${fi('email','Email','text','')}`;
  if(sec==='keys')h=`<h2>Keyboard Hotkeys</h2><p>Shortcuts work when the drawing has focus.</p><table class="grid"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody>${KEYLIST.map(([k,a])=>`<tr><td><b>${esc(k)}</b></td><td>${esc(a)}</td></tr>`).join('')}</tbody></table>`;
  if(sec==='interface')h=`<h2>Interface Settings</h2><p>How TakeoffDesk looks and helps while you work.</p>${sel('ui','Color scheme',[['system','Auto'],['light','Light'],['dark','Dark'],['blue','Blue'],['gray','Gray']],true)}${ck('fullCursor','Show full screen cursor')}${ck('toolHints','Show flying tool hints (live lengths and areas beside the cursor)')}${ck('statusHints','Show tool hints in the status bar')}${ck('labels','Show quantities on the drawing',true)}`;
@@ -1909,6 +1914,51 @@ async function exportSwiftJob(){
 $('#bSwOut').onclick=()=>exportSwiftJob();$('#bSwOut2').onclick=()=>exportSwiftJob();$('#bSwIn').onclick=()=>$('#swFi').click();
 $('#swFi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)await importSwiftJob(new Uint8Array(await f.arrayBuffer()),f.name)};
 window.__tkd.buildSwiftJob=buildSwiftJob;window.__tkd.importSwiftJob=importSwiftJob;
+
+/* ---------- update notifications (desktop: GitHub Releases, web: new deployment) ---------- */
+RIC.update='<circle cx="16" cy="16" r="12" fill="#1d8f4e"/><path d="M16 9v10M11 15l5 5 5-5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 23h12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>';
+document.querySelectorAll('[data-ic=update]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svgI('update'))});
+const isDesktop=()=>!!(window.__TAURI__&&__TAURI__.core);
+const verCmp=(a,b)=>{const p=v=>String(v).replace(/^v/i,'').split(/[.+-]/).map(n=>parseInt(n,10)||0);const x=p(a),y=p(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)?1:-1}return 0};
+const openLink=url=>{if(!/^https:\/\//i.test(url))return;const T=window.__TAURI__;if(T&&T.opener&&T.opener.openUrl)T.opener.openUrl(url).catch(()=>window.open(url,'_blank'));else window.open(url,'_blank','noopener')};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="https://"][target=_blank]');if(a&&isDesktop()){e.preventDefault();openLink(a.href)}});
+let updShown=null;
+function showUpdate(o){
+ updShown=o.key;const el=$('#upd')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'upd'}));
+ el.innerHTML=`<button class="x" title="Close" data-u="later">×</button><h4>${svgI('update')}${esc(o.title)}</h4><div>${esc(o.text)}</div>${o.notes?`<div class="notes">${esc(o.notes)}</div>`:''}<div class="safe">Your jobs, drawings and settings are kept — your work is saved first.</div><div class="row"><button class="b pri" data-u="go">${esc(o.action)}</button><button class="b" data-u="later">Later</button>${o.skip?'<button class="b" data-u="skip">Skip this version</button>':''}${o.more?'<button class="b" data-u="more">What\'s new</button>':''}</div>`;
+ el.onclick=async e=>{const w=e.target.closest('[data-u]');if(!w)return;const k=w.dataset.u;
+  if(k==='later'){el.remove();try{sessionStorage.setItem('tkd:updLater',o.key)}catch(_){}return}
+  if(k==='skip'){el.remove();try{localStorage.setItem('tkd:updSkip',o.key)}catch(_){}return}
+  if(k==='more'){openLink(o.more);return}
+  if(k==='go'){w.disabled=true;try{if(S.job)await saveJob(true)}catch(_){}o.go()}}}
+async function checkDesktopUpdate(manual){
+ let cur=APP_VERSION;try{cur=await __TAURI__.app.getVersion()}catch(e){}
+ const r=await fetch(`https://api.github.com/repos/${REPO}/releases/latest`,{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});
+ if(r.status===404){if(manual)toast(`You have the latest version (${cur}).`);return}if(!r.ok)throw new Error('GitHub answered '+r.status);
+ const rel=await r.json(),ver=String(rel.tag_name||'').replace(/^v/i,'');if(!ver||verCmp(ver,cur)<=0){if(manual)toast(`You have the latest version (${cur}).`);return}
+ const key='v'+ver;if(!manual&&(localStorage.getItem('tkd:updSkip')===key||sessionStorage.getItem('tkd:updLater')===key))return;
+ const mac=/Mac/i.test(navigator.platform||navigator.userAgent),assets=rel.assets||[];
+ const asset=assets.find(a=>mac?/\.dmg$/i.test(a.name):/-setup\.exe$/i.test(a.name))||assets.find(a=>mac?/\.app\.tar\.gz$/i.test(a.name):/\.msi$/i.test(a.name));
+ const notes=String(rel.body||'').replace(/\r/g,'').replace(/^#+\s*/gm,'').replace(/\*\*/g,'').trim().slice(0,1200);
+ showUpdate({key,title:`TakeoffDesk ${ver} is available`,text:`You have ${cur}. Download the new installer and run it — it replaces this version in place.${mac?' On a Mac, drag TakeoffDesk into Applications and choose Replace.':''}`,notes,action:asset?`Download ${mac?'for Mac':'for Windows'}`:'Open download page',skip:true,more:rel.html_url,
+  go:()=>{openLink(asset?asset.browser_download_url:rel.html_url);toast('Downloading… close TakeoffDesk before you run the installer.')}})}
+async function checkWebUpdate(manual){
+ if(APP_BUILD.startsWith('__')){if(manual)toast('This copy is not from the website, so there is nothing to compare.');return}
+ const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('version check answered '+r.status);
+ const v=await r.json();if(!v.build||v.build===APP_BUILD){if(manual)toast(`You have the latest version (${APP_VERSION}).`);return}
+ const key='b'+v.build;if(!manual&&sessionStorage.getItem('tkd:updLater')===key)return;
+ const newer=v.version&&verCmp(v.version,APP_VERSION)>0;
+ showUpdate({key,title:newer?`TakeoffDesk ${v.version} is ready`:'TakeoffDesk has been updated',text:'Reload the page to use the latest version.',notes:v.notes||'',action:'Reload now',skip:false,
+  go:()=>{location.reload()}})}
+async function checkUpdate(manual){
+ if(!manual&&(SET.updCheck===false||updShown))return;
+ try{if(isDesktop())await checkDesktopUpdate(manual);else if(/^https?:/.test(location.protocol))await checkWebUpdate(manual);else if(manual)toast('Update checks work in the desktop app and on the website.')}
+ catch(e){console.warn('update check',e);if(manual)toast('Could not check for updates: '+(e.message||e))}}
+$('#bUpd').onclick=()=>checkUpdate(true);
+setTimeout(()=>checkUpdate(false),isDesktop()?6000:15000);
+setInterval(()=>checkUpdate(false),isDesktop()?6*3600e3:30*60e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!isDesktop())checkUpdate(false)});
+window.__tkd.checkUpdate=checkUpdate;window.__tkd.showUpdate=showUpdate;
 
 /* ---------- start ---------- */
 addDemo();setPage(S.pages[0]);renderAll();

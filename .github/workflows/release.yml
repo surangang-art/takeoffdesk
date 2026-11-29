@@ -43,6 +43,9 @@ jobs:
       - name: Bundle PDF/TIF libraries for offline use
         run: npm run vendor
 
+      - name: Stamp app version
+        run: node scripts/stamp.mjs
+
       - name: Generate app icons
         run: npx tauri icon app-icon.png
 

@@ -1,6 +1,6 @@
 {
   "identifier": "default",
-  "description": "Lets the TakeoffDesk window show Save dialogs and keep jobs in Documents/TakeoffDesk/Jobs.",
+  "description": "Lets the TakeoffDesk window show Save dialogs, keep jobs in Documents/TakeoffDesk/Jobs and open download links in the browser.",
   "windows": [
     "main"
   ],
@@ -8,6 +8,7 @@
     "core:default",
     "dialog:default",
     "dialog:allow-save",
+    "opener:default",
     "fs:default",
     "fs:allow-write-file",
     "fs:allow-read-file",
