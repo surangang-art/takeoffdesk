@@ -96,6 +96,16 @@ jobs:
       - name: Bundle PDF/TIF libraries for offline use
         run: npm run vendor
 
+      - name: Turn off in-app update files if the signing key is not set yet
+        shell: bash
+        env:
+          KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::warning::TAURI_SIGNING_PRIVATE_KEY secret is missing - building without in-app update files"
+            node -e "const f='src-tauri/tauri.conf.json',fs=require('fs');const c=JSON.parse(fs.readFileSync(f));c.bundle.createUpdaterArtifacts=false;fs.writeFileSync(f,JSON.stringify(c,null,2))"
+          fi
+
       - name: Set version ${{ needs.prepare.outputs.version }}
         run: |
           node scripts/setversion.mjs ${{ needs.prepare.outputs.version }}
@@ -112,7 +122,10 @@ jobs:
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
         with:
+          includeUpdaterJson: true
           releaseId: ${{ needs.prepare.outputs.release_id }}
           args: ${{ matrix.args }}
 

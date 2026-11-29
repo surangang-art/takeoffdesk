@@ -138,6 +138,8 @@ Releases are automatic. Every push to `main` that changes the app (`src/`, `src-
 2. publishes them as a GitHub Release named `vX.Y.N`, where `X.Y` comes from `package.json` and `N` is the number of commits, so every update has a higher number,
 3. and everyone running the desktop app sees the update notice (at start-up and every few hours) with a download button.
 
+**In-app updates.** The desktop app installs updates itself: the notice has an **Update and restart** button that downloads the new version, installs it and reopens TakeoffDesk. Updates are signed; the app only installs an update whose signature matches the public key in `src-tauri/tauri.conf.json`. The matching private key is stored as the repository secret `TAURI_SIGNING_PRIVATE_KEY` (Settings › Secrets and variables › Actions). Keep a private copy of it: without it, new releases cannot be installed from inside the app. If the secret is missing, the build still works but releases fall back to a download link.
+
 What's new in the notice is the top section of `CHANGELOG.md` when that push changed it, otherwise the commit message. Change `X.Y` in `package.json` for bigger releases (for example 1.10 → 2.0). If a build fails, its unfinished release is removed and nothing is published. You can also start a build by hand: **Actions › Build installers › Run workflow**.
 
 The browser version is published to GitHub Pages on every push to `main`. To turn this on once, go to **Settings → Pages → Source** and choose **GitHub Actions**. Anyone with the page open gets a "TakeoffDesk has been updated — Reload now" notice within about 30 minutes (or as soon as they come back to the tab). The notes it shows are the top section of `CHANGELOG.md`.

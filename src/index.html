@@ -1945,6 +1945,21 @@ function showUpdate(o){
   if(k==='go'){w.disabled=true;try{if(S.job)await saveJob(true)}catch(_){}o.go()}}}
 async function checkDesktopUpdate(manual){
  let cur=APP_VERSION;try{cur=await __TAURI__.app.getVersion()}catch(e){}
+ // 1) in-app update: download, install, restart (needs the updater; falls back to a download link)
+ const T=window.__TAURI__;
+ if(T&&T.updater&&T.updater.check){let upd;try{upd=await T.updater.check()}catch(e){console.warn('updater check',e);upd=undefined}
+  if(upd===null){if(manual)toast(`You have the latest version (${cur}).`);return}
+  if(upd){const ver=String(upd.version).replace(/^v/i,''),key='v'+ver;
+   if(!manual&&(localStorage.getItem('tkd:updSkip')===key||sessionStorage.getItem('tkd:updLater')===key))return;
+   const notes=String(upd.body||'').replace(/\r/g,'').split(/\n### Download/)[0].replace(/^#+\s*/gm,'').replace(/\*\*/g,'').trim().slice(0,1200);
+   showUpdate({key,title:`TakeoffDesk ${ver} is available`,text:`You have ${cur}. Update now and TakeoffDesk restarts with the new version.`,notes,action:'Update and restart',skip:true,
+    go:async()=>{const el=$('#upd');const msg=t=>{const d=el&&el.querySelector('.safe');if(d)d.textContent=t};
+     el&&el.querySelectorAll('button').forEach(b=>b.disabled=true);let total=0,got=0;
+     try{await upd.downloadAndInstall(ev=>{if(ev.event==='Started'){total=ev.data.contentLength||0;msg('Downloading the update…')}else if(ev.event==='Progress'){got+=ev.data.chunkLength||0;msg(total?`Downloading the update… ${Math.min(100,Math.round(got/total*100))}%`:`Downloading the update… ${(got/1048576).toFixed(1)} MB`)}else if(ev.event==='Finished')msg('Installing…')});
+      msg('Restarting TakeoffDesk…');await new Promise(r=>setTimeout(r,600));await T.process.relaunch()}
+     catch(e){console.error(e);msg('The update could not be installed: '+(e.message||e)+'. You can download it from the Releases page instead.');el&&el.querySelectorAll('button').forEach(b=>b.disabled=false)}}});
+   return}}
+ // 2) fallback: point to the installer on GitHub
  const r=await fetch(`https://api.github.com/repos/${REPO}/releases/latest`,{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});
  if(r.status===404){if(manual)toast(`You have the latest version (${cur}).`);return}if(!r.ok)throw new Error('GitHub answered '+r.status);
  const rel=await r.json(),ver=String(rel.tag_name||'').replace(/^v/i,'');if(!ver||verCmp(ver,cur)<=0){if(manual)toast(`You have the latest version (${cur}).`);return}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10 — in-app updates
+- Updates install inside the desktop app: when a new version is out, TakeoffDesk shows what's new with **Update and restart**. It downloads the update, installs it, restarts and opens again on the new version. No separate download or installer to run.
+- Updates are signed, and the app checks the signature before installing, so only builds from this project can be installed.
+- Your current job is saved before updating; jobs, drawings and settings are kept.
+
 ## 1.10 — 2026-11-29
 - Interface size setting (Settings › Interface): 70% to 140%. The default is now 85%, so buttons, panels and text are smaller and the drawing gets more room. Ctrl/⌘ + and Ctrl/⌘ − change it quickly; Ctrl/⌘ 0 goes back to 85%. Drawing zoom is separate.
 - Every change is now released automatically: each update builds new Windows and Mac installers and publishes them, and everyone using TakeoffDesk gets the update notice. Version numbers count up with each update (1.10.x).
