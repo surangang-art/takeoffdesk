@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.0 — 2026-11-29
+- Jobs, like an estimating desk: each job keeps its drawings, takeoff, markups, folders and settings together.
+- New Job wizard: job / quote number, description, notes, location and measurement type, then add drawings.
+- Open Job window: list of saved jobs with thumbnail, pages, items, price total and date; search; delete, properties, copy, zip and unzip.
+- Jobs save automatically while you work (Save or Ctrl/⌘+S also saves). The last job reopens when you start the app.
+- Desktop app: jobs are real folders in Documents › TakeoffDesk › Jobs. Web version: jobs are kept in the browser on that computer.
+- Job file format `.tdjob` (a zip with job.json and the original drawings): Tools › Zip Job and Unzip Job to back up or move jobs between computers.
+- Adding drawings with no job open creates a job for them automatically.
+
 ## 1.3.0 — 2026-11-28
 - Full ribbon: Home, Page, Tools, View, Estimating, Templates, Reports, Settings and Help tabs.
 - Page tab: add pages, rename and batch rename, rotate left / right / 180, batch rotate, page scale, copy page to clipboard, close page.

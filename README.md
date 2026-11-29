@@ -37,6 +37,23 @@ The layout is the familiar estimating-desk arrangement: a ribbon of tools across
   - Copy the table
 - **Projects:** one `.takeoff.json` file holds the drawings and the takeoff together.
 
+## Jobs and the .tdjob file
+
+Work is organised in **jobs**, the same way estimating desks work:
+
+- **Home › New** starts the New Job wizard: job / quote number, description, notes, measurement type, then the drawings.
+- **Home › Open** lists your saved jobs (thumbnail, pages, items, price total, last change) with search, delete, properties and copy.
+- Jobs save automatically as you work, and the last job reopens when you start TakeoffDesk.
+- **Where jobs live:** in the desktop app each job is a folder in `Documents/TakeoffDesk/Jobs/<job id>/` holding `job.json` and a `drawings/` folder with your original PDFs, TIFs and images. In the web version jobs are kept in that browser on that computer.
+- **Tools › Zip Job** saves a job as one `.tdjob` file; **Unzip Job** (or dropping a `.tdjob` on the window) adds it back. Use it for backups and to move jobs between computers.
+
+`.tdjob` format: a standard zip file containing
+
+```
+job.json                 job number, description, notes, units, pages, scales, takeoff items, parts, markups, folders
+drawings/<id>.pdf|.tif…  the original drawing files, unchanged
+```
+
 ## Download
 
 Go to [**Releases**](../../releases) and download:
