@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0 — 2026-11-29
+- **App menu:** click the TakeoffDesk button (top left) for New, Open Job, Save, Print, Job Properties, Reload Job, Import Jobs and Templates, Close Job and Exit, with your **Recent Jobs** list beside them (press 1–9 to open one).
+- **Right-click on the drawing:** Properties, Copy and Delete for the takeoff under the cursor, New Empty Tab, Open This Page in New Tab, Close Tab, Close All Other Tabs, Show Legend, New Section, Paste, Continue With (pick any takeoff to keep drawing it) and Undo.
+- **Right-click in Pages, Bookmarks:** Properties, Copy, Paste, Open Page in New Tab, Continue With, Go To Page, Sort by Name, Delete and Update Labels for takeoff items; Open, Open in New Tab, Rename, Paste and Sort Pages by Name for pages.
+- **Page tabs:** open several pages in tabs above the drawing and switch between them; Ctrl/⌘+T opens a new tab.
+- **New takeoff window:** clicking Area, Rect, Linear or Count opens a Properties window: Name, Color, Fill Type, Folder, with Input (depth, height, waste, rate), Advanced (the full Properties window) and Form views. Turn it off in Settings › Takeoff Tools.
+- **Fill types for areas:** Solid, Hatch or Outline only.
+- Only the newest version is kept on the Releases page; older releases are removed automatically after each new one is published.
+
 ## 1.10 — in-app updates
 - Updates install inside the desktop app: when a new version is out, TakeoffDesk shows what's new with **Update and restart**. It downloads the update, installs it, restarts and opens again on the new version. No separate download or installer to run.
 - Updates are signed, and the app checks the signature before installing, so only builds from this project can be installed.

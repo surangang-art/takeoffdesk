@@ -4,7 +4,8 @@
 #
 # Version: major.minor from package.json + the number of commits (see scripts/version.sh),
 # so every push is a higher version. Change major.minor in package.json for big releases.
-# The release stays a draft until both installers are uploaded, then it is published.
+# The release stays a draft until both installers are uploaded, then it is published,
+# and older releases (and their version tags) are removed so only the newest remains.
 name: Build installers
 
 on:
@@ -143,6 +144,22 @@ jobs:
               owner: context.repo.owner, repo: context.repo.repo,
               release_id: Number(process.env.RELEASE_ID), draft: false, make_latest: 'true',
             });
+            // keep only the newest version: remove older releases and their tags
+            const keep = Number(process.env.RELEASE_ID);
+            const { owner, repo } = context.repo;
+            const { data: me } = await github.rest.repos.getRelease({ owner, repo, release_id: keep });
+            const all = await github.paginate(github.rest.repos.listReleases, { owner, repo, per_page: 100 });
+            for (const r of all) {
+              if (r.id === keep) continue;
+              await github.rest.repos.deleteRelease({ owner, repo, release_id: r.id });
+              core.info('removed release ' + r.tag_name);
+            }
+            const tags = await github.paginate(github.rest.repos.listTags, { owner, repo, per_page: 100 });
+            for (const t of tags) {
+              if (t.name === me.tag_name || !/^v\d/.test(t.name)) continue;
+              try { await github.rest.git.deleteRef({ owner, repo, ref: 'tags/' + t.name }); core.info('removed tag ' + t.name); }
+              catch (e) { core.warning('could not remove tag ' + t.name + ': ' + e.message); }
+            }
 
   cleanup:
     # if a build failed, remove the unfinished draft so it does not pile up

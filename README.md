@@ -136,7 +136,8 @@ Releases are automatic. Every push to `main` that changes the app (`src/`, `src-
 
 1. builds the Windows and Mac installers (about 10 minutes),
 2. publishes them as a GitHub Release named `vX.Y.N`, where `X.Y` comes from `package.json` and `N` is the number of commits, so every update has a higher number,
-3. and everyone running the desktop app sees the update notice (at start-up and every few hours) with a download button.
+3. removes the previous releases and their tags, so only the newest version is listed,
+4. and everyone running the desktop app sees the update notice (at start-up and every few hours) with a download button.
 
 **In-app updates.** The desktop app installs updates itself: the notice has an **Update and restart** button that downloads the new version, installs it and reopens TakeoffDesk. Updates are signed; the app only installs an update whose signature matches the public key in `src-tauri/tauri.conf.json`. The matching private key is stored as the repository secret `TAURI_SIGNING_PRIVATE_KEY` (Settings › Secrets and variables › Actions). Keep a private copy of it: without it, new releases cannot be installed from inside the app. If the secret is missing, the build still works but releases fall back to a download link. (The secret was added on 29 Nov 2026; releases from v1.10.14 on carry signed update files.)
 
