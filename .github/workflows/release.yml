@@ -46,6 +46,10 @@ jobs:
       - name: Generate app icons
         run: npx tauri icon app-icon.png
 
+      - name: Use the hand-tuned small icons (clearer at 16-48 px)
+        shell: bash
+        run: cp src-tauri/brand/icon.ico src-tauri/brand/32x32.png src-tauri/icons/
+
       - name: Build and upload installers
         uses: tauri-apps/tauri-action@v0
         env:

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+ <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF2F7"/></linearGradient>
+ <linearGradient id="band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A4D"/><stop offset="1" stop-color="#E8590C"/></linearGradient>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".25"/></filter>
+ <clipPath id="c"><rect x="286" y="190" width="502" height="440"/></clipPath>
+ <clipPath id="pc"><path d="M216,40 H658 L848,230 V944 Q848,984 808,984 H216 Q176,984 176,944 V80 Q176,40 216,40 Z"/></clipPath>
+</defs>
+<path d="M216,40 H658 L848,230 V944 Q848,984 808,984 H216 Q176,984 176,944 V80 Q176,40 216,40 Z" fill="url(#pg)" stroke="#B9C4D3" stroke-width="10" filter="url(#sh)"/>
+<g clip-path="url(#pc)">
+ <rect x="240" y="58" width="26" height="30" rx="5" fill="#8A97AA"/><rect x="214" y="102" width="26" height="30" rx="5" fill="#8A97AA"/><rect x="240" y="146" width="26" height="30" rx="5" fill="#8A97AA"/><rect x="214" y="190" width="26" height="30" rx="5" fill="#8A97AA"/><rect x="240" y="234" width="26" height="30" rx="5" fill="#8A97AA"/><rect x="214" y="278" width="26" height="30" rx="5" fill="#8A97AA"/><rect x="240" y="322" width="26" height="30" rx="5" fill="#8A97AA"/><rect x="214" y="366" width="26" height="30" rx="5" fill="#8A97AA"/><rect x="240" y="410" width="26" height="30" rx="5" fill="#8A97AA"/><rect x="214" y="454" width="26" height="30" rx="5" fill="#8A97AA"/><rect x="240" y="498" width="26" height="30" rx="5" fill="#8A97AA"/><path d="M206,540 h42 v34 l-21,40 l-21,-40 z" fill="#5D6B80"/><rect x="219" y="548" width="16" height="20" rx="5" fill="#fff"/>
+ <g clip-path="url(#c)" stroke="#D6E3F3" stroke-width="2.6">
+<line x1="296.0" y1="150.0" x2="296.0" y2="666.0"/>
+<line x1="296.0" y1="150.0" x2="812.0" y2="150.0"/>
+<line x1="339.0" y1="150.0" x2="339.0" y2="666.0"/>
+<line x1="296.0" y1="193.0" x2="812.0" y2="193.0"/>
+<line x1="382.0" y1="150.0" x2="382.0" y2="666.0"/>
+<line x1="296.0" y1="236.0" x2="812.0" y2="236.0"/>
+<line x1="425.0" y1="150.0" x2="425.0" y2="666.0"/>
+<line x1="296.0" y1="279.0" x2="812.0" y2="279.0"/>
+<line x1="468.0" y1="150.0" x2="468.0" y2="666.0"/>
+<line x1="296.0" y1="322.0" x2="812.0" y2="322.0"/>
+<line x1="511.0" y1="150.0" x2="511.0" y2="666.0"/>
+<line x1="296.0" y1="365.0" x2="812.0" y2="365.0"/>
+<line x1="554.0" y1="150.0" x2="554.0" y2="666.0"/>
+<line x1="296.0" y1="408.0" x2="812.0" y2="408.0"/>
+<line x1="597.0" y1="150.0" x2="597.0" y2="666.0"/>
+<line x1="296.0" y1="451.0" x2="812.0" y2="451.0"/>
+<line x1="640.0" y1="150.0" x2="640.0" y2="666.0"/>
+<line x1="296.0" y1="494.0" x2="812.0" y2="494.0"/>
+<line x1="683.0" y1="150.0" x2="683.0" y2="666.0"/>
+<line x1="296.0" y1="537.0" x2="812.0" y2="537.0"/>
+<line x1="726.0" y1="150.0" x2="726.0" y2="666.0"/>
+<line x1="296.0" y1="580.0" x2="812.0" y2="580.0"/>
+<line x1="769.0" y1="150.0" x2="769.0" y2="666.0"/>
+<line x1="296.0" y1="623.0" x2="812.0" y2="623.0"/>
+<line x1="812.0" y1="150.0" x2="812.0" y2="666.0"/>
+<line x1="296.0" y1="666.0" x2="812.0" y2="666.0"/>
+</g>
+<g stroke="#2F6FD6" stroke-width="9.5" stroke-linecap="round" fill="none"><line x1="356.2" y1="231.7" x2="614.2" y2="231.7"/><line x1="356.2" y1="207.6" x2="356.2" y2="255.8"/><line x1="614.2" y1="207.6" x2="614.2" y2="255.8"/></g>
+<polygon points="356.2,231.7 392.3,214.5 392.3,248.9" fill="#2F6FD6"/>
+<polygon points="614.2,231.7 578.1,214.5 578.1,248.9" fill="#2F6FD6"/>
+<polygon points="356.2,279.0 614.2,279.0 614.2,408.0 726.0,408.0 726.0,597.2 356.2,597.2" fill="#E8590C" fill-opacity="0.3" stroke="#1B2638" stroke-width="17.2" stroke-linejoin="round"/>
+<rect x="337.3" y="260.1" width="37.8" height="37.8" rx="4.3" fill="#fff" stroke="#1B2638" stroke-width="9.5"/>
+<rect x="595.3" y="260.1" width="37.8" height="37.8" rx="4.3" fill="#fff" stroke="#1B2638" stroke-width="9.5"/>
+<rect x="595.3" y="389.1" width="37.8" height="37.8" rx="4.3" fill="#fff" stroke="#1B2638" stroke-width="9.5"/>
+<rect x="700.3" y="382.3" width="51.5" height="51.5" rx="6.9" fill="#1FA463" stroke="#fff" stroke-width="8.6"/>
+<rect x="707.1" y="578.3" width="37.8" height="37.8" rx="4.3" fill="#fff" stroke="#1B2638" stroke-width="9.5"/>
+<rect x="337.3" y="578.3" width="37.8" height="37.8" rx="4.3" fill="#fff" stroke="#1B2638" stroke-width="9.5"/>
+ <rect x="176" y="684" width="672" height="300" fill="url(#band)"/>
+ <text x="512.0" y="869" text-anchor="middle" font-family="Inter, DejaVu Sans, Arial" font-weight="800" font-size="168" fill="#fff" letter-spacing="4">TDJOB</text>
+</g>
+<path d="M658,40 V202 Q658,230 686,230 H848 Z" fill="#DCE3EC" stroke="#B9C4D3" stroke-width="10" stroke-linejoin="round"/>
+</svg>

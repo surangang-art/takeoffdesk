@@ -47,6 +47,9 @@ Work is organised in **jobs**, the same way estimating desks work:
 - Jobs save automatically as you work, and the last job reopens when you start TakeoffDesk.
 - **Where jobs live:** in the desktop app each job is a folder in `Documents/TakeoffDesk/Jobs/<job id>/` holding `job.json` and a `drawings/` folder with your original PDFs, TIFs and images. In the web version jobs are kept in that browser on that computer.
 - **Tools › Zip Job** saves a job as one `.tdjob` file; **Unzip Job** (or dropping a `.tdjob` on the window) adds it back. Use it for backups and to move jobs between computers.
+- The desktop installers register `.tdjob` files with their own icon, so you can **double-click a job file** to open it in TakeoffDesk.
+
+![App icon and .tdjob file icon](docs/icons.png)
 
 `.tdjob` format: a standard zip file containing
 

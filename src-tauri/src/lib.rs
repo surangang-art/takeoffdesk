@@ -1,10 +1,123 @@
 // TakeoffDesk desktop shell. The whole app lives in ../src/index.html;
-// this only opens it in a native window and adds Save dialogs + file writing.
+// this opens it in a native window, adds Save dialogs + file writing, and
+// hands over files the user opens from Explorer / Finder (double-clicking a
+// .tdjob job, or "Open with TakeoffDesk" on a drawing).
+use std::path::{Path, PathBuf};
+use std::sync::Mutex;
+use tauri::{Emitter, Manager};
+
+const OPENABLE: &[&str] = &[
+    "tdjob", "swiftjob", "pdf", "tif", "tiff", "png", "jpg", "jpeg", "webp",
+];
+
+#[derive(Default)]
+struct Opened {
+    pending: Mutex<Vec<String>>,
+    allowed: Mutex<Vec<String>>,
+}
+
+/// Keep only existing files with a type TakeoffDesk can open.
+fn openable(args: Vec<String>, cwd: Option<&Path>) -> Vec<String> {
+    args.into_iter()
+        .filter(|a| !a.starts_with('-'))
+        .map(|a| {
+            let p = PathBuf::from(&a);
+            match cwd {
+                Some(dir) if p.is_relative() => dir.join(p),
+                _ => p,
+            }
+        })
+        .filter(|p| {
+            p.is_file()
+                && p.extension()
+                    .and_then(|e| e.to_str())
+                    .map(|e| OPENABLE.contains(&e.to_ascii_lowercase().as_str()))
+                    .unwrap_or(false)
+        })
+        .map(|p| p.to_string_lossy().into_owned())
+        .collect()
+}
+
+/// Queue files for the page and tell it to pick them up.
+fn hand_over(app: &tauri::AppHandle, files: Vec<String>) {
+    if files.is_empty() {
+        return;
+    }
+    if let Ok(mut q) = app.state::<Opened>().pending.lock() {
+        q.extend(files);
+    }
+    let _ = app.emit("open-files", ());
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.unminimize();
+        let _ = w.set_focus();
+    }
+}
+
+/// Paths waiting to be opened; the page reads each one with `read_opened`.
+#[tauri::command]
+fn opened_files(state: tauri::State<'_, Opened>) -> Vec<String> {
+    let list: Vec<String> = match state.pending.lock() {
+        Ok(mut q) => std::mem::take(&mut *q),
+        Err(_) => Vec::new(),
+    };
+    if let Ok(mut a) = state.allowed.lock() {
+        a.extend(list.iter().cloned());
+    }
+    list
+}
+
+/// Bytes of a file the user opened from the operating system (only those).
+#[tauri::command]
+fn read_opened(path: String, state: tauri::State<'_, Opened>) -> Result<tauri::ipc::Response, String> {
+    let ok = state
+        .allowed
+        .lock()
+        .map(|a| a.contains(&path))
+        .unwrap_or(false);
+    if !ok {
+        return Err("not a file opened from the system".into());
+    }
+    std::fs::read(&path)
+        .map(tauri::ipc::Response::new)
+        .map_err(|e| e.to_string())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    let first = openable(std::env::args().skip(1).collect(), None);
+    let app = tauri::Builder::default()
+        // A second launch (double-clicking another job) passes its files to the open window.
+        .plugin(tauri_plugin_single_instance::init(|app, argv, cwd| {
+            let files = openable(argv.into_iter().skip(1).collect(), Some(Path::new(&cwd)));
+            if files.is_empty() {
+                if let Some(w) = app.get_webview_window("main") {
+                    let _ = w.unminimize();
+                    let _ = w.set_focus();
+                }
+            } else {
+                hand_over(app, files);
+            }
+        }))
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
-        .run(tauri::generate_context!())
+        .manage(Opened {
+            pending: Mutex::new(first),
+            allowed: Mutex::new(Vec::new()),
+        })
+        .invoke_handler(tauri::generate_handler![opened_files, read_opened])
+        .build(tauri::generate_context!())
         .expect("error while running TakeoffDesk");
+
+    app.run(|_app, _event| {
+        // macOS delivers Finder double-clicks as an Opened event, not as arguments.
+        #[cfg(target_os = "macos")]
+        if let tauri::RunEvent::Opened { urls } = _event {
+            let files: Vec<String> = urls
+                .into_iter()
+                .filter_map(|u| u.to_file_path().ok())
+                .map(|p| p.to_string_lossy().into_owned())
+                .collect();
+            hand_over(_app, openable(files, None));
+        }
+    });
 }

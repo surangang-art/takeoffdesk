@@ -1,0 +1,13 @@
+{
+  "bundle": {
+    "resources": {
+      "fileicons/tdjob.ico": "tdjob.ico"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerHooks": "windows/hooks.nsh"
+      }
+    }
+  }
+}

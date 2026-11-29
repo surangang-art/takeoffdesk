@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.0 — 2026-11-29
+- New app icon: a drawing sheet with a measured area, vertex handles and a dimension line. Small sizes (16–48 px) are drawn separately so they stay clear in the taskbar and Dock.
+- `.tdjob` job files get their own matching file icon (a page with the same drawing, a zip strip and an orange TDJOB band) on Windows and Mac.
+- Double-clicking a `.tdjob` file opens it in TakeoffDesk. If TakeoffDesk is already open, the job opens in the same window. "Open with TakeoffDesk" also works for PDFs, TIFs, images and `.SwiftJob` files.
+- New favicon for the web version and new mark in the title bar.
+
 ## 1.6.0 — 2026-11-29
 - Open and save PlanSwift `.SwiftJob` files (Home › SwiftJob, Tools › PlanSwift, or the Open Job window). Opening one brings in its pages and scales, folders, Area / Linear / Segment / Count items with their sections, cut-outs and arcs, colours, Qty and Price Each formulas, custom number properties such as Pitch, material parts and notes.
 - Saving keeps everything TakeoffDesk does not change exactly as it was. A job opened from PlanSwift and saved again without edits gives a byte-for-byte identical `XMLData.XML` and the same page PDFs. Edits change only the items, sections, pages and notes you touched.

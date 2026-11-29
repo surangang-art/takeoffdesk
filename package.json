@@ -1,6 +1,6 @@
 {
   "name": "takeoffdesk",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Open-source quantity takeoff for PDF and TIF construction drawings",
   "license": "MIT",
   "author": "Suranga",
@@ -8,7 +8,7 @@
   "type": "module",
   "scripts": {
     "vendor": "node scripts/vendor.mjs",
-    "icons": "tauri icon app-icon.png",
+    "icons": "tauri icon app-icon.png && node -e \"for(const f of ['icon.ico','32x32.png'])require('fs').copyFileSync('src-tauri/brand/'+f,'src-tauri/icons/'+f)\"",
     "setup": "npm run vendor && npm run icons",
     "dev": "tauri dev",
     "build": "tauri build",
