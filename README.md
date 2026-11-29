@@ -132,16 +132,13 @@ Browser version only (no Rust needed): `npm install && npm run vendor && npm run
 
 ## Releasing a new version
 
-1. Change the version number in `package.json`, `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`.
-2. Commit, then tag and push:
-   ```bash
-   git tag v1.0.1
-   git push origin main v1.0.1
-   ```
-3. GitHub Actions builds the Windows and Mac installers (about 15 minutes) and puts them in a **draft** release. Open **Releases**, check it, and click **Publish**.
-4. As soon as the release is published, everyone running the desktop app sees an update notice (at start-up and every few hours) with the release notes and a download button. Write the release notes in the release description — that is what they see.
+Releases are automatic. Every push to `main` that changes the app (`src/`, `src-tauri/`, `package.json`, the icon or the build scripts):
 
-The version number shown in the app comes from `package.json` (`scripts/stamp.mjs` writes it in during the builds).
+1. builds the Windows and Mac installers (about 10 minutes),
+2. publishes them as a GitHub Release named `vX.Y.N`, where `X.Y` comes from `package.json` and `N` is the number of commits, so every update has a higher number,
+3. and everyone running the desktop app sees the update notice (at start-up and every few hours) with a download button.
+
+What's new in the notice is the top section of `CHANGELOG.md` when that push changed it, otherwise the commit message. Change `X.Y` in `package.json` for bigger releases (for example 1.10 → 2.0). If a build fails, its unfinished release is removed and nothing is published. You can also start a build by hand: **Actions › Build installers › Run workflow**.
 
 The browser version is published to GitHub Pages on every push to `main`. To turn this on once, go to **Settings → Pages → Source** and choose **GitHub Actions**. Anyone with the page open gets a "TakeoffDesk has been updated — Reload now" notice within about 30 minutes (or as soon as they come back to the tab). The notes it shows are the top section of `CHANGELOG.md`.
 

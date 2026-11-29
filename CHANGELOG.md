@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10 — 2026-11-29
+- Interface size setting (Settings › Interface): 70% to 140%. The default is now 85%, so buttons, panels and text are smaller and the drawing gets more room. Ctrl/⌘ + and Ctrl/⌘ − change it quickly; Ctrl/⌘ 0 goes back to 85%. Drawing zoom is separate.
+- Every change is now released automatically: each update builds new Windows and Mac installers and publishes them, and everyone using TakeoffDesk gets the update notice. Version numbers count up with each update (1.10.x).
+
 ## 1.9.0 — 2026-11-29
 - Light green is the new TakeoffDesk colour: the app icon, `.tdjob` job-file icon and installer icon are a matching family, and the Light, Dark and Gray themes use a light green accent (buttons, selected items, panel headers). New takeoff items start in green.
 - Branded installers: the Windows setup file has its own icon (the app icon with a download badge) and green welcome and header pictures; on a Mac the disk window shows a green background with an arrow to drag TakeoffDesk into Applications.

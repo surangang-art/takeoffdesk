@@ -1,20 +1,73 @@
-# Builds the Windows and macOS installers and attaches them to a draft GitHub Release.
-# Start it by pushing a version tag:   git tag v1.0.0 && git push origin v1.0.0
-# or from the Actions tab: "Build installers" > Run workflow.
+# Builds the Windows and macOS installers and publishes them as a GitHub Release
+# on every push to main that changes the app. Installed copies of TakeoffDesk see
+# the new release and show an update notice.
+#
+# Version: major.minor from package.json + the number of commits (see scripts/version.sh),
+# so every push is a higher version. Change major.minor in package.json for big releases.
+# The release stays a draft until both installers are uploaded, then it is published.
 name: Build installers
 
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'src-tauri/**'
+      - 'package.json'
+      - 'app-icon.png'
+      - 'scripts/**'
+      - '.github/workflows/release.yml'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      release_id: ${{ steps.r.outputs.result }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - id: v
+        run: echo "version=$(scripts/version.sh)" >> "$GITHUB_OUTPUT"
+      - run: node scripts/notes.mjs > notes.md
+      - id: r
+        uses: actions/github-script@v7
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        with:
+          script: |
+            const fs = require('fs');
+            const v = process.env.VERSION;
+            const notes = fs.readFileSync('notes.md', 'utf8').trim();
+            const body = (notes ? notes + '\n\n' : '') +
+              '### Download\n' +
+              '- **Windows:** `TakeoffDesk_' + v + '_x64-setup.exe` (or the `.msi`)\n' +
+              '- **Mac (Apple silicon and Intel):** `TakeoffDesk_' + v + '_universal.dmg`\n\n' +
+              'Installing over an older version keeps all your jobs and settings.\n' +
+              'The installers are not code-signed yet; see the README for the one-time "Run anyway" (Windows) and "Open anyway" (Mac) steps.';
+            const { data } = await github.rest.repos.createRelease({
+              owner: context.repo.owner, repo: context.repo.repo,
+              tag_name: 'v' + v, target_commitish: context.sha,
+              name: 'TakeoffDesk v' + v, body, draft: true, prerelease: false,
+            });
+            return data.id;
+
   build:
+    needs: prepare
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         include:
           - platform: windows-latest
@@ -43,8 +96,10 @@ jobs:
       - name: Bundle PDF/TIF libraries for offline use
         run: npm run vendor
 
-      - name: Stamp app version
-        run: node scripts/stamp.mjs
+      - name: Set version ${{ needs.prepare.outputs.version }}
+        run: |
+          node scripts/setversion.mjs ${{ needs.prepare.outputs.version }}
+          node scripts/stamp.mjs
 
       - name: Generate app icons
         run: npx tauri icon app-icon.png
@@ -58,15 +113,35 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: v__VERSION__
-          releaseName: 'TakeoffDesk v__VERSION__'
-          releaseBody: |
-            Download the installer for your computer below.
-            - **Windows:** `TakeoffDesk_x.y.z_x64-setup.exe` (or the `.msi`)
-            - **Mac (Apple silicon and Intel):** `TakeoffDesk_x.y.z_universal.dmg`
-
-            The installers are not code-signed yet. See the README for the one-time
-            "Run anyway" (Windows) and "Open anyway" (Mac) steps.
-          releaseDraft: true
-          prerelease: false
+          releaseId: ${{ needs.prepare.outputs.release_id }}
           args: ${{ matrix.args }}
+
+  publish:
+    needs: [prepare, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          RELEASE_ID: ${{ needs.prepare.outputs.release_id }}
+        with:
+          script: |
+            await github.rest.repos.updateRelease({
+              owner: context.repo.owner, repo: context.repo.repo,
+              release_id: Number(process.env.RELEASE_ID), draft: false, make_latest: 'true',
+            });
+
+  cleanup:
+    # if a build failed, remove the unfinished draft so it does not pile up
+    needs: [prepare, build]
+    if: failure() && needs.prepare.outputs.release_id
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          RELEASE_ID: ${{ needs.prepare.outputs.release_id }}
+        with:
+          script: |
+            await github.rest.repos.deleteRelease({
+              owner: context.repo.owner, repo: context.repo.repo,
+              release_id: Number(process.env.RELEASE_ID),
+            });
