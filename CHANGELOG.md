@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 — 2026-11-29
+- Properties window for every takeoff item (double-click it in the tree, or Properties… in the side panel): grouped grid of Name, Formula, Input units, Result and Output units for Item, Estimating, Takeoff Data, Work Breakdown Structure and Custom properties; Input and Advanced views; Show Normal / All.
+- Formulas use names in square brackets like `[Area] * [Depth] * 1.05`; Qty, Waste, Cost Each, Markup, Depth, Height, Thickness and Slope can be formulas; add your own custom properties with units and use them in parts.
+- Settings rebuilt with Data Storage, General, Company, Keyboard Hotkeys, Interface, Zoom / Pan, Annotations, Graphics, Takeoff Tools, Snapping, Notifications, Property Groups and Advanced — each option works (open last job, open first page, remember last view, full-screen cursor, tool hints, legend, inverted drawings, smoothing, default colours and sizes for markups, company details on reports, property group order and more).
+
 ## 1.4.0 — 2026-11-29
 - Jobs, like an estimating desk: each job keeps its drawings, takeoff, markups, folders and settings together.
 - New Job wizard: job / quote number, description, notes, location and measurement type, then add drawings.

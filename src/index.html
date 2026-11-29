@@ -271,6 +271,27 @@ a.rbtn{text-decoration:none}
 .wiz .note{color:var(--accd);font-size:13px;margin:4px 0 0}
 .dropz{border:2px dashed var(--rbl);border-radius:10px;padding:22px;text-align:center;color:var(--mute);margin:8px 0}.dropz.on{border-color:var(--acc);background:rgba(255,90,31,.06)}
 #njList{list-style:none;padding:0;margin:6px 0 0;max-height:160px;overflow:auto;font-size:13.5px}#njList li{display:flex;justify-content:space-between;gap:8px;padding:4px 6px;border-bottom:1px solid var(--line)}
+
+.propdlg{width:min(1120px,97vw);padding:0;display:flex;flex-direction:column;max-height:92vh;overflow:hidden}
+.ptool{display:flex;align-items:center;gap:2px;padding:5px 8px;border-bottom:1px solid var(--rbl);background:linear-gradient(var(--rb1),var(--rb2));flex-wrap:wrap}
+.ib.op{font:700 15px var(--f);color:var(--ink)}
+.mini-l{font-size:13px;margin-left:6px;display:flex;align-items:center;gap:6px}
+.pgw{flex:1;min-height:200px;overflow:auto}
+.pgrid td{height:28px}.pgrid tr.fold td{font-size:14px;background:var(--rb2);font-weight:800}
+.pgrid .rof{color:var(--link);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+.pgrid input.fx{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--link)}
+.pgrid input[type=color]{width:60px;height:24px;border:1px solid var(--line);padding:0 2px;background:var(--btn)}
+.pgrid tr.hl td{background:color-mix(in srgb,#ffe08a 40%,transparent)}
+.pgrid tr.sel td{background:var(--sel)}
+.pgrid td.errc{color:var(--warn);font-weight:700}
+.pgrid td svg{width:13px;height:13px;display:block;margin:auto}
+.pinh{padding:6px 12px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line)}
+.tabb.on{background:var(--sel);border-color:var(--acc);color:var(--ink)}
+.setform .grpbox{border:1px solid var(--line);border-radius:8px;padding:12px 14px 4px;margin:12px 0;max-width:520px}
+.setform .grpbox h3{margin:0 0 8px;font-size:14px}
+.setform .chk{max-width:640px}
+.pglist{border:1px solid var(--line);background:var(--tree);border-radius:6px;max-width:360px;min-height:180px;padding:4px}
+.pglist div{padding:6px 10px;cursor:pointer;border-radius:4px}.pglist div.sel{background:var(--sel)}
 </style>
 </head>
 <body>
@@ -308,7 +329,7 @@ a.rbtn{text-decoration:none}
   <aside id="left">
     <div class="lph"><b id="lpTitle">Pages, Bookmarks</b><button class="colbtn" id="lpCol" title="Hide panel" aria-label="Hide left panel">«</button></div>
     <section class="lp" data-lp="pages">
-      <div class="ltool"><button class="ib" id="bOpen2" data-ic="open" title="Open drawings"></button><button class="ib" data-new="area" data-ic="area" title="New area item"></button><button class="ib" data-new="linear" data-ic="linear" title="New linear item"></button><button class="ib" data-new="count" data-ic="count" title="New count item"></button><button class="ib" id="bTpl2" data-ic="template" title="New item from a template"></button><button class="ib" id="bDelItem" data-ic="delete" title="Delete selected item"></button><button class="ib" id="bRot2" data-ic="rotate" title="Rotate current page"></button><span id="pgCount" class="mute pgc"></span></div>
+      <div class="ltool"><button class="ib" id="bOpen2" data-ic="open" title="Open drawings"></button><button class="ib" data-new="area" data-ic="area" title="New area item"></button><button class="ib" data-new="linear" data-ic="linear" title="New linear item"></button><button class="ib" data-new="count" data-ic="count" title="New count item"></button><button class="ib" id="bTpl2" data-ic="template" title="New item from a template"></button><button class="ib" id="bDelItem" data-ic="delete" title="Delete selected item"></button><button class="ib" id="bProps" data-ic="gear" title="Properties of the selected item"></button><button class="ib" id="bRot2" data-ic="rotate" title="Rotate current page"></button><span id="pgCount" class="mute pgc"></span></div>
       <div class="lsearch"><span>Search:</span><input id="lsearch" type="search" aria-label="Search pages and items"><button class="ib" id="lsx" data-ic="clear" title="Clear search"></button></div>
       <div id="pages" class="tree"></div>
     </section>
@@ -399,10 +420,12 @@ const fmt=(v,d=2)=>Number.isFinite(v)?v.toLocaleString(undefined,{minimumFractio
 const num=v=>{const n=parseFloat(v);return Number.isFinite(n)?n:0};
 function fmtL(v){if(!u().fi||!Number.isFinite(v))return fmt(v)+' '+u().len;const neg=v<0;v=Math.abs(v);let ft=Math.floor(v),inch=Math.round((v-ft)*48)/4;if(inch>=12){ft++;inch-=12}return (neg?'−':'')+ft+"'-"+(Number.isInteger(inch)?inch:inch.toFixed(2).replace(/0$/,''))+'"'}
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+function normKey(n){let k=String(n||'').trim().replace(/^!/,'').toLowerCase().replace(/%/g,'pct').replace(/[^a-z0-9_]/g,'');if(/^\d/.test(k))k='_'+k;return k||'_'}
+function evalNum(x,V,errs,key){const t=String(x??'').trim();if(!t)return 0;if(/^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(t))return parseFloat(t);try{const v=evalF(t,V);if(!Number.isFinite(v))throw new Error('result is not a number');return v}catch(e){if(errs)errs[key]=e.message;return 0}}
 /* safe formula evaluator: numbers, names, + - * / ^ ( ) and a few functions; no eval */
 const FX={ceil:Math.ceil,floor:Math.floor,abs:Math.abs,sqrt:Math.sqrt,min:Math.min,max:Math.max,round:(x,d=0)=>{const f=10**d;return Math.round(x*f)/f},roundup:(x,st=1)=>Math.ceil(x/st-1e-9)*st,rounddown:(x,st=1)=>Math.floor(x/st+1e-9)*st};
 function evalF(src,V){
- const s=String(src??'').trim();if(!s)return NaN;const T=[];const re=/\s*(\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+|[A-Za-z_][A-Za-z0-9_]*|[-+*\/^(),])/y;
+ let s=String(src??'').trim();if(!s)return NaN;s=s.replace(/\[([^\]]*)\]/g,(m,n)=>normKey(n));const T=[];const re=/\s*(\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+|[A-Za-z_][A-Za-z0-9_]*|[-+*\/^(),])/y;
  while(re.lastIndex<s.length){const at=re.lastIndex,m=re.exec(s);if(!m){if(/^\s*$/.test(s.slice(at)))break;throw new Error('unexpected "'+s.slice(at).trim()[0]+'"')}T.push(m[1])}
  let p=0;const pk=()=>T[p],nx=()=>T[p++];
  const expr=()=>{let v=term();while(pk()==='+'||pk()==='-'){const o=nx(),w=term();v=o==='+'?v+w:v-w}return v};
@@ -424,36 +447,41 @@ const selItem=()=>S.items.find(i=>i.id===S.sel)||null;
 
 /* ---------- quantities ---------- */
 function qty(it,pgOnly){
- let len=0,area=0,per=0,cnt=0,unscaled=false,n=0;
+ let len=0,area=0,per=0,cnt=0,unscaled=false,n=0,pts=0,segs=0;
  for(const sh of it.shapes){
-  if(pgOnly&&sh.pg!==pgOnly)continue;n++;
+  if(pgOnly&&sh.pg!==pgOnly)continue;n++;pts+=sh.pts.length;
   if(it.type==='count'){cnt++;continue}
-  const k=pageById(sh.pg)?.scale; if(!k){unscaled=true;continue}
+  segs+=it.type==='area'?sh.pts.length:Math.max(0,sh.pts.length-1);
+  const k=pageById(sh.pg)?.scale;if(!k){unscaled=true;continue}
   if(it.type==='area'){const a=parea(sh.pts)*k*k;if(sh.cut)area-=a;else{area+=a;per+=pperim(sh.pts)*k}}
   else len+=plen(sh.pts)*k;
  }
- const p=it.props,r={unscaled,n};
- if(it.type==='area'){const sl=num(p.slope),f=sl>0&&sl<89?1/Math.cos(sl*Math.PI/180):1;r.flat=Ac(area);r.area=r.flat*f;r.per=Lc(per);r.vol=r.area*num(p.depth);r.main=r.area;r.unit=u().area}
- else if(it.type==='linear'){r.len=Lc(len);r.area=r.len*num(p.height);r.vol=r.area*num(p.thick);r.main=r.len;r.unit=u().len}
- else {r.cnt=cnt;r.main=cnt;r.unit='ea'}
+ const p=it.props,r={unscaled,n,pts,segs},errs={};
+ r.flat=Ac(area);r.per=Lc(per);r.len=Lc(len);r.cnt=cnt;
+ const V={planarea:r.flat,flatarea:r.flat,perimeter:r.per,length:r.len,lineartotal:r.len,count:cnt,pointcount:pts,segmentcount:segs,sectioncount:n,shapes:n,pi:Math.PI};
+ const dep=evalNum(p.depth,V,errs,'depth');V.depth=dep;const ht=evalNum(p.height,V,errs,'height');V.height=V.wallheight=ht;const th=evalNum(p.thick,V,errs,'thick');V.thickness=V.thick=th;
+ const sl=evalNum(p.slope,V,errs,'slope');V.slope=sl;const wst=evalNum(p.waste,V,errs,'waste');V.waste=V.wastepct=wst;
+ r.depth=dep;r.height=ht;r.thick=th;r.slope=sl;r.waste=wst;
+ if(it.type==='area'){const f=sl>0&&sl<89?1/Math.cos(sl*Math.PI/180):1;r.area=r.flat*f;r.vol=r.area*dep;r.main=r.area;r.unit=u().area;V.area=r.area;V.volume=r.vol;V.wallarea=0}
+ else if(it.type==='linear'){r.area=r.len*ht;r.vol=r.area*th;r.main=r.len;r.unit=u().len;V.area=0;V.wallarea=r.area;V.volume=r.vol}
+ else{r.main=cnt;r.unit='ea';V.area=0;V.wallarea=0;V.volume=0}
+ r.vars=(it.vars||[]).map(v=>{const e={};const val=evalNum(v.value,V,e,'v');const k=normKey(v.name);if(v.name&&k!=='_')V[k]=val;return {v:val,err:e.v||''}});
  const b=p.basis||'main';
  r.bq=b==='per'?r.per:b==='area'&&it.type==='linear'?r.area:b==='vol'?r.vol:r.main;
  r.bunit=b==='per'?u().len:b==='area'?u().area:b==='vol'?u().vol:r.unit;
- r.ww=r.bq*(1+num(p.waste)/100);r.cost=r.ww*num(p.cost);
- const V=itemVars(it,r);
+ if(String(p.qtyF||'').trim()){r.ww=evalNum(p.qtyF,V,errs,'q');if(p.qtyUnit)r.bunit=String(p.qtyUnit)}else r.ww=r.bq*(1+wst/100);
+ V.qty=r.ww;r.costEach=evalNum(p.cost,V,errs,'c');V.costeach=r.costEach;r.cost=r.ww*r.costEach;V.costtotal=r.cost;
  r.parts=(it.parts||[]).map(pt=>{let q=NaN,err='';try{q=evalF(pt.formula,V);if(!Number.isFinite(q)&&String(pt.formula||'').trim())err='result is not a number'}catch(e){err=e.message}return {pt,q,err,cost:Number.isFinite(q)?q*(num(pt.mat)+num(pt.lab)):0}});
- r.pcost=r.parts.reduce((s,x)=>s+x.cost,0);r.total=r.cost+r.pcost;r.markup=num(p.markup);r.price=r.total*(1+r.markup/100);
- return r;
+ r.pcost=r.parts.reduce((s,x)=>s+x.cost,0);r.total=r.cost+r.pcost;r.markup=evalNum(p.markup,V,errs,'m');r.price=r.total*(1+r.markup/100);
+ r.errs=errs;return r;
 }
-function itemVars(it,r){const p=it.props;const V={area:r.area||0,flatarea:r.flat||0,perimeter:r.per||0,length:r.len||0,count:r.cnt||0,height:num(p.height),depth:num(p.depth),thickness:num(p.thick),slope:num(p.slope),volume:r.vol||0,wallarea:it.type==='linear'?r.area||0:0,waste:num(p.waste),qty:r.main||0,shapes:r.n||0,pi:Math.PI};
- for(const v of it.vars||[]){const k=String(v.name||'').trim().toLowerCase();if(/^[a-z_][a-z0-9_]*$/.test(k))V[k]=num(v.value)}return V}
 const fmtQ=q=>q.unit==='ea'?fmt(q.main,0)+' ea':q.unit===u().len?fmtL(q.main):fmt(q.main)+' '+q.unit;
 
 /* ---------- items & undo ---------- */
 function newItem(type,name){
  const n=S.items.filter(i=>i.type===type).length+1;
  const it={id:'i'+(S.nid++),type,name:name||({area:'Area',linear:'Linear',count:'Count'}[type])+' '+n,group:'General',color:COLORS[S.items.length%COLORS.length],vis:true,shapes:[],parts:[],vars:[],desc:'',props:{depth:'',height:'',thick:'',slope:'',waste:SET.defWaste||'',cost:'',markup:'',basis:'main'}};
- if(type==='linear'&&SET.defHeight)it.props.height=String(SET.defHeight);S.items.push(it);return it;
+ if(type==='linear'&&SET.defHeight)it.props.height=String(SET.defHeight);if(type==='area'&&SET.defDepth)it.props.depth=String(SET.defDepth);if(SET.defMarkup)it.props.markup=String(SET.defMarkup);S.items.push(it);return it;
 }
 const UNDO=[],REDO=[];
 const snapshot=()=>JSON.stringify({items:S.items,notes:S.notes,pages:S.pages.map(p=>[p.id,p.scale,p.dpi,p.slabel,p.name]),nid:S.nid,units:S.units});
@@ -489,7 +517,7 @@ let pend=false;const draw=()=>{if(pend)return;pend=true;requestAnimationFrame(()
 new ResizeObserver(()=>{draw();scheduleHi()}).observe(cv);
 function fit(){const pg=S.cur;if(!pg)return;const W=cv.clientWidth,H=cv.clientHeight;const z=Math.min((W-40)/pg.w,(H-40)/pg.h);V.zoom=z>0?z:1;V.ox=(W-pg.w*V.zoom)/2;V.oy=(H-pg.h*V.zoom)/2;afterView()}
 function zoomAt(sx,sy,f){const z=clamp(V.zoom*f,0.02,80);const b=toB(sx,sy);V.zoom=z;V.ox=sx-b[0]*z;V.oy=sy-b[1]*z;afterView()}
-function afterView(){$('#zl').textContent=Math.round(V.zoom*100)+'%';draw();scheduleHi()}
+function afterView(){$('#zl').textContent=Math.round(V.zoom*100)+'%';if(S.cur){(S.views=S.views||{})[S.cur.id]={zoom:V.zoom,ox:V.ox,oy:V.oy}}draw();scheduleHi()}
 
 /* ---------- PDF rendering ---------- */
 const lowCache=new Map();let hi=null,hiTask=null,hiT=0;
@@ -503,6 +531,7 @@ async function ensureLow(pg){
 }
 function scheduleHi(){clearTimeout(hiT);hiT=setTimeout(renderHi,200)}
 async function renderHi(){
+ if(SET.hiRes===false){hi=null;draw();return}
  const pg=S.cur;if(!pg||pg.kind!=='pdf')return;const low=lowCache.get(pg.id);if(!low)return;
  const dpr=window.devicePixelRatio||1;let s=V.zoom*dpr;if(s<=low.s*1.05){hi=null;draw();return}
  const W=cv.clientWidth,H=cv.clientHeight;
@@ -601,18 +630,18 @@ function paint(){
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
  const pg=S.cur;if(!pg)return;const v=vv();
  ctx.save();ctx.translate(V.ox,V.oy);ctx.scale(V.zoom,V.zoom);
- ctx.shadowColor='rgba(0,0,0,.28)';ctx.shadowBlur=14;ctx.fillStyle='#fff';ctx.fillRect(0,0,pg.w,pg.h);ctx.shadowBlur=0;ctx.shadowColor='transparent';
+ ctx.shadowColor='rgba(0,0,0,.28)';ctx.shadowBlur=14;ctx.fillStyle=SET.invert?'#000':'#fff';ctx.fillRect(0,0,pg.w,pg.h);ctx.shadowBlur=0;ctx.shadowColor='transparent';
  ctx.beginPath();ctx.rect(0,0,pg.w,pg.h);ctx.clip();
- drawSheet(ctx,pg);
+ if(SET.invert)ctx.filter='invert(1)';drawSheet(ctx,pg);ctx.filter='none';
  ctx.restore();
  {const a=toS([0,0],v),b=toS([pg.w,pg.h],v),cs=getComputedStyle(document.documentElement);ctx.font='500 12px Archivo,system-ui,sans-serif';ctx.fillStyle=cs.getPropertyValue('--mute').trim()||'#666';
   const iw=pg.w/(pg.dpi||72),ih=pg.h/(pg.dpi||72),size=pg.kind==='img'&&!pg.dpi?pg.w+' × '+pg.h+' px':S.units==='metric'?fmt(iw*25.4,0)+' × '+fmt(ih*25.4,0)+' mm':fmt(iw,2)+' × '+fmt(ih,2)+' in';
   if(a[1]>20){ctx.textBaseline='bottom';ctx.textAlign='left';ctx.fillText(pg.scale?'Scaled '+(pg.slabel||''):'Not scaled',Math.max(6,a[0]),a[1]-5);ctx.textAlign='center';ctx.fillText(size,(a[0]+b[0])/2,a[1]-5)}
   if(b[1]<H-20){const it=selItem();ctx.textBaseline='top';ctx.textAlign='center';ctx.fillText('Measurement type: '+(it?it.name:'<not assigned>'),(a[0]+b[0])/2,b[1]+6)}}
- drawItems(ctx,pg,v,false);drawNotes(ctx,pg,v,false);drawPreview(ctx,v);drawCursor(ctx,v,W,H);
+ drawItems(ctx,pg,v,false);drawNotes(ctx,pg,v,false);drawLegend(ctx,pg,W,H);drawPreview(ctx,v);drawCursor(ctx,v,W,H);
 }
 function drawSheet(c,pg){
- c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+ c.imageSmoothingEnabled=SET.smooth!=='off';c.imageSmoothingQuality=SET.smooth==='low'?'low':'high';
  if(pg.kind==='pdf'){const low=lowCache.get(pg.id);if(low)c.drawImage(low.c,0,0,pg.w,pg.h);else{c.fillStyle='#888';c.font='600 16px Archivo,sans-serif';c.textAlign='center';c.fillText('Rendering page…',pg.w/2,pg.h/2)}if(hi&&hi.pid===pg.id)c.drawImage(hi.c,hi.x0,hi.y0,hi.w,hi.h)}
  else if(pg.kind==='img')c.drawImage(pg.src,0,0,pg.w,pg.h);
  else if(pg.kind==='demo')drawDemo(c);
@@ -654,14 +683,14 @@ function drawCursor(c,v,W,H){
  if(!M.in||!S.cur)return;const t=S.tool;
  const drawing=DRAWT.has(t)||(drag&&drag.vi!=null);
  if(!drawing)return;const s=toS(M.eff,v),x=Math.round(s[0])+.5,y=Math.round(s[1])+.5;
- c.strokeStyle='rgba(23,25,28,.38)';c.lineWidth=1;c.beginPath();c.moveTo(0,y);c.lineTo(x-12,y);c.moveTo(x+12,y);c.lineTo(W,y);c.moveTo(x,0);c.lineTo(x,y-12);c.moveTo(x,y+12);c.lineTo(x,H);c.stroke();
+ if(SET.fullCursor!==false){c.strokeStyle='rgba(23,25,28,.38)';c.lineWidth=1;c.beginPath();c.moveTo(0,y);c.lineTo(x-12,y);c.moveTo(x+12,y);c.lineTo(W,y);c.moveTo(x,0);c.lineTo(x,y-12);c.moveTo(x,y+12);c.lineTo(x,H);c.stroke()}
  c.strokeStyle='rgba(23,25,28,.9)';c.beginPath();c.moveTo(x-5,y);c.lineTo(x+5,y);c.moveTo(x,y-5);c.lineTo(x,y+5);c.stroke();
  if(M.snap){c.strokeStyle='#00a862';c.lineWidth=2.2;if(M.snap.kind==='end')c.strokeRect(x-7.5,y-7.5,15,15);else{c.beginPath();c.moveTo(x-7,y-7);c.lineTo(x+7,y+7);c.lineTo(x+7,y-7);c.lineTo(x-7,y+7);c.closePath();c.stroke()}}
  const lines=[];const pts=D.pts;
  if(pts.length&&!D.done&&['area','cut','linear','measure','calib'].includes(t)){const last=pts[pts.length-1];lines.push('Segment '+realLen(dist(last,M.eff)));if(pts.length>1||t!=='calib')lines.push((t==='area'||t==='cut')&&pts.length>1?'Area '+realArea(parea([...pts,M.eff])):'Total '+realLen(plen([...pts,M.eff])))}
  if(t==='rect'&&pts.length===1){const a=pts[0],b=M.eff;lines.push(realLen(Math.abs(b[0]-a[0]))+' × '+realLen(Math.abs(b[1]-a[1])));lines.push('Area '+realArea(Math.abs((b[0]-a[0])*(b[1]-a[1]))))}
  if(M.snap&&!lines.length)lines.push(M.snap.kind==='end'?'Endpoint':'On line');
- if(lines.length){c.font='600 12px Archivo,system-ui,sans-serif';const w=Math.max(...lines.map(l=>c.measureText(l).width))+14,h=lines.length*17+8;let bx=x+16,by=y+16;if(bx+w>W)bx=x-16-w;if(by+h>H)by=y-16-h;c.fillStyle='rgba(23,25,28,.88)';c.fillRect(bx,by,w,h);c.fillStyle='#fff';c.textAlign='left';c.textBaseline='top';lines.forEach((l,i)=>c.fillText(l,bx+7,by+6+i*17))}
+ if(lines.length&&SET.toolHints!==false){c.font='600 12px Archivo,system-ui,sans-serif';const w=Math.max(...lines.map(l=>c.measureText(l).width))+14,h=lines.length*17+8;let bx=x+16,by=y+16;if(bx+w>W)bx=x-16-w;if(by+h>H)by=y-16-h;c.fillStyle='rgba(23,25,28,.88)';c.fillRect(bx,by,w,h);c.fillStyle='#fff';c.textAlign='left';c.textBaseline='top';lines.forEach((l,i)=>c.fillText(l,bx+7,by+6+i*17))}
 }
 
 /* ---------- pointer & tools ---------- */
@@ -700,9 +729,9 @@ cv.addEventListener('pointerdown',e=>{
  if(t==='count'){commit();const it=ensureItem('count');if(!it){UNDO.pop();return}it.shapes.push({pg:S.cur.id,pts:[p]});changed();return}
  if(t==='rect'){D.pts.push(p);if(D.pts.length===2){const [a,b]=D.pts;if(Math.abs(a[0]-b[0])*V.zoom<2||Math.abs(a[1]-b[1])*V.zoom<2){D.pts=[a];return}finishShape([a,[b[0],a[1]],b,[a[0],b[1]]],false)}draw();return}
  if(t==='calib'){const last=D.pts[D.pts.length-1];if(last&&dist(last,p)*V.zoom<3)return;D.pts.push(p);if(D.pts.length===2){const d=dist(D.pts[0],D.pts[1]);D.pts=[];openCalib(d)}draw();return}
- if(t==='note'){openNoteText('',txt=>{commit();S.notes.push({id:'n'+(S.nid++),pg:S.cur.id,type:'text',pts:[p.slice()],text:txt,size:14,color:'#c81e1e'});changed()},false,'Add note');return}
+ if(t==='note'){openNoteText('',txt=>{commit();S.notes.push({id:'n'+(S.nid++),pg:S.cur.id,type:'text',pts:[p.slice()],text:txt,size:num(SET.noteSize)||14,color:okColor(SET.noteColor)?SET.noteColor:'#c81e1e'});changed()},false,'Add note');return}
  if(t==='arrow'||t==='box'||t==='cloud'){const last=D.pts[D.pts.length-1];if(last&&dist(last,p)*V.zoom<3)return;D.pts.push(p);
-  if(D.pts.length===2){const pts=D.pts.map(q=>q.slice()),pgid=S.cur.id;D.pts=[];const add=txt=>{commit();S.notes.push({id:'n'+(S.nid++),pg:pgid,type:t,pts,text:txt||'',size:14,color:t==='box'?'#e0b400':'#d93a1c'});changed()};if(t==='arrow')openNoteText('',add,true,'Add arrow');else add('')}
+  if(D.pts.length===2){const pts=D.pts.map(q=>q.slice()),pgid=S.cur.id;D.pts=[];const add=txt=>{commit();S.notes.push({id:'n'+(S.nid++),pg:pgid,type:t,pts,text:txt||'',size:num(SET.noteSize)||14,color:(c=>okColor(c)?c:'#d93a1c')(t==='box'?SET.hlColor:t==='cloud'?SET.cloudColor:SET.arrowColor)});changed()};if(t==='arrow')openNoteText('',add,true,'Add arrow');else add('')}
   draw();return}
  if(t==='measure'&&D.done){D.pts=[];D.done=false}
  const last=D.pts[D.pts.length-1];if(last&&dist(last,p)*V.zoom<3)return;
@@ -723,7 +752,7 @@ cv.addEventListener('dblclick',e=>{if(['area','cut','linear','measure'].includes
 function startPan(e){pan={x:e.clientX,y:e.clientY,ox:V.ox,oy:V.oy};cv.setPointerCapture(e.pointerId);setCursor()}
 cv.addEventListener('wheel',e=>{e.preventDefault();if(!S.cur)return;const r=cv.getBoundingClientRect();const sx=e.clientX-r.left,sy=e.clientY-r.top;const k=e.deltaMode===1?16:e.deltaMode===2?400:1;
  if(S.wheel==='trackpad'&&!e.ctrlKey&&!e.metaKey){V.ox-=e.deltaX*k;V.oy-=e.deltaY*k;afterView()}
- else zoomAt(sx,sy,Math.exp(-e.deltaY*k*(e.ctrlKey?.01:.0016)));
+ else zoomAt(sx,sy,Math.exp(-e.deltaY*k*(e.ctrlKey?.01:.0016)*(num(SET.zoomSpeed)||1)));
  updMouse(e);draw()},{passive:false});
 function getSelShape(){const s=S.selShape;if(!s)return null;const it=S.items.find(i=>i.id===s.it);const sh=it&&it.shapes[s.i];return sh&&sh.pg===S.cur?.id?{it,sh}:null}
 function hitTest(b){
@@ -836,7 +865,7 @@ function renderItems(){renderPages();$('#groups').innerHTML=[...new Set(S.items.
 $('#pages').addEventListener('click',e=>{
  const tw=e.target.closest('[data-tw]');if(tw){const p=S.pages[+tw.dataset.tw];if(S.open.has(p.id))S.open.delete(p.id);else S.open.add(p.id);renderPages();return}
  const eye=e.target.closest('[data-eye]');if(eye){const it=S.items.find(i=>i.id===eye.dataset.eye);if(it){it.vis=!it.vis;renderPages();draw()}return}
- const r=e.target.closest('[data-id]');if(r){S.sel=r.dataset.id;S.selShape=null;S.selNote=null;const p=S.pages[+r.dataset.on];if(p&&p!==S.cur)setPage(p);renderAll();document.body.classList.remove('showL');return}
+ const r=e.target.closest('[data-id]');if(r&&e.detail>=2){openProps(r.dataset.id);return}if(r){S.sel=r.dataset.id;S.selShape=null;S.selNote=null;const p=S.pages[+r.dataset.on];if(p&&p!==S.cur)setPage(p);renderAll();document.body.classList.remove('showL');return}
  const pr=e.target.closest('[data-pg]');if(pr){const p=S.pages[+pr.dataset.pg];S.open.add(p.id);if(p!==S.cur)setPage(p);else renderPages();document.body.classList.remove('showL')}
 });
 $('#pages').addEventListener('dblclick',e=>{const b=e.target.closest('[data-pg]');if(!b||e.target.closest('[data-tw]'))return;renamePage(S.pages[+b.dataset.pg])});
@@ -857,7 +886,7 @@ function renderProps(){
  <div class="grid2">${f('waste','Waste','%','0')}<label class="fld"><span>Rate applies to</span><select data-k="basis">${bo.map(([v,l])=>`<option value="${v}"${(it.props.basis||'main')===v?' selected':''}>${l}</option>`).join('')}</select></label></div>
  <div class="grid2">${f('cost','Item rate','per unit','0.00')}${f('markup','Markup','%','0')}</div>
  <label class="fld"><span>Description</span><input data-f="desc" value="${esc(it.desc||'')}"></label>
- <div class="acts"><button class="b pri" data-a="draw">Draw more</button>${t==='area'?'<button class="b" data-a="cut">Cut-out</button>':''}<button class="b" data-a="dup">Duplicate</button><button class="b" data-a="tpl">Save as template</button><button class="b warn" data-a="del">Delete</button></div>
+ <div class="acts"><button class="b pri" data-a="props">Properties…</button><button class="b" data-a="draw">Draw more</button>${t==='area'?'<button class="b" data-a="cut">Cut-out</button>':''}<button class="b" data-a="dup">Duplicate</button><button class="b" data-a="tpl">Save as template</button><button class="b warn" data-a="del">Delete</button></div>
  <div class="parts"><h3>Parts <span>· materials and labour worked out from formulas</span></h3>
  ${parts.map((pt,i)=>`<div class="part"><div class="pr1"><input data-part="${i}" data-pk="name" value="${esc(pt.name)}" placeholder="Part name" aria-label="Part name"><button class="x" data-a="delpart" data-i="${i}" title="Remove part" aria-label="Remove part">×</button></div><input class="fx" data-part="${i}" data-pk="formula" value="${esc(pt.formula)}" placeholder="Formula, e.g. Area*Depth*1.05" aria-label="Formula" spellcheck="false" autocomplete="off"><div class="pr3"><input data-part="${i}" data-pk="unit" value="${esc(pt.unit)}" placeholder="Unit" aria-label="Unit"><input data-part="${i}" data-pk="mat" type="number" step="any" value="${esc(pt.mat)}" placeholder="Material rate" aria-label="Material rate"><input data-part="${i}" data-pk="lab" type="number" step="any" value="${esc(pt.lab)}" placeholder="Labour rate" aria-label="Labour rate"></div><div class="pq" data-pq="${i}"></div></div>`).join('')}
  <button class="b" data-a="addpart">+ Add part</button>
@@ -899,6 +928,7 @@ $('#props').addEventListener('click',e=>{const b=e.target.closest('[data-a]');co
  if(a==='addvar'){commit();(it.vars=it.vars||[]).push({name:'',value:''});renderProps();const ins=document.querySelectorAll('#props [data-vk=name]');if(ins.length)ins[ins.length-1].focus();return}
  if(a==='delvar'){commit();it.vars.splice(+b.dataset.i,1);renderProps();renderSummary();autosave();return}
  if(a==='tpl'){saveTemplate(it);return}
+ if(a==='props'){openProps(it.id);return}
  if(a==='draw')setTool(it.type);
  if(a==='cut')setTool('cut');
  if(a==='dup'){commit();const n=JSON.parse(JSON.stringify(it));n.id='i'+(S.nid++);n.name=it.name+' copy';n.shapes=[];S.items.splice(S.items.indexOf(it)+1,0,n);S.sel=n.id;renderAll();toast('Duplicated settings (no shapes)')}
@@ -913,10 +943,10 @@ function renderSummary(){
  $('#summary').innerHTML=rows.length?`<table><thead><tr><th>Item</th><th class="n">Quantity</th>${anyCost?'<th class="n">Cost</th>':''}</tr></thead><tbody>${rows.map(({it,q})=>`<tr><td><span class="sw" style="background:${it.color}"></span> ${esc(it.name)}${q.unscaled?' <span style="color:var(--accd)">*</span>':''}${q.parts.length?` <span class="mute">(${q.parts.length} parts)</span>`:''}</td><td class="n">${esc(fmtQ(q))}</td>${anyCost?`<td class="n">${q.price?fmt(q.price):''}</td>`:''}</tr>`).join('')}</tbody>${anyCost?`<tfoot><tr><td>Total</td><td></td><td class="n">${fmt(tot)}</td></tr></tfoot>`:''}</table>${rows.some(r=>r.q.unscaled)?'<p class="mute" style="font-size:13px">* has shapes on a page without a scale</p>':''}`:`<p class="mute pad">${pgId?'No takeoff on this page.':'Your quantities appear here.'}</p>`;
 }
 function renderStatus(){
- const pg=S.cur;$('#hint').textContent=HINT[S.tool]||'';
+ const pg=S.cur;$('#hint').textContent=HINT[S.tool]||'';$('#hint').style.visibility=SET.statusHints===false?'hidden':'';
  const sb=$('#sbScale');sb.textContent=pg?(pg.scale?'Scaled '+(pg.slabel||''):'Not scaled — click Scale'):'No drawing open';sb.classList.toggle('warn',!!pg&&!pg.scale);
  const fl=pg&&S.files[pg.fileId];$('#sbPath').textContent=S.job?('Local  ›  '+S.job.number+(pg?'  ›  '+pg.name:'')):pg?((fl?fl.name:'Sample')+'  ›  '+pg.name+'  (not saved as a job)'):'';
- $('#title').textContent='TakeoffDesk 1.4'+(S.job?'  —  '+jobTitle():pg?'  —  '+(fl?fl.name:pg.name):'');
+ $('#title').textContent='TakeoffDesk 1.5'+(S.job?'  —  '+jobTitle():pg?'  —  '+(fl?fl.name:pg.name):'');
  $('#bBack').disabled=HIST.i<=0;$('#bFwd').disabled=HIST.i>=HIST.a.length-1;$('#bPrev').disabled=!pg||S.pages.indexOf(pg)<=0;$('#bNext').disabled=!pg||S.pages.indexOf(pg)>=S.pages.length-1;
  const ttl=pg&&pg.kind==='img'?'Snap works on vector PDFs; this page is a raster image':pg&&pg.snap?pg.snap.pts.length.toLocaleString()+' snap points on this page':'';
  $('#bSnap').title='Endpoint snap (S)'+(ttl?' — '+ttl:'');
@@ -932,7 +962,7 @@ function changed(){renderItems();renderNotesList();renderProps();renderSummary()
 let bnH={};
 function banner(html,h){$('#banner').innerHTML=html?`<div class="banner">${html}</div>`:'';bnH=h||{}}
 $('#banner').addEventListener('click',e=>{const b=e.target.closest('[data-bn]');if(!b)return;const a=b.dataset.bn;if(bnH[a])bnH[a]();if(a!=='keep')banner('')});
-let tT=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),2600)}
+let tT=0;function toast(m){try{if(SET.toasts===false&&!/could not|cannot|blocked|error|missing/i.test(m))return}catch(e){}const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),2600)}
 function modal(html,ok,okLabel='OK',extra){
  const ov=document.createElement('div');ov.className='ov';ov.innerHTML=`<div class="dlg" role="dialog" aria-modal="true">${html}<div class="row"><button class="b" data-m="no">Cancel</button><button class="b pri" data-m="ok">${okLabel}</button></div></div>`;
  document.body.appendChild(ov);const close=()=>ov.remove();
@@ -1024,7 +1054,7 @@ async function addFile(name,bytes,fid){
 }
 function setPage(pg){
  if(!pg)return;if(!HIST.nav){HIST.a=HIST.a.slice(0,HIST.i+1);if(HIST.a[HIST.i]!==pg.id){HIST.a.push(pg.id);HIST.i=HIST.a.length-1}}HIST.nav=false;S.open.add(pg.id);S.cur=pg;D.pts=[];D.done=false;lastSnap=null;hi=null;S.selShape=null;
- renderPages();renderStatus();renderSummary();fit();
+ renderPages();renderStatus();renderSummary();{const lv=SET.lastView&&S.views&&S.views[pg.id];if(lv&&lv.zoom>0){V.zoom=lv.zoom;V.ox=lv.ox;V.oy=lv.oy;afterView()}else fit()}
  if(pg.kind==='pdf'){ensureLow(pg);buildSnaps(pg)}
 }
 
@@ -1130,7 +1160,7 @@ function cloudPath(c,a,b,r){const x0=Math.min(a[0],b[0]),y0=Math.min(a[1],b[1]),
 function drawNotes(c,pg,v,exp){
  for(const n of S.notes){if(n.pg!==pg.id)continue;const sel=!exp&&S.selNote===n.id,col=n.color||'#d93a1c',P=n.pts.map(p=>toS(p,v));let bb=null;c.save();c.lineJoin='round';c.lineCap='round';
   if(n.type==='box'||n.type==='cloud'){const [a,b]=P,x0=Math.min(a[0],b[0]),y0=Math.min(a[1],b[1]),w=Math.abs(b[0]-a[0]),h=Math.abs(b[1]-a[1]);bb=[x0,y0,w,h];
-   if(n.type==='box'){c.fillStyle='rgba(255,221,0,.33)';c.fillRect(x0,y0,w,h);c.strokeStyle='rgba(214,170,0,.95)';c.lineWidth=1.2;c.strokeRect(x0,y0,w,h)}
+   if(n.type==='box'){const hc=okColor(n.color)?n.color:'#ffdd00';c.fillStyle=hexA(hc,.33);c.fillRect(x0,y0,w,h);c.strokeStyle=hexA(hc,.95);c.lineWidth=1.2;c.strokeRect(x0,y0,w,h)}
    else{cloudPath(c,a,b,clamp(9*v.z,5,40));c.strokeStyle=col;c.lineWidth=2.2;c.stroke()}}
   else if(n.type==='arrow'){const [a,b]=P;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=2.4;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();const g=Math.atan2(b[1]-a[1],b[0]-a[0]),hl=13;c.beginPath();c.moveTo(b[0],b[1]);c.lineTo(b[0]-hl*Math.cos(g-.42),b[1]-hl*Math.sin(g-.42));c.lineTo(b[0]-hl*Math.cos(g+.42),b[1]-hl*Math.sin(g+.42));c.closePath();c.fill();
    bb=n.text?drawNoteText(c,a[0],a[1],n,v.z,true):[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1])]}
@@ -1295,7 +1325,8 @@ Object.assign(RIC,{
  gear:'<circle cx="16" cy="16" r="5" fill="none" stroke="#3567b8" stroke-width="3"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5M6.8 6.8l3.5 3.5M21.7 21.7l3.5 3.5M6.8 25.2l3.5-3.5M21.7 10.3l3.5-3.5" stroke="#3567b8" stroke-width="3" stroke-linecap="round"/>'});
 document.querySelectorAll('[data-ic]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svgI(b.dataset.ic))});
 S.folders=[];S.estClosed=new Set();S.rep='type';S.setSec='general';S.tsel=null;
-const SET=(()=>{const d={company:'',cur:'',snapPx:12,defWaste:'',defHeight:''};try{return {...d,...JSON.parse(localStorage.getItem('tkd:set')||'{}')}}catch(e){return d}})();
+const SET_DEF={company:'',address:'',phone:'',email:'',cur:'',snapPx:12,defWaste:'',defHeight:'',defDepth:'',defMarkup:'',autoOpen:true,openFirst:true,lastView:false,defUnits:'metric',autoNum:true,fullCursor:true,toolHints:true,statusHints:true,zoomSpeed:'1',noteColor:'#c81e1e',noteSize:'14',arrowColor:'#d93a1c',hlColor:'#ffdd00',cloudColor:'#d93a1c',legend:false,legVals:true,legUnits:true,invert:false,smooth:'high',hiRes:true,toasts:true,pgOrder:['Item','Estimating','Takeoff Data','Work Breakdown Structure','Custom']};
+const SET=(()=>{const d=SET_DEF;try{return {...d,...JSON.parse(localStorage.getItem('tkd:set')||'{}')}}catch(e){return d}})();
 const saveSET=()=>{try{localStorage.setItem('tkd:set',JSON.stringify(SET))}catch(e){}};
 const money=v=>(SET.cur?SET.cur+' ':'')+fmt(v);
 function showTab(tab){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.tab===tab));document.querySelectorAll('.ribbon').forEach(r=>r.hidden=r.dataset.panel!==tab);
@@ -1374,7 +1405,7 @@ $('#tplFi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
 const REPS=[['type','All items (by type, by folder)'],['folder','All items (by folder)'],['parts','Parts list'],['pages','Takeoff by page'],['quote','Quote summary']];
 function reportHTML(kind){
  const title=Object.fromEntries(REPS)[kind];const rows=summaryRows();const d=new Date().toLocaleDateString();
- const head=`<div class="meta"><span>${esc(SET.company||'')}</span><span>${esc(S.name||'')}</span></div><h1>${esc(title)}</h1>`;
+ const head=`<div class="meta"><span><b>${esc(SET.company||'')}</b>${[SET.address,SET.phone,SET.email].filter(Boolean).map(x=>'<br>'+esc(x)).join('')}</span><span style="text-align:right">${esc(S.name||'')}${S.job&&S.job.notes?'<br><span style="color:#777">'+esc(S.job.notes.split('\n')[0])+'</span>':''}</span></div><h1>${esc(title)}</h1>`;
  const th='<tr><th>Name</th><th>Description</th><th class="n">Qty</th><th>Units</th><th class="n">Cost</th><th class="n">Markup %</th><th class="n">Price each</th><th class="n">Price total</th></tr>';
  const tr=({it,q})=>`<tr><td>${esc(it.name)}</td><td>${esc(it.desc||'')}</td><td class="n">${q.bunit==='ea'?fmt(q.ww,0):fmt(q.ww)}</td><td>${esc(q.bunit)}</td><td class="n">${money(num(it.props.cost))}</td><td class="n">${fmt(q.markup,2)}</td><td class="n">${money(q.ww?q.price/q.ww:0)}</td><td class="n">${money(q.price)}</td></tr>`;
  const sub=rs=>{const units=[...new Set(rs.map(r=>r.q.bunit))];const qs=units.length===1?fmt(rs.reduce((s,r)=>s+r.q.ww,0)):'';return `<tr class="sub"><td></td><td></td><td class="n">${qs}</td><td></td><td></td><td></td><td></td><td class="n">${money(rs.reduce((s,r)=>s+(r.q.price||0),0))}</td></tr>`};
@@ -1395,33 +1426,53 @@ $('#bRPrint').onclick=()=>printHTML(`<div class="paper">${reportHTML(S.rep)}</di
 $('#bRHtml').onclick=()=>{const css=[...document.styleSheets].flatMap(ss=>{try{return [...ss.cssRules].map(r=>r.cssText).filter(t=>t.startsWith('.paper'))}catch(e){return []}}).join('\n');
  saveFile(safeName()+' report.html',`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(Object.fromEntries(REPS)[S.rep])}</title><style>body{background:#eee;margin:0;padding:20px}${css}@media print{body{background:#fff;padding:0}.paper{box-shadow:none}}</style></head><body><div class="paper">${reportHTML(S.rep)}</div></body></html>`)};
 /* settings */
-const SETS=[['general','General'],['interface','Interface'],['takeoff','Takeoff Tools'],['snapping','Snapping'],['zoom','Zoom / Pan'],['keys','Keyboard Hotkeys'],['advanced','Advanced']];
+const SETS=[['storage','Data Storage'],['general','General'],['company','Company'],['keys','Keyboard Hotkeys'],['interface','Interface'],['zoom','Zoom / Pan'],['annot','Annotations'],['graphics','Graphics'],['takeoff','Takeoff Tools'],['snapping','Snapping'],['notif','Notifications'],['pgroups','Property Groups'],['advanced','Advanced']];
 const KEYLIST=[['V','Select and edit'],['H or hold Space','Pan'],['A','Area'],['R','Rectangle area'],['L','Linear'],['C','Count'],['X','Cut-out'],['M','Measure'],['K','Calibrate scale (Dimension)'],['T','Text note'],['W','Arrow'],['B','Highlighter'],['U','Revision cloud'],['S','Snap on / off'],['O','Ortho on / off'],['N','Snap onto lines'],['F','Fit page'],['+ / −','Zoom in / out'],['Enter, double-click, right-click','Finish shape'],['Backspace','Remove last point / delete selected'],['Esc','Cancel'],['Shift (hold)','Straight lines while drawing'],['Ctrl/⌘+Z, Ctrl/⌘+Shift+Z','Undo / redo'],['Ctrl/⌘+C, V, D','Copy, paste, duplicate'],['Ctrl/⌘+S, Ctrl/⌘+O','Save / open'],['PageUp / PageDown','Previous / next page']];
 function renderSettings(){
  $('#setList').innerHTML=SETS.map(([k,l])=>`<div class="tn${S.setSec===k?' sel':''}" data-sec="${k}"><span class="ti">${svgI('gear')}</span><span class="nm">${l}</span></div>`).join('');
- const fi=(id,lab,val,type='text',ph='')=>`<label class="fld"><span>${lab}</span><input id="${id}" type="${type}" ${type==='number'?'step="any"':''} value="${esc(val??'')}" placeholder="${esc(ph)}"></label>`;
- const b=$('#setBody'),sec=S.setSec;
- if(sec==='general')b.innerHTML=`<h2>General</h2><p>Shown on reports and saved files.</p>${fi('sCo','Company name',SET.company,'text','Your company')}${fi('sJob',S.job?'Job description ('+esc(S.job.number)+')':'Job name',S.job?S.job.description:S.name,'text','e.g. Villa 12, Al Barsha')}${fi('sCur','Currency symbol',SET.cur,'text','e.g. AED, $, LKR')}`;
- if(sec==='interface')b.innerHTML=`<h2>Interface</h2><p>Colours and units.</p><label class="fld"><span>Theme</span><select id="sUi">${[...$('#ui').options].map(o=>`<option value="${o.value}"${o.value===$('#ui').value?' selected':''}>${o.text}</option>`).join('')}</select></label><label class="fld"><span>Units</span><select id="sUn">${[...$('#units').options].map(o=>`<option value="${o.value}"${o.value===S.units?' selected':''}>${o.text}</option>`).join('')}</select></label><label class="chk"><input type="checkbox" id="sLab"${S.labels?' checked':''}> Show quantities on the drawing</label>`;
- if(sec==='takeoff')b.innerHTML=`<h2>Takeoff Tools</h2><p>Defaults for new items.</p>${fi('sWaste','Default waste %',SET.defWaste,'number','0')}${fi('sHt','Default height for new linear items ('+esc(u().len)+')',SET.defHeight,'number','')}`;
- if(sec==='snapping')b.innerHTML=`<h2>Snapping</h2><p>Endpoint snapping works on vector PDFs.</p>${fi('sSnap','Snap radius (screen pixels)',SET.snapPx,'number','12')}${fi('sSkip','Skip drawing lines shorter than (mm on paper)',S.hatch,'number','1')}<label class="chk"><input type="checkbox" id="sSnapOn"${S.snapOn?' checked':''}> Snap is on</label><label class="chk"><input type="checkbox" id="sNear"${S.nearOn?' checked':''}> Also snap onto lines</label>`;
- if(sec==='zoom')b.innerHTML=`<h2>Zoom / Pan</h2><p>Mouse and trackpad behaviour.</p><label class="fld"><span>Mouse wheel</span><select id="sWh"><option value="zoom"${S.wheel==='zoom'?' selected':''}>Zooms (mouse)</option><option value="trackpad"${S.wheel==='trackpad'?' selected':''}>Pans, pinch zooms (trackpad)</option></select></label>`;
- if(sec==='keys')b.innerHTML=`<h2>Keyboard Hotkeys</h2><p>Shortcuts work when the drawing has focus.</p><table class="grid"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody>${KEYLIST.map(([k,a])=>`<tr><td><b>${esc(k)}</b></td><td>${esc(a)}</td></tr>`).join('')}</tbody></table>`;
- if(sec==='advanced')b.innerHTML=`<h2>Advanced</h2><p>Data kept in this browser or app only.</p><div class="acts"><button class="b" id="sClrAuto">Clear autosaved takeoff</button><button class="b warn" id="sClrTpl">Delete my templates</button></div>`;
+ const fi=(k,lab,type='text',ph='')=>`<label class="fld"><span>${lab}</span><input data-set="${k}" type="${type}" ${type==='number'?'step="any"':''} value="${esc(SET[k]??'')}" placeholder="${esc(ph)}"></label>`;
+ const ck=(k,lab,live)=>`<label class="chk"><input type="checkbox" ${live?`data-live="${k}"`:`data-set="${k}"`}${(live?liveVal(k):SET[k])?' checked':''}> ${lab}</label>`;
+ const sel=(k,lab,opts,live)=>`<label class="fld"><span>${lab}</span><select ${live?`data-live="${k}"`:`data-set="${k}"`}>${opts.map(([v,t])=>`<option value="${v}"${String(live?liveVal(k):SET[k])===String(v)?' selected':''}>${t}</option>`).join('')}</select></label>`;
+ const col=(k,lab)=>`<label class="fld"><span>${lab}</span><input type="color" data-set="${k}" value="${okColor(SET[k])?SET[k]:'#000000'}"></label>`;
+ const box=(t,h)=>`<div class="grpbox"><h3>${t}</h3>${h}</div>`;
+ const b=$('#setBody'),sec=S.setSec;let h='';
+ if(sec==='storage')h=`<h2>Data Storage Locations</h2><p>Where your jobs are kept.</p><table class="grid" style="max-width:640px"><thead><tr><th>Location</th><th>Path</th><th class="n">Jobs</th></tr></thead><tbody><tr class="sel"><td><span class="ti">${svgI('local')}</span>Local</td><td style="white-space:normal">${esc(Store.label())}</td><td class="n" id="setJobCount">…</td></tr></tbody></table>${ck('autoNum','Automatic job numbering for new jobs')}<p class="help">Use Tools › Zip Job to back up a job or move it to another computer.</p>`;
+ if(sec==='general')h=`<h2>General</h2><p>Start-up and job behaviour.</p>${ck('autoOpen','Automatically open the last job when TakeoffDesk opens')}${ck('openFirst','Automatically open the first page of a job when opening')}${ck('lastView','Automatically jump to the last view when opening a page')}${box('Units and currency',sel('defUnits','Measurement type for new jobs',[['metric','Metric'],['imperial','Imperial (ft)'],['ftin','Imperial (ft-in)']])+sel('units','Measurement type for this job',[['metric','Metric'],['imperial','Imperial (ft)'],['ftin','Imperial (ft-in)']],true)+fi('cur','Default currency','text','e.g. AED, $, LKR'))}${sel('lang','Language',[['en','English']])}`;
+ if(sec==='company')h=`<h2>Company</h2><p>Printed at the top of reports.</p>${fi('company','Company name','text','Your company')}${fi('address','Address','text','Street, city')}${fi('phone','Phone','text','')}${fi('email','Email','text','')}`;
+ if(sec==='keys')h=`<h2>Keyboard Hotkeys</h2><p>Shortcuts work when the drawing has focus.</p><table class="grid"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody>${KEYLIST.map(([k,a])=>`<tr><td><b>${esc(k)}</b></td><td>${esc(a)}</td></tr>`).join('')}</tbody></table>`;
+ if(sec==='interface')h=`<h2>Interface Settings</h2><p>How TakeoffDesk looks and helps while you work.</p>${sel('ui','Color scheme',[['system','Auto'],['light','Light'],['dark','Dark'],['blue','Blue'],['gray','Gray']],true)}${ck('fullCursor','Show full screen cursor')}${ck('toolHints','Show flying tool hints (live lengths and areas beside the cursor)')}${ck('statusHints','Show tool hints in the status bar')}${ck('labels','Show quantities on the drawing',true)}`;
+ if(sec==='zoom')h=`<h2>Zoom / Pan</h2><p>Mouse and trackpad behaviour.</p>${sel('wheel','Mouse wheel',[['zoom','Zooms (mouse)'],['trackpad','Pans, pinch zooms (trackpad)']],true)}${sel('zoomSpeed','Zoom speed',[['0.5','Slow'],['1','Normal'],['1.5','Fast'],['2','Very fast']])}${ck('lastView','Remember the last view of each page')}`;
+ if(sec==='annot')h=`<h2>Annotations</h2><p>Defaults for new markups and labels.</p>${box('Default note settings',col('noteColor','Text colour')+fi('noteSize','Text size (points on the drawing)','number','14'))}${box('Default arrow, highlighter and cloud',col('arrowColor','Arrow colour')+col('hlColor','Highlighter colour')+col('cloudColor','Revision cloud colour'))}${ck('labels','Auto label areas and lengths',true)}${ck('legend','Show legend by default')}${ck('legVals','Show values in legend')}${ck('legUnits','Show units in legend')}`;
+ if(sec==='graphics')h=`<h2>Graphics</h2><p>Drawing display quality and speed.</p>${ck('invert','Show drawings with black background (inverted)')}${box('Image optimisations',sel('smooth','Smoothing',[['high','Antialias — better quality'],['low','Antialias — faster'],['off','No antialias — fastest, lowest quality']])+ck('hiRes','Re-render sharp detail when zoomed in (turn off on slow computers)'))}`;
+ if(sec==='takeoff')h=`<h2>Takeoff Tools</h2><p>Defaults for new takeoff items.</p>${fi('defWaste','Default waste %','number','0')}${fi('defHeight','Default wall height for linear items ('+esc(u().len)+')','number','')}${fi('defDepth','Default depth for area items ('+esc(u().len)+')','number','')}${fi('defMarkup','Default markup %','number','0')}`;
+ if(sec==='snapping')h=`<h2>Snapping</h2><p>Endpoint snapping works on vector PDFs.</p>${fi('snapPx','Snap radius (screen pixels)','number','12')}<label class="fld"><span>Skip drawing lines shorter than (mm on paper)</span><input data-live="hatch" type="number" step="any" value="${esc(S.hatch)}"></label>${ck('snapOn','Snap is on',true)}${ck('nearOn','Also snap onto lines',true)}`;
+ if(sec==='notif')h=`<h2>Notifications</h2><p>Pop-up messages at the bottom of the window.</p>${ck('toasts','Show pop-up notifications (errors always show)')}`;
+ if(sec==='pgroups')h=`<h2>Property Groups</h2><p>Order of the groups in the Properties window.</p><div class="acts"><button class="ib" data-pgm="-1" title="Move up">${svgI('up')}</button><button class="ib" data-pgm="1" title="Move down">${svgI('down')}</button></div><div class="pglist" id="pgList">${(SET.pgOrder||SET_DEF.pgOrder).map((g,i)=>`<div data-pgi="${i}" class="${S.pgSel===i?'sel':''}">${esc(g)}</div>`).join('')}</div>`;
+ if(sec==='advanced')h=`<h2>Advanced</h2><p>Data kept on this computer only.</p><div class="acts"><button class="b" id="sClrAuto">Clear autosaved takeoff</button><button class="b warn" id="sClrTpl">Delete my templates</button><button class="b" id="sReset2">Reset all settings</button></div>`;
+ b.innerHTML=h;
+ if(sec==='storage')Store.list().then(l=>{const c=$('#setJobCount');if(c)c.textContent=l.length}).catch(()=>{});
 }
+function liveVal(k){return {ui:$('#ui').value,units:S.units,labels:S.labels,wheel:S.wheel,snapOn:S.snapOn,nearOn:S.nearOn}[k]}
 $('#setList').addEventListener('click',e=>{const r=e.target.closest('[data-sec]');if(r){S.setSec=r.dataset.sec;renderSettings()}});
-$('#setBody').addEventListener('change',e=>{const t=e.target,id=t.id;
- if(id==='sCo')SET.company=t.value;if(id==='sCur')SET.cur=t.value.trim();if(id==='sJob'){if(S.job){S.job.description=t.value.trim()||S.job.description;S.name=jobTitle();renderStatus()}else S.name=t.value.trim()||'Untitled takeoff';autosave()}
- if(id==='sWaste')SET.defWaste=t.value;if(id==='sHt')SET.defHeight=t.value;if(id==='sSnap')SET.snapPx=clamp(num(t.value)||12,4,40);
- if(id==='sSkip'){$('#hatch').value=t.value;$('#hatch').dispatchEvent(new Event('change'))}
- if(id==='sSnapOn'&&t.checked!==S.snapOn)toggleSnap();if(id==='sNear'){S.nearOn=t.checked;renderTools()}
- if(id==='sUi'){$('#ui').value=t.value;applyUI(t.value)}if(id==='sUn'){$('#units').value=t.value;$('#units').dispatchEvent(new Event('change'))}
- if(id==='sLab'){S.labels=t.checked;renderTools()}if(id==='sWh'){$('#wheel').value=t.value;$('#wheel').dispatchEvent(new Event('change'))}
- saveSET();toast('Setting saved')});
-$('#setBody').addEventListener('click',e=>{if(e.target.id==='sClrAuto'){try{localStorage.removeItem('tkd:v1')}catch(x){}toast('Autosaved takeoff cleared')}if(e.target.id==='sClrTpl')modal('<h3>Delete all my templates?</h3><p>Built-in templates stay.</p>',()=>{try{localStorage.removeItem('tkd:tpl')}catch(x){}renderTplList();toast('Your templates were deleted')},'Delete')});
-$('#bSReset').onclick=()=>modal('<h3>Reset settings to defaults?</h3>',()=>{Object.assign(SET,{company:'',cur:'',snapPx:12,defWaste:'',defHeight:''});saveSET();renderSettings();toast('Settings reset')},'Reset');
+$('#setBody').addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.set){const k=t.dataset.set;SET[k]=t.type==='checkbox'?t.checked:t.type==='number'?t.value:t.value;if(k==='snapPx')SET.snapPx=clamp(num(t.value)||12,4,40);saveSET();draw();renderStatus();if(document.body.dataset.view==='draw')scheduleHi();toast('Setting saved');return}
+ const L=t.dataset.live;if(!L)return;
+ if(L==='ui'){$('#ui').value=t.value;applyUI(t.value)}
+ if(L==='units'){$('#units').value=t.value;$('#units').dispatchEvent(new Event('change'))}
+ if(L==='labels'){S.labels=t.checked;renderTools();draw()}
+ if(L==='wheel'){$('#wheel').value=t.value;$('#wheel').dispatchEvent(new Event('change'))}
+ if(L==='hatch'){$('#hatch').value=t.value;$('#hatch').dispatchEvent(new Event('change'))}
+ if(L==='snapOn'&&t.checked!==S.snapOn)toggleSnap();if(L==='nearOn'){S.nearOn=t.checked;renderTools()}
+ toast('Setting saved')});
+$('#setBody').addEventListener('click',e=>{const t=e.target;
+ const pi=t.closest('[data-pgi]');if(pi){S.pgSel=+pi.dataset.pgi;renderSettings();return}
+ const mv=t.closest('[data-pgm]');if(mv){const o=[...(SET.pgOrder||SET_DEF.pgOrder)],i=S.pgSel??-1,j=i+ +mv.dataset.pgm;if(i<0||j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];SET.pgOrder=o;S.pgSel=j;saveSET();renderSettings();return}
+ if(t.id==='sClrAuto'){try{localStorage.removeItem('tkd:v1')}catch(x){}toast('Autosaved takeoff cleared')}
+ if(t.id==='sClrTpl')modal('<h3>Delete all my templates?</h3><p>Built-in templates stay.</p>',()=>{try{localStorage.removeItem('tkd:tpl')}catch(x){}renderTplList();toast('Your templates were deleted')},'Delete');
+ if(t.id==='sReset2')$('#bSReset').click()});
+$('#bSReset').onclick=()=>modal('<h3>Reset settings to defaults?</h3>',()=>{Object.assign(SET,JSON.parse(JSON.stringify(SET_DEF)));draw();saveSET();renderSettings();toast('Settings reset')},'Reset');
 /* help */
-function renderHelp(){$('#helpBody').innerHTML=`<h1>TakeoffDesk help</h1><h2>Getting started</h2><ol><li><b>Open</b> a PDF, TIF, PNG or JPG drawing (Home › Open, or drag files onto the page).</li><li>Set the <b>Scale</b> from a preset, or use <b>Dimension</b> to click a known dimension and type its length.</li><li>Choose <b>Area</b>, <b>Linear</b> or <b>Count</b> and click on the drawing. Double-click, right-click or press Enter to finish.</li><li>Add depth, height, waste, rates and parts in the <b>Templates, Parts, Inputs</b> panel, or start from a template.</li><li>Check totals on the <b>Estimating</b> tab and print or export them from <b>Reports</b>.</li></ol><h2>Keyboard shortcuts</h2><table><tr><th>Key</th><th>Action</th></tr>${KEYLIST.map(([k,a])=>`<tr><td><kbd>${esc(k)}</kbd></td><td>${esc(a)}</td></tr>`).join('')}</table><h2>About</h2><p style="text-align:center">TakeoffDesk 1.4 · open source (MIT) · <a href="https://github.com/surangang-art/takeoffdesk" target="_blank" rel="noopener">github.com/surangang-art/takeoffdesk</a></p>`}
+function renderHelp(){$('#helpBody').innerHTML=`<h1>TakeoffDesk help</h1><h2>Getting started</h2><ol><li><b>Open</b> a PDF, TIF, PNG or JPG drawing (Home › Open, or drag files onto the page).</li><li>Set the <b>Scale</b> from a preset, or use <b>Dimension</b> to click a known dimension and type its length.</li><li>Choose <b>Area</b>, <b>Linear</b> or <b>Count</b> and click on the drawing. Double-click, right-click or press Enter to finish.</li><li>Add depth, height, waste, rates and parts in the <b>Templates, Parts, Inputs</b> panel, or start from a template.</li><li>Check totals on the <b>Estimating</b> tab and print or export them from <b>Reports</b>.</li></ol><h2>Keyboard shortcuts</h2><table><tr><th>Key</th><th>Action</th></tr>${KEYLIST.map(([k,a])=>`<tr><td><kbd>${esc(k)}</kbd></td><td>${esc(a)}</td></tr>`).join('')}</table><h2>About</h2><p style="text-align:center">TakeoffDesk 1.5 · open source (MIT) · <a href="https://github.com/surangang-art/takeoffdesk" target="_blank" rel="noopener">github.com/surangang-art/takeoffdesk</a></p>`}
 $('#bHKeys').onclick=()=>{S.setSec='keys';showTab('set')};
 document.body.dataset.view='draw';
 
@@ -1471,7 +1522,7 @@ function jobObject(){const t=makeThumb();if(t)S.job.thumb=t;
   units:S.units,nid:S.nid,sample:S.sample,items:S.items,markups:S.notes,folders:S.folders,
   pages:S.pages.map(p=>({id:p.id,fileId:p.fileId,index:p.index,name:p.name,scale:p.scale,dpi:p.dpi,slabel:p.slabel,rot:p.rot||0,kind:p.kind})),
   files:Object.values(S.files).map(f=>({id:f.id,name:f.name,path:'drawings/'+f.id+extOf(f)})),
-  stats:{pages:S.pages.length,items:S.items.length,total:S.items.reduce((s,it)=>s+(qty(it).price||0),0)},thumb:S.job.thumb||''}}
+  views:S.views||{},stats:{pages:S.pages.length,items:S.items.length,total:S.items.reduce((s,it)=>s+(qty(it).price||0),0)},thumb:S.job.thumb||''}}
 let saving=false,saveAgain=false;
 async function saveJob(quiet){
  if(!S.job)return false;if(saving){saveAgain=true;return true}saving=true;let ok=true;
@@ -1484,7 +1535,7 @@ async function saveJob(quiet){
  saving=false;if(saveAgain){saveAgain=false;saveJob(true)}return ok;
 }
 function resetState(){S.files={};S.pages=[];S.items=[];S.notes=[];S.folders=[];S.cur=null;S.sel=null;S.selShape=null;S.selNote=null;S.sample=false;S.job=null;UNDO.length=0;REDO.length=0;lowCache.clear();hi=null;HIST.a=[];HIST.i=-1;D.pts=[];banner('')}
-async function nextJobNumber(){let n=0;try{for(const j of await Store.list()){const m=String(j.number||'').match(/(\d+)\s*$/);if(m)n=Math.max(n,+m[1])}}catch(e){}return 'J-'+String(n+1).padStart(4,'0')}
+async function nextJobNumber(){if(SET.autoNum===false)return '';let n=0;try{for(const j of await Store.list()){const m=String(j.number||'').match(/(\d+)\s*$/);if(m)n=Math.max(n,+m[1])}}catch(e){}return 'J-'+String(n+1).padStart(4,'0')}
 async function createJobFromCurrent(desc){S.job={id:newId(),number:await nextJobNumber(),description:desc||'Untitled job',notes:'',created:new Date().toISOString(),saved:new Set()};S.name=jobTitle();S.sample=false;renderStatus();renderEmpty();if(await saveJob(true))toast('New job '+jobTitle()+' created and saved')}
 function saveCurrent(){if(S.job)return saveJob(false);if(!S.pages.length||S.sample&&!S.items.some(i=>!i.shapes.some(s=>s.pg==='demo:1')))return openNewJob();openNewJob({fromCurrent:true})}
 async function openJob(id){
@@ -1495,7 +1546,7 @@ async function openJob(id){
   for(const f of o.files||[]){const bytes=await Store.getFile(o.id,f.path);await addFile(String(f.name),bytes,String(f.id));S.job.saved.add(String(f.id))}
   if(o.sample)S.sample=true;
   loadTakeoff({...o,notes:o.markups||[]});S.name=jobTitle();
-  if(S.pages[0])setPage(S.pages[0]);renderAll();try{localStorage.setItem('tkd:lastJob',o.id)}catch(e){}toast('Opened '+jobTitle());return true
+  S.views=o.views&&typeof o.views==='object'?o.views:{};if(S.pages[0]&&SET.openFirst!==false)setPage(S.pages[0]);renderAll();try{localStorage.setItem('tkd:lastJob',o.id)}catch(e){}toast('Opened '+jobTitle());return true
  }catch(e){console.error(e);toast('Could not open the job: '+(e.message||e));renderAll();return false}
 }
 /* zip format: job.json + drawings/<file id>.<ext> */
@@ -1524,7 +1575,7 @@ $('#jobFi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)
 async function openNewJob(opt={}){
  await Store.ready();const num=await nextJobNumber();let step=1,files=[];
  const ov=document.createElement('div');ov.className='ov';document.body.appendChild(ov);const close=()=>ov.remove();
- const st={number:num,description:opt.fromCurrent?(S.pages.find(p=>p.kind!=='demo')?.name||''):'',notes:'',units:S.units};
+ const st={number:num,description:opt.fromCurrent?(S.pages.find(p=>p.kind!=='demo')?.name||''):'',notes:'',units:opt.fromCurrent?S.units:(SET.defUnits||S.units)};
  const render=()=>{
   ov.innerHTML=`<div class="dlg wiz" role="dialog" aria-modal="true"><div class="dlgh"><b>${opt.fromCurrent?'Save as job':'New Job'}</b><button class="x" data-w="cancel" aria-label="Close">×</button></div><div class="wb">`+
   (step===1?`<h3>${opt.fromCurrent?'Save as job':'New Job'}</h3><p class="mute">Enter the job number and description, then choose where the job is stored. The job keeps its drawings and takeoff together.</p>
@@ -1589,10 +1640,96 @@ async function openJobDialog(){
 }
 const jobTitleOf=j=>(j.number?j.number+' · ':'')+(j.description||'Untitled job');
 
+/* ---------- legend ---------- */
+function drawLegend(c,pg,W,H){if(!SET.legend)return;const rows=S.items.filter(it=>it.vis&&it.shapes.some(s=>s.pg===pg.id)).map(it=>{const q=qty(it,pg.id);const val=SET.legVals!==false?(q.unit==='ea'?fmt(q.main,0):q.unit===u().len?fmtL(q.main).replace(/ \S+$/,''):fmt(q.main)):'';return [it,val+(SET.legVals!==false&&SET.legUnits!==false&&!(q.unit===u().len&&u().fi)?' '+q.unit:'')]});if(!rows.length)return;
+ c.font='600 12px Archivo,system-ui,sans-serif';const w=Math.min(340,Math.max(140,...rows.map(([it,t])=>c.measureText(it.name).width+c.measureText(t).width+60))),h=rows.length*20+32,x=W-w-14,y=14;
+ c.fillStyle='rgba(255,255,255,.96)';c.fillRect(x,y,w,h);c.strokeStyle='rgba(0,0,0,.28)';c.lineWidth=1;c.strokeRect(x+.5,y+.5,w,h);c.fillStyle='#17191c';c.textBaseline='middle';c.textAlign='left';c.font='700 12.5px Archivo,system-ui,sans-serif';c.fillText('Legend',x+10,y+15);c.font='500 12px Archivo,system-ui,sans-serif';
+ rows.forEach(([it,t],i)=>{const yy=y+36+i*20;c.fillStyle=it.color;c.fillRect(x+10,yy-6,12,12);c.fillStyle='#17191c';c.textAlign='left';c.fillText(it.name.length>34?it.name.slice(0,33)+'…':it.name,x+30,yy);c.textAlign='right';c.fillText(t,x+w-10,yy)})}
+/* ---------- Properties window ---------- */
+Object.assign(RIC,{up:'<path d="M16 5v22M8 13l8-8 8 8" stroke="#2f6fd6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',down:'<path d="M16 27V5M8 19l8 8 8-8" stroke="#2f6fd6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',lock:'<rect x="7" y="14" width="18" height="14" rx="2" fill="#a07c18"/><path d="M11 14V10a5 5 0 0110 0v4" stroke="#a07c18" stroke-width="3" fill="none"/>'});
+document.querySelectorAll('[data-ic]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svgI(b.dataset.ic))});
+$('#bProps').onclick=()=>{if(!S.sel)return toast('Select an item in the list first');openProps(S.sel)};
+
+$('#estGrid').addEventListener('dblclick',e=>{if(e.target.closest('input'))return;const r=e.target.closest('[data-eid]');if(r)openProps(r.dataset.eid)});
+function openProps(id){
+ const src=S.items.find(i=>i.id===id);if(!src)return toast('Select an item first');
+ const d=JSON.parse(JSON.stringify(src));d.vars=Array.isArray(d.vars)?d.vars:[];d.props=d.props||{};let mode='adv',show='normal',selKey=null,lastFx=null;
+ const ov=document.createElement('div');ov.className='ov';document.body.appendChild(ov);const close=()=>ov.remove();
+ const TL=TYPE_LABEL[d.type].replace(' takeoff','');
+ const TB=(a,ic,t)=>`<button class="ib" data-pp="${a}" title="${t}" aria-label="${t}">${svgI(ic)}</button>`;
+ const OP=o=>`<button class="ib op" data-op="${esc(o)}" title="Insert ${esc(o)} into the formula">${esc(o)}</button>`;
+ ov.innerHTML=`<div class="dlg propdlg" role="dialog" aria-modal="true"><div class="dlgh"><b id="ppT"></b><button class="x" data-pp="cancel" aria-label="Close">×</button></div>
+  <div class="ptool">${TB('add','addpage','Add a custom property')}${TB('del','delete','Delete the selected custom property')}${TB('up','up','Move the custom property up')}${TB('down','down','Move the custom property down')}<span class="tsep"></span>${['+','−','*','/','(',')','[ ]'].map(OP).join('')}<span class="tsep"></span><label class="mini-l">Show: <select id="ppShow" class="mini"><option value="normal">Normal</option><option value="all">All</option></select></label></div>
+  <div class="pgw"><table class="grid pgrid"><thead><tr><th style="width:22%">Name</th><th style="width:34%">Formula</th><th>Input units</th><th class="n">Result</th><th>Output units</th><th style="width:30px"></th></tr></thead><tbody id="ppB"></tbody></table></div>
+  <div class="pinh">Inheritance path: _All\\_Item\\_Takeoff Item\\_${esc(TL)}\\ &nbsp;·&nbsp; Formulas use names in square brackets, e.g. <b>[Area] * [Depth] * 1.05</b></div>
+  <div class="jfoot"><button class="b tabb" data-pp="input">Input</button><button class="b tabb on" data-pp="adv">Advanced</button><span class="grow"></span><button class="b pri" data-pp="ok">OK</button><button class="b" data-pp="cancel">Cancel</button></div></div>`;
+ const fq=(v,unit)=>unit==='ea'||/^(nr|no|set|pcs?)$/i.test(unit||'')?fmt(v,0):fmt(v);
+ const spec=()=>{const q=qty(d),un=u(),p=d.props,T=d.type,cur=SET.cur||'',R=[],add=(g,o)=>R.push({g,...o});
+  const dq=T==='area'?'[Area]':T==='linear'?'[Linear Total]':'[Count]';const bq=({main:dq,per:'[Perimeter]',area:'[Wall Area]',vol:'[Volume]'})[p.basis||'main']||dq;
+  add('Item',{key:'name',name:'Name',f:d.name,ed:'text',res:d.name,lock:1,inp:1});
+  add('Item',{key:'type',name:'Type',ro:TL,res:TL,lock:1});
+  add('Item',{key:'desc',name:'Description',f:d.desc||'',ed:'text',res:d.desc||'',lock:1,inp:1});
+  add('Item',{key:'color',name:'Colour',f:d.color,ed:'color',res:'',lock:1,inp:1});
+  add('Estimating',{key:'qtyF',name:'Qty',f:p.qtyF||'',ph:bq+(num(p.waste)?' × (1 + [Waste %] / 100)':''),ed:'f',inU:q.bunit,outU:q.bunit,res:fq(q.ww,q.bunit),lock:1,err:q.errs.q,inp:1});
+  add('Estimating',{key:'waste',name:'Waste %',f:p.waste||'',ph:'0',ed:'f',res:fmt(q.waste,2),lock:1,inp:1,err:q.errs.waste});
+  add('Estimating',{key:'cost',name:'Cost Each',f:p.cost||'',ph:'0.00',ed:'f',inU:cur,outU:cur,res:fmt(q.costEach),lock:1,inp:1,err:q.errs.c});
+  add('Estimating',{key:'costT',name:'Cost Total',ro:'[Qty] * [Cost Each]',inU:cur,outU:cur,res:fmt(q.cost),lock:1});
+  add('Estimating',{key:'pcost',name:'Parts Cost',ro:'sum of parts',inU:cur,outU:cur,res:fmt(q.pcost),lock:1});
+  add('Estimating',{key:'markup',name:'Markup %',f:p.markup||'',ph:'0',ed:'f',res:fmt(q.markup,2),lock:1,inp:1,err:q.errs.m});
+  add('Estimating',{key:'mkT',name:'Markup Total',ro:'([Cost Total] + [Parts Cost]) * [Markup %] / 100',inU:cur,outU:cur,res:fmt(q.price-q.total),lock:1});
+  add('Estimating',{key:'pe',name:'Price Each',ro:'[Price Total] / [Qty]',inU:cur,outU:cur,res:fmt(q.ww?q.price/q.ww:0),lock:1});
+  add('Estimating',{key:'pt',name:'Price Total',ro:'[Cost Total] + [Parts Cost] + [Markup Total]',inU:cur,outU:cur,res:fmt(q.price),lock:1,hl:1});
+  if(T==='area'){
+   add('Takeoff Data',{key:'area',name:'Area',ro:q.slope?'[Plan Area] / cos([Slope])':'[!Area]',inU:un.area,outU:un.area,res:fmt(q.area),lock:1});
+   add('Takeoff Data',{key:'flat',name:'Plan Area',ro:'[!Area]',inU:un.area,outU:un.area,res:fmt(q.flat),lock:1,adv:1});
+   add('Takeoff Data',{key:'per',name:'Perimeter',ro:'[!Perimeter]',inU:un.len,outU:un.len,res:fmt(q.per),lock:1});
+   add('Takeoff Data',{key:'depth',name:'Depth',f:p.depth||'',ph:'0',ed:'f',inU:un.len,outU:un.len,res:fmt(q.depth,3),lock:1,inp:1,err:q.errs.depth});
+   add('Takeoff Data',{key:'slope',name:'Slope',f:p.slope||'',ph:'0',ed:'f',inU:'°',outU:'°',res:fmt(q.slope,2),lock:1,inp:1,err:q.errs.slope});
+   add('Takeoff Data',{key:'vol',name:'Volume',ro:'[Area] * [Depth]',inU:un.vol,outU:un.vol,res:fmt(q.vol),lock:1});
+  }else if(T==='linear'){
+   add('Takeoff Data',{key:'len',name:'Linear Total',ro:'[!Linear Total]',inU:un.len,outU:un.len,res:fmt(q.len),lock:1});
+   add('Takeoff Data',{key:'height',name:'Wall Height',f:p.height||'',ph:'0',ed:'f',inU:un.len,outU:un.len,res:fmt(q.height,3),lock:1,inp:1,err:q.errs.height});
+   add('Takeoff Data',{key:'thick',name:'Thickness',f:p.thick||'',ph:'0',ed:'f',inU:un.len,outU:un.len,res:fmt(q.thick,3),lock:1,inp:1,err:q.errs.thick});
+   add('Takeoff Data',{key:'wa',name:'Wall Area',ro:'[Linear Total] * [Wall Height]',inU:un.area,outU:un.area,res:fmt(q.area),lock:1});
+   add('Takeoff Data',{key:'vol',name:'Volume',ro:'[Wall Area] * [Thickness]',inU:un.vol,outU:un.vol,res:fmt(q.vol),lock:1});
+  }else add('Takeoff Data',{key:'cnt',name:'Count',ro:'[!Count]',inU:'EA',outU:'EA',res:fmt(q.cnt,0),lock:1});
+  add('Takeoff Data',{key:'segs',name:'Segment Count',ro:'[!Segment Count]',res:fmt(q.segs,0),lock:1,adv:1});
+  add('Takeoff Data',{key:'pts',name:'Point Count',ro:'[!Point Count]',inU:'EA',outU:'EA',res:fmt(q.pts,0),lock:1,adv:1});
+  add('Takeoff Data',{key:'secs',name:'Section Count',ro:'[!Section Count]',res:fmt(q.n,0),lock:1,adv:1});
+  add('Takeoff Data',{key:'su',name:'Scale Units',ro:un.len,res:un.len,lock:1,adv:1});
+  add('Work Breakdown Structure',{key:'group',name:'Folder',f:d.group||'General',ed:'text',res:d.group||'General',lock:1,inp:1});
+  add('Work Breakdown Structure',{key:'fp',name:'Folder Path',ro:'[!Takeoff Path]',res:'Estimating\\'+(d.group||'General'),lock:1});
+  d.vars.forEach((v,i)=>{const rv=q.vars[i]||{v:0,err:''};add('Custom',{key:'v'+i,ci:i,name:v.name||'',f:v.value??'',ed:'f',nameEd:1,unitEd:1,inU:v.unit||'',outU:v.unit||'',res:rv.err?'error':fmt(rv.v,3),err:rv.err,inp:1})});
+  return R};
+ const LOCK=svgI('lock');
+ const cellF=r=>{if(r.ed==='text')return `<input class="ce" data-bk="${r.key}" value="${esc(r.f)}">`;if(r.ed==='color')return `<input type="color" data-bk="color" value="${okColor(r.f)?r.f:'#ff5a1f'}">`;
+  if(r.ed==='f')return r.ci!=null?`<input class="ce fx" data-ck="${r.ci}" data-cf="value" value="${esc(r.f)}" placeholder="number or formula" spellcheck="false" autocomplete="off">`:`<input class="ce fx" data-bk="${r.key}" value="${esc(r.f)}" placeholder="${esc(r.ph||'')}" spellcheck="false" autocomplete="off">`;
+  return `<span class="rof">${esc(r.ro)}</span>`};
+ const render=()=>{$('#ppT').textContent='Properties – ['+d.name+']';const R=spec(),order=SET.pgOrder||SET_DEF.pgOrder,vis=R.filter(r=>mode==='input'?r.inp:(show==='all'||!r.adv));
+  $('#ppB').innerHTML=order.filter(g=>vis.some(r=>r.g===g)).map(g=>`<tr class="fold"><td colspan="6">${esc(g)}</td></tr>`+vis.filter(r=>r.g===g).map(r=>`<tr data-rk="${r.key}" class="${r.key===selKey?'sel ':''}${r.hl?'hl':''}"><td>${r.nameEd?`<input class="ce" data-ck="${r.ci}" data-cf="name" value="${esc(r.name)}" placeholder="Property name" spellcheck="false">`:esc(r.name)}</td><td>${cellF(r)}</td><td>${r.unitEd?`<input class="ce" data-ck="${r.ci}" data-cf="unit" value="${esc(r.inU)}" placeholder="unit">`:esc(r.inU||'')}</td><td class="n${r.err?' errc':''}" data-res="${r.key}" title="${esc(r.err||'')}">${esc(r.res)}</td><td data-ou="${r.key}">${esc(r.outU||'')}</td><td>${r.lock?LOCK:''}</td></tr>`).join('')).join('')+(order.includes('Custom')&&!d.vars.length&&mode==='adv'?`<tr class="fold"><td colspan="6">Custom</td></tr><tr><td colspan="6" class="mute">No custom properties. Press + to add one — for example BlocksPerM2 = 12.5, then use [BlocksPerM2] in a part formula.</td></tr>`:'')};
+ const update=()=>{$('#ppT').textContent='Properties – ['+d.name+']';for(const r of spec()){const c=ov.querySelector(`[data-res="${r.key}"]`);if(c){c.textContent=r.res;c.classList.toggle('errc',!!r.err);c.title=r.err||''}const o=ov.querySelector(`[data-ou="${r.key}"]`);if(o)o.textContent=r.outU||''}};
+ ov.addEventListener('input',e=>{const t=e.target;if(t.dataset.bk){const k=t.dataset.bk;if(k==='name')d.name=t.value;else if(k==='desc')d.desc=t.value;else if(k==='group')d.group=t.value;else if(k==='color'){if(okColor(t.value))d.color=t.value}else d.props[k]=t.value}else if(t.dataset.ck!=null){const v=d.vars[+t.dataset.ck];if(v)v[t.dataset.cf]=t.value}else return;update()});
+ ov.addEventListener('focusin',e=>{if(e.target.classList.contains('fx'))lastFx=e.target;const tr=e.target.closest('tr[data-rk]');if(tr){selKey=tr.dataset.rk;ov.querySelectorAll('#ppB tr').forEach(x=>x.classList.toggle('sel',x===tr))}});
+ ov.addEventListener('mousedown',e=>{if(e.target.closest('[data-op]'))e.preventDefault()});
+ ov.querySelector('#ppShow').onchange=e=>{show=e.target.value;render()};
+ ov.addEventListener('click',e=>{const tr=e.target.closest('tr[data-rk]');if(tr&&!e.target.closest('input')){selKey=tr.dataset.rk;ov.querySelectorAll('#ppB tr').forEach(x=>x.classList.toggle('sel',x===tr))}
+  const op=e.target.closest('[data-op]');if(op){if(!lastFx||!document.body.contains(lastFx))return toast('Click in a formula first');const o=op.dataset.op,ins=o==='−'?' - ':o==='[ ]'?'[]':/[+*/]/.test(o)?' '+o+' ':o;const a=lastFx.selectionStart??lastFx.value.length,b=lastFx.selectionEnd??a;lastFx.value=lastFx.value.slice(0,a)+ins+lastFx.value.slice(b);const pos=a+(ins==='[]'?1:ins.length);lastFx.focus();lastFx.setSelectionRange(pos,pos);lastFx.dispatchEvent(new Event('input',{bubbles:true}));return}
+  const b=e.target.closest('[data-pp]');if(!b)return;const a=b.dataset.pp;
+  if(a==='cancel')return close();
+  if(a==='input'||a==='adv'){mode=a;ov.querySelectorAll('.tabb').forEach(x=>x.classList.toggle('on',x===b));render();return}
+  const ci=selKey&&selKey[0]==='v'?+selKey.slice(1):-1;
+  if(a==='add'){d.vars.push({name:'New property',value:'',unit:''});selKey='v'+(d.vars.length-1);mode='adv';ov.querySelectorAll('.tabb').forEach(x=>x.classList.toggle('on',x.dataset.pp==='adv'));render();const inp=ov.querySelector(`[data-ck="${d.vars.length-1}"][data-cf="name"]`);if(inp){inp.focus();inp.select()}return}
+  if(a==='del'){if(ci<0)return toast('Built-in properties cannot be deleted — select a custom property');d.vars.splice(ci,1);selKey=null;render();update();return}
+  if(a==='up'||a==='down'){if(ci<0)return toast('Select a custom property to move');const j=ci+(a==='up'?-1:1);if(j<0||j>=d.vars.length)return;[d.vars[ci],d.vars[j]]=[d.vars[j],d.vars[ci]];selKey='v'+j;render();return}
+  if(a==='ok'){commit();src.name=String(d.name||'').trim()||src.name;src.desc=d.desc||'';src.group=String(d.group||'').trim()||'General';if(okColor(d.color))src.color=d.color;src.props=d.props;src.vars=d.vars;changed();refreshView();close();toast('Properties saved')}});
+ ov.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&e.target.tagName==='INPUT'&&(e.metaKey||e.ctrlKey))ov.querySelector('[data-pp=ok]').click()});
+ render();
+}
+
 /* ---------- start ---------- */
 addDemo();setPage(S.pages[0]);renderAll();
 banner(`<b>Sample plan at 1:50.</b><span class="mute">Try A (area), L (linear), C (count) — the green box is endpoint snap.</span><button class="b pri" data-bn="newjob">New job</button><button class="b" data-bn="openjob">Open job</button><button class="b" data-bn="clear">Clear sample</button>`,{newjob(){openNewJob()},openjob(){openJobDialog()},clear(){clearSample();renderAll()}});
-(async()=>{try{await Store.ready();let last=null;try{last=localStorage.getItem('tkd:lastJob')}catch(e){}if(last&&(await Store.list()).some(j=>j.id===last))await openJob(last)}catch(e){console.warn(e)}})();
+(async()=>{try{await Store.ready();let last=null;try{last=localStorage.getItem('tkd:lastJob')}catch(e){}if(SET.autoOpen!==false&&last&&(await Store.list()).some(j=>j.id===last))await openJob(last)}catch(e){console.warn(e)}})();
 if(!pdfjs)setTimeout(()=>toast('PDF engine not loaded — images and TIFs still open'),1500);
 }
 </script>
