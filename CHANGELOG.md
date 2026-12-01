@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2 — 2026-12-01
+- **Legend on the drawing:** the takeoff legend is now part of the page, like a stamp. Drag it with the Select tool to place it, and it zooms with the drawing and prints and exports with the page. Each area, line and count shows its colour and symbol with the quantity. Double-click it or use View › Adjust Legend to change the title, size and quantities; right-click it to put it back in the corner or hide it.
+- **Uses more of your computer:** Settings › Graphics › Performance (Automatic, Standard, High, Maximum). On stronger computers TakeoffDesk keeps more pages ready in memory, prepares the next pages in the background so switching is instant, renders drawings sharper, and reads PDFs on a separate processor core so the app stays responsive.
+- **Claude AI (new tab):** an AI assistant powered by Claude that works only with your own Anthropic account (API key from console.anthropic.com, use billed to that account). Chat about the job, **Check Job** for missing or odd items, **Suggest Parts** for the selected item, and **Read Drawing** to describe a page and list what to take off. Changes Claude suggests (new items, parts, values) are only applied when you click Apply.
+
 ## 2.1 — scale required for takeoff
 - Takeoff is only allowed on pages that have a scale. On an unscaled page, Area, Rect, Linear, Segment, Count, Cut-out, Single Click and Measure don't start; instead TakeoffDesk asks you to set the scale, with **Scale…** (pick 1:50, 1:100…) or **Dimension** (measure a known length). Turn this off in Settings › Takeoff Tools if you ever need to.
 
