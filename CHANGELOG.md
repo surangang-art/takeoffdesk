@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.1 — 2026-12-01
+Ribbon tools to match PlanSwift's tabs, keeping TakeoffDesk's own extras:
+- **Home:** Email Job, Zoom (drag a box), Segment takeoff, **Single Click** (click inside a closed room to take off its area), Send Data (copy quantities to paste into Excel), New Section, Markup Color, Overlay (show another page on top in colour to compare revisions) and Offset (copy a shape at a set distance).
+- **Page:** Invert, Crop as New Page (keeps the scale), Set Origin and Offset Origin for the coordinates in the status bar.
+- **Tools:** PDF to TIF Converter, Attach File to Job and Open File in Job (keep Excel sheets, specs and other documents inside a job; they travel in .tdjob files).
+- **View:** Show/Hide Takeoffs, Notes, Markups, Cut-outs, Overlays and Legend; Adjust Labels, Adjust Notes and Adjust Markups.
+- **Estimating:** New Item (typed-in quantity), New Segment, New Assembly, Filter, Refresh, Properties, Import Template, Copy/Paste and Up/Down/Out/In to arrange items.
+- **Lists (new tab):** pick lists of materials, wall types, suppliers… suggested when typing part names and descriptions.
+- **Templates:** New Folder/Area/Linear/Segment/Count templates with a template editor (parts, formulas, rates), Properties, Duplicate and Refresh.
+- **Plugins (new tab):** Tools Manager, Import Plugin Package and Uninstall Plugin. Plugins are small scripts that can add their own buttons.
+
 ## 2.0 — 2026-12-01
 - TakeoffDesk is now a Windows and Mac app only; the web version has been retired. Download the installers from Releases.
 
