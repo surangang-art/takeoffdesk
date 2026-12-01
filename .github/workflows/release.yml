@@ -73,7 +73,7 @@ jobs:
         include:
           - platform: windows-latest
             args: ''
-          - platform: macos-latest
+          - platform: macos-15-intel   # Intel Mac runner (more capacity); still builds the universal app
             args: '--target universal-apple-darwin'
     runs-on: ${{ matrix.platform }}
     steps:
@@ -85,7 +85,7 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+          targets: ${{ startsWith(matrix.platform, 'macos') && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
       - uses: swatinem/rust-cache@v2
         with:
