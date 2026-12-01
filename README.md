@@ -4,7 +4,7 @@ Open-source quantity takeoff for construction drawings. Open a PDF or TIF, set t
 and measure areas, lengths and counts with snapping to the drawing's own line endpoints.
 Then export everything to Excel.
 
-Runs as a desktop app on **Windows** and **macOS**, or in any modern browser at https://surangang-art.github.io/takeoffdesk/.
+Runs as a desktop app on **Windows** and **macOS**.
 
 The layout is the familiar estimating-desk arrangement: a ribbon of tools across the top, pages and takeoff items in a tree on the left, the drawing in the middle, templates, parts and inputs on the right, and Snap / Ortho in the status bar.
 
@@ -45,7 +45,7 @@ Work is organised in **jobs**, the same way estimating desks work:
 - **Home › New** starts the New Job wizard: job / quote number, description, notes, measurement type, then the drawings.
 - **Home › Open** lists your saved jobs (thumbnail, pages, items, price total, last change) with search, delete, properties and copy.
 - Jobs save automatically as you work, and the last job reopens when you start TakeoffDesk.
-- **Where jobs live:** in the desktop app each job is a folder in `Documents/TakeoffDesk/Jobs/<job id>/` holding `job.json` and a `drawings/` folder with your original PDFs, TIFs and images. In the web version jobs are kept in that browser on that computer.
+- **Where jobs live:** in the desktop app each job is a folder in `Documents/TakeoffDesk/Jobs/<job id>/` holding `job.json` and a `drawings/` folder with your original PDFs, TIFs and images.
 - **Tools › Zip Job** saves a job as one `.tdjob` file; **Unzip Job** (or dropping a `.tdjob` on the window) adds it back. Use it for backups and to move jobs between computers.
 - The desktop installers register `.tdjob` files with their own icon, so you can **double-click a job file** to open it in TakeoffDesk.
 
@@ -128,7 +128,7 @@ npm run dev        # opens the desktop app
 npm run build      # builds the installer for this computer into src-tauri/target/release/bundle
 ```
 
-Browser version only (no Rust needed): `npm install && npm run vendor && npm run serve`, then open http://localhost:5173.
+For quick UI checks without Rust: `npm install && npm run vendor && npm run serve`, then open http://localhost:5173 (development only; TakeoffDesk is distributed as the Windows and Mac apps).
 
 ## Releasing a new version
 
@@ -143,12 +143,9 @@ Releases are automatic. Every push to `main` that changes the app (`src/`, `src-
 
 What's new in the notice is the top section of `CHANGELOG.md` when that push changed it, otherwise the commit message. Change `X.Y` in `package.json` for bigger releases (for example 1.10 → 2.0). If a build fails, its unfinished release is removed and nothing is published. You can also start a build by hand: **Actions › Build installers › Run workflow**.
 
-The browser version is published to GitHub Pages on every push to `main`. To turn this on once, go to **Settings → Pages → Source** and choose **GitHub Actions**. Anyone with the page open gets a "TakeoffDesk has been updated — Reload now" notice within about 30 minutes (or as soon as they come back to the tab). The notes it shows are the top section of `CHANGELOG.md`.
-
 ### Updates never touch your data
 
-- **Desktop:** jobs live in `Documents/TakeoffDesk/Jobs`, and settings are kept by the app, outside the program folder. Installing a new version replaces only the program. The current job is saved before the download starts.
-- **Website:** jobs and settings are kept in the browser on that computer. Reloading for a new version keeps them, and the current job is saved first.
+- Jobs live in `Documents/TakeoffDesk/Jobs`, and settings are kept by the app, outside the program folder. Installing a new version replaces only the program. The current job is saved before the download starts.
 - Job files are read by newer versions; nothing is converted or deleted. For extra safety, use **Tools › Zip Job** for backups.
 
 ## Project layout
@@ -158,7 +155,7 @@ src/index.html            the whole app (UI, takeoff engine, snapping, Excel wri
 src/vendor/               pdf.js, UTIF, pako, copied by `npm run vendor` (not committed)
 src-tauri/                desktop shell (Tauri 2): window, Save dialog, file writing
 scripts/                  vendor copy + local web server
-.github/workflows/        installer builds (release.yml) and web version (pages.yml)
+.github/workflows/        installer builds and releases (release.yml)
 app-icon.png              source for all app icons (`npm run icons`)
 ```
 

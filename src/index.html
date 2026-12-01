@@ -1953,7 +1953,7 @@ $('#bSwOut').onclick=()=>exportSwiftJob();$('#bSwOut2').onclick=()=>exportSwiftJ
 $('#swFi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)await importSwiftJob(new Uint8Array(await f.arrayBuffer()),f.name)};
 window.__tkd.buildSwiftJob=buildSwiftJob;window.__tkd.importSwiftJob=importSwiftJob;
 
-/* ---------- update notifications (desktop: GitHub Releases, web: new deployment) ---------- */
+/* ---------- update notifications (GitHub Releases; in-app updater) ---------- */
 RIC.update='<circle cx="16" cy="16" r="12" fill="#1d8f4e"/><path d="M16 9v10M11 15l5 5 5-5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 23h12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>';
 document.querySelectorAll('[data-ic=update]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svgI('update'))});
 const isDesktop=()=>!!(window.__TAURI__&&__TAURI__.core);
@@ -1995,22 +1995,13 @@ async function checkDesktopUpdate(manual){
  const notes=String(rel.body||'').replace(/\r/g,'').replace(/^#+\s*/gm,'').replace(/\*\*/g,'').trim().slice(0,1200);
  showUpdate({key,title:`TakeoffDesk ${ver} is available`,text:`You have ${cur}. Download the new installer and run it — it replaces this version in place.${mac?' On a Mac, drag TakeoffDesk into Applications and choose Replace.':''}`,notes,action:asset?`Download ${mac?'for Mac':'for Windows'}`:'Open download page',skip:true,more:rel.html_url,
   go:()=>{openLink(asset?asset.browser_download_url:rel.html_url);toast('Downloading… close TakeoffDesk before you run the installer.')}})}
-async function checkWebUpdate(manual){
- if(APP_BUILD.startsWith('__')){if(manual)toast('This copy is not from the website, so there is nothing to compare.');return}
- const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('version check answered '+r.status);
- const v=await r.json();if(!v.build||v.build===APP_BUILD){if(manual)toast(`You have the latest version (${APP_VERSION}).`);return}
- const key='b'+v.build;if(!manual&&sessionStorage.getItem('tkd:updLater')===key)return;
- const newer=v.version&&verCmp(v.version,APP_VERSION)>0;
- showUpdate({key,title:newer?`TakeoffDesk ${v.version} is ready`:'TakeoffDesk has been updated',text:'Reload the page to use the latest version.',notes:v.notes||'',action:'Reload now',skip:false,
-  go:()=>{location.reload()}})}
 async function checkUpdate(manual){
  if(!manual&&(SET.updCheck===false||updShown))return;
- try{if(isDesktop())await checkDesktopUpdate(manual);else if(/^https?:/.test(location.protocol))await checkWebUpdate(manual);else if(manual)toast('Update checks work in the desktop app and on the website.')}
+ try{if(isDesktop())await checkDesktopUpdate(manual);else if(manual)toast('Update checks work in the TakeoffDesk app for Windows and Mac.')}
  catch(e){console.warn('update check',e);if(manual)toast('Could not check for updates: '+(e.message||e))}}
 $('#bUpd').onclick=()=>checkUpdate(true);
 setTimeout(()=>checkUpdate(false),isDesktop()?6000:15000);
 setInterval(()=>checkUpdate(false),isDesktop()?6*3600e3:30*60e3);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!isDesktop())checkUpdate(false)});
 window.__tkd.checkUpdate=checkUpdate;window.__tkd.showUpdate=showUpdate;
 
 /* ================= 2.0: app menu, right-click menus, page tabs, new-takeoff window ================= */

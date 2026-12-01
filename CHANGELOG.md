@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.0 — 2026-12-01
+- TakeoffDesk is now a Windows and Mac app only; the web version has been retired. Download the installers from Releases.
+
 ## 2.0 — 2026-11-29
 - **App menu:** click the TakeoffDesk button (top left) for New, Open Job, Save, Print, Job Properties, Reload Job, Import Jobs and Templates, Close Job and Exit, with your **Recent Jobs** list beside them (press 1–9 to open one).
 - **Right-click on the drawing:** Properties, Copy and Delete for the takeoff under the cursor, New Empty Tab, Open This Page in New Tab, Close Tab, Close All Other Tabs, Show Legend, New Section, Paste, Continue With (pick any takeoff to keep drawing it) and Undo.
