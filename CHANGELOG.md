@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1 — lock and unlock properties
+- The lock column in **Properties** now works. Click a lock to lock or unlock that property; the toolbar has **Lock all** and **Unlock all**, and right-clicking a row offers Lock, Unlock and Use the standard formula.
+- **Unlocked** (open lock): you can change the value or formula. Name, Description, Colour, Qty, Waste %, Cost Each, Markup %, Depth, Slope, Height, Thickness, Folder and custom properties start unlocked.
+- **Locked** (gold lock): the value is shown but can't be changed, in Properties or in the side panel — handy for rates and settings you don't want changed by mistake.
+- **Calculated totals** (Cost Total, Markup Total, Price Total, Volume, Wall Area) start locked with the standard formula. Unlock one to type your own formula, e.g. Price Total = [Cost Total] * 1.2.
+- **Grey lock**: values measured from the drawing (Area, Perimeter, Count, Segment/Point/Section Count, Price Each, Parts Cost, Folder Path) are always locked.
+- Locks and your own formulas are kept in jobs and in .SwiftJob files.
+
 ## 2.1 — 2026-12-01
 Ribbon tools to match PlanSwift's tabs, keeping TakeoffDesk's own extras:
 - **Home:** Email Job, Zoom (drag a box), Segment takeoff, **Single Click** (click inside a closed room to take off its area), Send Data (copy quantities to paste into Excel), New Section, Markup Color, Overlay (show another page on top in colour to compare revisions) and Offset (copy a shape at a set distance).

@@ -333,6 +333,9 @@ a.rbtn{text-decoration:none}
 .dlg.tpe{width:min(720px,100%)}.tp-p{display:grid;grid-template-columns:1.4fr 1.6fr .6fr .6fr auto;gap:6px;margin-bottom:6px}.tp-p input{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--btn);color:var(--ink);min-width:0}
 pre.code{background:var(--bg);padding:10px;border-radius:6px;font-size:12px;overflow:auto}
 #plugBtns:empty{min-width:150px}
+.propdlg .lk{border:0;background:none;padding:2px;cursor:pointer;border-radius:4px;display:inline-grid;place-items:center}.propdlg .lk:hover{background:var(--sel)}.propdlg .lk svg,.propdlg .lk.sys svg{width:16px;height:16px}.propdlg .lk.sys{cursor:default;padding:2px}
+.propdlg .rov{color:var(--mute)}.propdlg .rof.cust{color:var(--accd);font-weight:600}.propdlg .swl{display:inline-block;width:70px;height:16px;border-radius:3px;border:1px solid var(--line);vertical-align:middle;opacity:.7}
+#props .locked{opacity:.6;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -512,14 +515,19 @@ function qty(it,pgOnly){
  if(it.type==='area'){const f=sl>0&&sl<89?1/Math.cos(sl*Math.PI/180):1;r.area=r.flat*f;r.vol=r.area*dep;r.main=r.area;r.unit=u().area;V.area=r.area;V.volume=r.vol;V.wallarea=0}
  else if(it.type==='linear'){r.area=r.len*ht;r.vol=r.area*th;r.main=r.len;r.unit=u().len;V.area=0;V.wallarea=r.area;V.volume=r.vol}
  else{r.main=cnt;r.unit='ea';V.area=0;V.wallarea=0;V.volume=0}
+ const FXo=p.fx&&typeof p.fx==='object'?p.fx:{};
+ if(String(FXo.wa||'').trim()&&it.type==='linear'){r.area=evalNum(FXo.wa,V,errs,'fxwa');V.wallarea=r.area;r.vol=r.area*th;V.volume=r.vol}
+ if(String(FXo.vol||'').trim()&&it.type!=='count'){r.vol=evalNum(FXo.vol,V,errs,'fxvol');V.volume=r.vol}
  r.vars=(it.vars||[]).map(v=>{const e={};const val=evalNum(v.value,V,e,'v');const k=normKey(v.name);if(v.name&&k!=='_')V[k]=val;return {v:val,err:e.v||''}});
  const b=p.basis||'main';
  r.bq=b==='per'?r.per:b==='area'&&it.type==='linear'?r.area:b==='vol'?r.vol:r.main;
  r.bunit=b==='per'?u().len:b==='area'?u().area:b==='vol'?u().vol:r.unit;
  if(String(p.qtyF||'').trim()){r.ww=evalNum(p.qtyF,V,errs,'q');if(p.qtyUnit)r.bunit=String(p.qtyUnit)}else r.ww=r.bq*(1+wst/100);
- V.qty=r.ww;r.costEach=evalNum(p.cost,V,errs,'c');V.costeach=r.costEach;r.cost=r.ww*r.costEach;V.costtotal=r.cost;
+ V.qty=r.ww;r.costEach=evalNum(p.cost,V,errs,'c');V.costeach=r.costEach;r.cost=String(FXo.costT||'').trim()?evalNum(FXo.costT,V,errs,'fxcostT'):r.ww*r.costEach;V.costtotal=r.cost;
  r.parts=(it.parts||[]).map(pt=>{let q=NaN,err='';try{q=evalF(pt.formula,V);if(!Number.isFinite(q)&&String(pt.formula||'').trim())err='result is not a number'}catch(e){err=e.message}return {pt,q,err,cost:Number.isFinite(q)?q*(num(pt.mat)+num(pt.lab)):0}});
- r.pcost=r.parts.reduce((s,x)=>s+x.cost,0);r.total=r.cost+r.pcost;r.markup=evalNum(p.markup,V,errs,'m');r.price=r.total*(1+r.markup/100);
+ r.pcost=r.parts.reduce((s,x)=>s+x.cost,0);r.total=r.cost+r.pcost;V.partscost=r.pcost;r.markup=evalNum(p.markup,V,errs,'m');V.markuppct=V.markup=r.markup;
+ let mk=r.total*r.markup/100;if(String(FXo.mkT||'').trim())mk=evalNum(FXo.mkT,V,errs,'fxmkT');V.markuptotal=mk;r.mk=mk;r.price=r.total+mk;
+ if(String(FXo.pt||'').trim())r.price=evalNum(FXo.pt,V,errs,'fxpt');V.pricetotal=r.price;
  r.errs=errs;return r;
 }
 const fmtQ=q=>q.unit==='ea'?fmt(q.main,0)+' ea':q.unit===u().len?fmtL(q.main):fmt(q.main)+' '+q.unit;
@@ -1714,20 +1722,20 @@ function drawLegend(c,pg,W,H){if(!SET.legend)return;const rows=S.items.filter(it
  c.fillStyle='rgba(255,255,255,.96)';c.fillRect(x,y,w,h);c.strokeStyle='rgba(0,0,0,.28)';c.lineWidth=1;c.strokeRect(x+.5,y+.5,w,h);c.fillStyle='#17191c';c.textBaseline='middle';c.textAlign='left';c.font='700 12.5px Archivo,system-ui,sans-serif';c.fillText('Legend',x+10,y+15);c.font='500 12px Archivo,system-ui,sans-serif';
  rows.forEach(([it,t],i)=>{const yy=y+36+i*20;c.fillStyle=it.color;c.fillRect(x+10,yy-6,12,12);c.fillStyle='#17191c';c.textAlign='left';c.fillText(it.name.length>34?it.name.slice(0,33)+'…':it.name,x+30,yy);c.textAlign='right';c.fillText(t,x+w-10,yy)})}
 /* ---------- Properties window ---------- */
-Object.assign(RIC,{up:'<path d="M16 5v22M8 13l8-8 8 8" stroke="#2f6fd6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',down:'<path d="M16 27V5M8 19l8 8 8-8" stroke="#2f6fd6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',lock:'<rect x="7" y="14" width="18" height="14" rx="2" fill="#a07c18"/><path d="M11 14V10a5 5 0 0110 0v4" stroke="#a07c18" stroke-width="3" fill="none"/>'});
+Object.assign(RIC,{up:'<path d="M16 5v22M8 13l8-8 8 8" stroke="#2f6fd6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',down:'<path d="M16 27V5M8 19l8 8 8-8" stroke="#2f6fd6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',lock:'<rect x="7" y="14" width="18" height="14" rx="2" fill="#a07c18"/><path d="M11 14V10a5 5 0 0110 0v4" stroke="#a07c18" stroke-width="3" fill="none"/>',unlock:'<rect x="7" y="14" width="18" height="14" rx="2" fill="#7fa38f"/><path d="M11 14V9a5 5 0 0 1 9.6-2" stroke="#7fa38f" stroke-width="3" fill="none" stroke-linecap="round"/>',syslock:'<rect x="7" y="14" width="18" height="14" rx="2" fill="#b9c2cc"/><path d="M11 14V10a5 5 0 0110 0v4" stroke="#b9c2cc" stroke-width="3" fill="none"/>'});
 document.querySelectorAll('[data-ic]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svgI(b.dataset.ic))});
 $('#bProps').onclick=()=>{if(!S.sel)return toast('Select an item in the list first');openProps(S.sel)};
 
 $('#estGrid').addEventListener('dblclick',e=>{if(e.target.closest('input'))return;const r=e.target.closest('[data-eid]');if(r)openProps(r.dataset.eid)});
 function openProps(id){
  const src=S.items.find(i=>i.id===id);if(!src)return toast('Select an item first');
- const d=JSON.parse(JSON.stringify(src));d.vars=Array.isArray(d.vars)?d.vars:[];d.props=d.props||{};let mode='adv',show='normal',selKey=null,lastFx=null;
+ const d=JSON.parse(JSON.stringify(src));d.vars=Array.isArray(d.vars)?d.vars:[];d.props=d.props||{};d.locks=d.locks&&typeof d.locks==='object'?d.locks:{};let mode='adv',show='normal',selKey=null,lastFx=null;
  const ov=document.createElement('div');ov.className='ov';document.body.appendChild(ov);const close=()=>ov.remove();
  const TL=TYPE_LABEL[d.type].replace(' takeoff','');
  const TB=(a,ic,t)=>`<button class="ib" data-pp="${a}" title="${t}" aria-label="${t}">${svgI(ic)}</button>`;
  const OP=o=>`<button class="ib op" data-op="${esc(o)}" title="Insert ${esc(o)} into the formula">${esc(o)}</button>`;
  ov.innerHTML=`<div class="dlg propdlg" role="dialog" aria-modal="true"><div class="dlgh"><b id="ppT"></b><button class="x" data-pp="cancel" aria-label="Close">×</button></div>
-  <div class="ptool">${TB('add','addpage','Add a custom property')}${TB('del','delete','Delete the selected custom property')}${TB('up','up','Move the custom property up')}${TB('down','down','Move the custom property down')}<span class="tsep"></span>${['+','−','*','/','(',')','[ ]'].map(OP).join('')}<span class="tsep"></span><label class="mini-l">Show: <select id="ppShow" class="mini"><option value="normal">Normal</option><option value="all">All</option></select></label></div>
+  <div class="ptool">${TB('add','addpage','Add a custom property')}${TB('del','delete','Delete the selected custom property')}${TB('up','up','Move the custom property up')}${TB('down','down','Move the custom property down')}<span class="tsep"></span>${['+','−','*','/','(',')','[ ]'].map(OP).join('')}<span class="tsep"></span>${TB('lockall','lock','Lock all properties (stops accidental changes)')}${TB('unlockall','unlock','Unlock all properties that can be changed')}<span class="tsep"></span><label class="mini-l">Show: <select id="ppShow" class="mini"><option value="normal">Normal</option><option value="all">All</option></select></label></div>
   <div class="pgw"><table class="grid pgrid"><thead><tr><th style="width:22%">Name</th><th style="width:34%">Formula</th><th>Input units</th><th class="n">Result</th><th>Output units</th><th style="width:30px"></th></tr></thead><tbody id="ppB"></tbody></table></div>
   <div class="pinh">Inheritance path: _All\\_Item\\_Takeoff Item\\_${esc(TL)}\\ &nbsp;·&nbsp; Formulas use names in square brackets, e.g. <b>[Area] * [Depth] * 1.05</b></div>
   <div class="jfoot"><button class="b tabb" data-pp="input">Input</button><button class="b tabb on" data-pp="adv">Advanced</button><span class="grow"></span><button class="b pri" data-pp="ok">OK</button><button class="b" data-pp="cancel">Cancel</button></div></div>`;
@@ -1744,7 +1752,7 @@ function openProps(id){
   add('Estimating',{key:'costT',name:'Cost Total',ro:'[Qty] * [Cost Each]',inU:cur,outU:cur,res:fmt(q.cost),lock:1});
   add('Estimating',{key:'pcost',name:'Parts Cost',ro:'sum of parts',inU:cur,outU:cur,res:fmt(q.pcost),lock:1});
   add('Estimating',{key:'markup',name:'Markup %',f:p.markup||'',ph:'0',ed:'f',res:fmt(q.markup,2),lock:1,inp:1,err:q.errs.m});
-  add('Estimating',{key:'mkT',name:'Markup Total',ro:'([Cost Total] + [Parts Cost]) * [Markup %] / 100',inU:cur,outU:cur,res:fmt(q.price-q.total),lock:1});
+  add('Estimating',{key:'mkT',name:'Markup Total',ro:'([Cost Total] + [Parts Cost]) * [Markup %] / 100',inU:cur,outU:cur,res:fmt(q.mk!=null?q.mk:q.price-q.total),lock:1});
   add('Estimating',{key:'pe',name:'Price Each',ro:'[Price Total] / [Qty]',inU:cur,outU:cur,res:fmt(q.ww?q.price/q.ww:0),lock:1});
   add('Estimating',{key:'pt',name:'Price Total',ro:'[Cost Total] + [Parts Cost] + [Markup Total]',inU:cur,outU:cur,res:fmt(q.price),lock:1,hl:1});
   if(T==='area'){
@@ -1769,27 +1777,42 @@ function openProps(id){
   add('Work Breakdown Structure',{key:'fp',name:'Folder Path',ro:'[!Takeoff Path]',res:'Estimating\\'+(d.group||'General'),lock:1});
   d.vars.forEach((v,i)=>{const rv=q.vars[i]||{v:0,err:''};add('Custom',{key:'v'+i,ci:i,name:v.name||'',f:v.value??'',ed:'f',nameEd:1,unitEd:1,inU:v.unit||'',outU:v.unit||'',res:rv.err?'error':fmt(rv.v,3),err:rv.err,inp:1})});
   return R};
+ const SYSK=new Set(['type','area','flat','per','len','cnt','segs','pts','secs','su','fp','pcost','pe']),FXK=new Set(['costT','mkT','pt','vol','wa']);
+ const lockState=r=>{if(SYSK.has(r.key))return 'sys';if(r.ci!=null){const v=d.vars[r.ci];return v&&v.lock?'on':'off'}if(r.key in d.locks)return d.locks[r.key]?'on':'off';return FXK.has(r.key)?'on':'off'};
+ const setLock=(r,on)=>{if(SYSK.has(r.key))return;if(r.ci!=null){const v=d.vars[r.ci];if(v){if(on)v.lock=true;else delete v.lock}return}d.locks[r.key]=!!on};
+ const LK={sys:`<span class="lk sys" title="Calculated from the drawing — always locked">${svgI('syslock')}</span>`};
+ const lockCell=r=>{const st=lockState(r);if(st==='sys')return LK.sys;return `<button class="lk${st==='on'?' on':''}" data-lk="${r.key}" title="${st==='on'?'Locked — click to unlock and change it':'Unlocked — click to lock it'}" aria-label="${st==='on'?'Unlock':'Lock'} ${esc(r.name)}">${svgI(st==='on'?'lock':'unlock')}</button>`};
+ const cellF0=r=>{const st=lockState(r);
+  if(FXK.has(r.key)){const cur=(d.props.fx||{})[r.key]||'';if(st==='off')return `<input class="ce fx" data-bk="fx:${r.key}" value="${esc(cur)}" placeholder="${esc(r.ro)}" spellcheck="false" autocomplete="off" title="Type your own formula — leave empty to use the standard one">`;return `<span class="rof${cur?' cust':''}">${esc(cur||r.ro)}</span>`}
+  if(st==='on'&&(r.ed||r.ci!=null)){if(r.ed==='color')return `<span class="swl" style="background:${okColor(r.f)?r.f:'#ccc'}"></span>`;return `<span class="rov">${esc(r.f===''||r.f==null?(r.ph||''):r.f)}</span>`}
+  return null};
  const LOCK=svgI('lock');
- const cellF=r=>{if(r.ed==='text')return `<input class="ce" data-bk="${r.key}" value="${esc(r.f)}">`;if(r.ed==='color')return `<input type="color" data-bk="color" value="${okColor(r.f)?r.f:'#2fbf71'}">`;
+ const cellF=r=>{const c0=cellF0(r);if(c0!=null)return c0;if(r.ed==='text')return `<input class="ce" data-bk="${r.key}" value="${esc(r.f)}">`;if(r.ed==='color')return `<input type="color" data-bk="color" value="${okColor(r.f)?r.f:'#2fbf71'}">`;
   if(r.ed==='f')return r.ci!=null?`<input class="ce fx" data-ck="${r.ci}" data-cf="value" value="${esc(r.f)}" placeholder="number or formula" spellcheck="false" autocomplete="off">`:`<input class="ce fx" data-bk="${r.key}" value="${esc(r.f)}" placeholder="${esc(r.ph||'')}" spellcheck="false" autocomplete="off">`;
   return `<span class="rof">${esc(r.ro)}</span>`};
  const render=()=>{$('#ppT').textContent='Properties – ['+d.name+']';const R=spec(),order=SET.pgOrder||SET_DEF.pgOrder,vis=R.filter(r=>mode==='input'?r.inp:(show==='all'||!r.adv));
-  $('#ppB').innerHTML=order.filter(g=>vis.some(r=>r.g===g)).map(g=>`<tr class="fold"><td colspan="6">${esc(g)}</td></tr>`+vis.filter(r=>r.g===g).map(r=>`<tr data-rk="${r.key}" class="${r.key===selKey?'sel ':''}${r.hl?'hl':''}"><td>${r.nameEd?`<input class="ce" data-ck="${r.ci}" data-cf="name" value="${esc(r.name)}" placeholder="Property name" spellcheck="false">`:esc(r.name)}</td><td>${cellF(r)}</td><td>${r.unitEd?`<input class="ce" data-ck="${r.ci}" data-cf="unit" value="${esc(r.inU)}" placeholder="unit">`:esc(r.inU||'')}</td><td class="n${r.err?' errc':''}" data-res="${r.key}" title="${esc(r.err||'')}">${esc(r.res)}</td><td data-ou="${r.key}">${esc(r.outU||'')}</td><td>${r.lock?LOCK:''}</td></tr>`).join('')).join('')+(order.includes('Custom')&&!d.vars.length&&mode==='adv'?`<tr class="fold"><td colspan="6">Custom</td></tr><tr><td colspan="6" class="mute">No custom properties. Press + to add one — for example BlocksPerM2 = 12.5, then use [BlocksPerM2] in a part formula.</td></tr>`:'')};
+  $('#ppB').innerHTML=order.filter(g=>vis.some(r=>r.g===g)).map(g=>`<tr class="fold"><td colspan="6">${esc(g)}</td></tr>`+vis.filter(r=>r.g===g).map(r=>`<tr data-rk="${r.key}" class="${r.key===selKey?'sel ':''}${r.hl?'hl':''}"><td>${r.nameEd&&lockState(r)!=='on'?`<input class="ce" data-ck="${r.ci}" data-cf="name" value="${esc(r.name)}" placeholder="Property name" spellcheck="false">`:esc(r.name)}</td><td>${cellF(r)}</td><td>${r.unitEd?`<input class="ce" data-ck="${r.ci}" data-cf="unit" value="${esc(r.inU)}" placeholder="unit">`:esc(r.inU||'')}</td><td class="n${r.err?' errc':''}" data-res="${r.key}" title="${esc(r.err||'')}">${esc(r.res)}</td><td data-ou="${r.key}">${esc(r.outU||'')}</td><td>${lockCell(r)}</td></tr>`).join('')).join('')+(order.includes('Custom')&&!d.vars.length&&mode==='adv'?`<tr class="fold"><td colspan="6">Custom</td></tr><tr><td colspan="6" class="mute">No custom properties. Press + to add one — for example BlocksPerM2 = 12.5, then use [BlocksPerM2] in a part formula.</td></tr>`:'')};
  const update=()=>{$('#ppT').textContent='Properties – ['+d.name+']';for(const r of spec()){const c=ov.querySelector(`[data-res="${r.key}"]`);if(c){c.textContent=r.res;c.classList.toggle('errc',!!r.err);c.title=r.err||''}const o=ov.querySelector(`[data-ou="${r.key}"]`);if(o)o.textContent=r.outU||''}};
- ov.addEventListener('input',e=>{const t=e.target;if(t.dataset.bk){const k=t.dataset.bk;if(k==='name')d.name=t.value;else if(k==='desc')d.desc=t.value;else if(k==='group')d.group=t.value;else if(k==='color'){if(okColor(t.value))d.color=t.value}else d.props[k]=t.value}else if(t.dataset.ck!=null){const v=d.vars[+t.dataset.ck];if(v)v[t.dataset.cf]=t.value}else return;update()});
+ ov.addEventListener('input',e=>{const t=e.target;if(t.dataset.bk){const k=t.dataset.bk;if(k.startsWith('fx:')){d.props.fx=d.props.fx||{};const fk=k.slice(3);if(t.value.trim())d.props.fx[fk]=t.value;else delete d.props.fx[fk]}else if(k==='name')d.name=t.value;else if(k==='desc')d.desc=t.value;else if(k==='group')d.group=t.value;else if(k==='color'){if(okColor(t.value))d.color=t.value}else d.props[k]=t.value}else if(t.dataset.ck!=null){const v=d.vars[+t.dataset.ck];if(v)v[t.dataset.cf]=t.value}else return;update()});
  ov.addEventListener('focusin',e=>{if(e.target.classList.contains('fx'))lastFx=e.target;const tr=e.target.closest('tr[data-rk]');if(tr){selKey=tr.dataset.rk;ov.querySelectorAll('#ppB tr').forEach(x=>x.classList.toggle('sel',x===tr))}});
  ov.addEventListener('mousedown',e=>{if(e.target.closest('[data-op]'))e.preventDefault()});
+ ov.addEventListener('contextmenu',e=>{const tr=e.target.closest('tr[data-rk]');if(!tr)return;e.preventDefault();const r=spec().find(x=>x.key===tr.dataset.rk);if(!r)return;const st=lockState(r);
+  showCtx(e.clientX,e.clientY,[{label:'Lock',disabled:st!=='off',run:()=>{setLock(r,true);render()}},{label:'Unlock',disabled:st!=='on',run:()=>{setLock(r,false);render()}},'-',
+   {label:'Use the standard formula',disabled:!FXK.has(r.key)||!((d.props.fx||{})[r.key]),run:()=>{delete d.props.fx[r.key];render();update()}},
+   {label:'Lock all',run:()=>{for(const x of spec())setLock(x,true);render()}},{label:'Unlock all',run:()=>{for(const x of spec())setLock(x,false);render()}}])});
  ov.querySelector('#ppShow').onchange=e=>{show=e.target.value;render()};
  ov.addEventListener('click',e=>{const tr=e.target.closest('tr[data-rk]');if(tr&&!e.target.closest('input')){selKey=tr.dataset.rk;ov.querySelectorAll('#ppB tr').forEach(x=>x.classList.toggle('sel',x===tr))}
   const op=e.target.closest('[data-op]');if(op){if(!lastFx||!document.body.contains(lastFx))return toast('Click in a formula first');const o=op.dataset.op,ins=o==='−'?' - ':o==='[ ]'?'[]':/[+*/]/.test(o)?' '+o+' ':o;const a=lastFx.selectionStart??lastFx.value.length,b=lastFx.selectionEnd??a;lastFx.value=lastFx.value.slice(0,a)+ins+lastFx.value.slice(b);const pos=a+(ins==='[]'?1:ins.length);lastFx.focus();lastFx.setSelectionRange(pos,pos);lastFx.dispatchEvent(new Event('input',{bubbles:true}));return}
+  const lk=e.target.closest('[data-lk]');if(lk){const r=spec().find(x=>x.key===lk.dataset.lk);if(r){setLock(r,lockState(r)!=='on');selKey=r.key;render();const inp=ov.querySelector(`tr[data-rk="${r.key}"] input`);if(inp&&lockState(r)==='off')inp.focus()}return}
   const b=e.target.closest('[data-pp]');if(!b)return;const a=b.dataset.pp;
   if(a==='cancel')return close();
+  if(a==='lockall'||a==='unlockall'){for(const r of spec())setLock(r,a==='lockall');render();toast(a==='lockall'?'All properties locked':'Properties unlocked — calculated values can now take your own formulas');return}
   if(a==='input'||a==='adv'){mode=a;ov.querySelectorAll('.tabb').forEach(x=>x.classList.toggle('on',x===b));render();return}
   const ci=selKey&&selKey[0]==='v'?+selKey.slice(1):-1;
   if(a==='add'){d.vars.push({name:'New property',value:'',unit:''});selKey='v'+(d.vars.length-1);mode='adv';ov.querySelectorAll('.tabb').forEach(x=>x.classList.toggle('on',x.dataset.pp==='adv'));render();const inp=ov.querySelector(`[data-ck="${d.vars.length-1}"][data-cf="name"]`);if(inp){inp.focus();inp.select()}return}
   if(a==='del'){if(ci<0)return toast('Built-in properties cannot be deleted — select a custom property');d.vars.splice(ci,1);selKey=null;render();update();return}
   if(a==='up'||a==='down'){if(ci<0)return toast('Select a custom property to move');const j=ci+(a==='up'?-1:1);if(j<0||j>=d.vars.length)return;[d.vars[ci],d.vars[j]]=[d.vars[j],d.vars[ci]];selKey='v'+j;render();return}
-  if(a==='ok'){commit();src.name=String(d.name||'').trim()||src.name;src.desc=d.desc||'';src.group=String(d.group||'').trim()||'General';if(okColor(d.color))src.color=d.color;src.props=d.props;src.vars=d.vars;changed();refreshView();close();toast('Properties saved')}});
+  if(a==='ok'){commit();src.name=String(d.name||'').trim()||src.name;src.desc=d.desc||'';src.group=String(d.group||'').trim()||'General';if(okColor(d.color))src.color=d.color;if(d.props.fx&&!Object.keys(d.props.fx).length)delete d.props.fx;src.props=d.props;src.vars=d.vars;src.locks=d.locks;changed();refreshView();close();toast('Properties saved')}});
  ov.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&e.target.tagName==='INPUT'&&(e.metaKey||e.ctrlKey))ov.querySelector('[data-pp=ok]').click()});
  render();
 }
@@ -1855,7 +1878,7 @@ async function importSwiftJob(bytes,fname,pre){
     if(it.type==='count'){const sig=sigPts(raw.map(q=>[q.x,q.y]));raw.forEach(pp=>{it.shapes.push({pg:pg.id,pts:[[pp.x,pp.y]],ps:{guid:sec.getAttribute('GUID'),sig}});nShapes++});return}
     const pts=expandArcs(raw);if(pts.length<2)return;const sh={pg:pg.id,pts,ps:{guid:sec.getAttribute('GUID'),sig:sigPts(pts)}};if(cut)sh.cut=true;it.shapes.push(sh);nShapes++};
    for(const sec of xKids(el)){const sc=sec.getAttribute('Class')||'';if(/Section$/.test(sc)&&!/Subtract/.test(sc)){addSec(sec,false);for(const sub of xKids(sec))if(sub.getAttribute('Class')==='Area Subtract Section')addSec(sub,true)}}
-   const td=xGet(el,'TakeoffDesk Data');if(td){try{const o=JSON.parse(td);if(o.props&&typeof o.props==='object'){const qf=it.props.qtyF;it.props={...it.props,...o.props};if(o.qtyGen&&qf===o.qtyGen)it.props.qtyF=String(o.props.qtyF||'')}if(Array.isArray(o.vars))it.vars=o.vars;if(Array.isArray(o.parts)&&o.parts.length)it.parts=o.parts.map(pt=>({name:String(pt.name||''),formula:String(pt.formula||''),unit:String(pt.unit||''),mat:String(pt.mat||''),lab:String(pt.lab||''),ps:pt.ps&&pt.ps.guid?{guid:String(pt.ps.guid)}:undefined}));if(o.desc!=null)it.desc=String(o.desc)}catch(e){}}
+   const td=xGet(el,'TakeoffDesk Data');if(td){try{const o=JSON.parse(td);if(o.props&&typeof o.props==='object'){const qf=it.props.qtyF;it.props={...it.props,...o.props};if(o.qtyGen&&qf===o.qtyGen)it.props.qtyF=String(o.props.qtyF||'')}if(Array.isArray(o.vars))it.vars=o.vars;if(Array.isArray(o.parts)&&o.parts.length)it.parts=o.parts.map(pt=>({name:String(pt.name||''),formula:String(pt.formula||''),unit:String(pt.unit||''),mat:String(pt.mat||''),lab:String(pt.lab||''),ps:pt.ps&&pt.ps.guid?{guid:String(pt.ps.guid)}:undefined}));if(o.desc!=null)it.desc=String(o.desc);if(o.locks&&typeof o.locks==='object')it.locks=Object.fromEntries(Object.entries(o.locks).map(([k,v])=>[String(k),!!v]))}catch(e){}}
    nItems++}
   for(const {el} of all.filter(x=>x.el.getAttribute('Class')==='Note')){const pg=pmap[xGet(el,'PageGUID')];const raw=xPts(el);if(!pg||!raw.length)continue;const x0=Math.min(...raw.map(p=>p.x)),y0=Math.min(...raw.map(p=>p.y));
    S.notes.push({id:'n'+(S.nid++),pg:pg.id,type:'text',pts:[[x0,y0]],text:xGet(el,'Text')||'',size:14,color:cref2hex(xGet(el,'TextColor')||0),ps:{guid:el.getAttribute('GUID'),x:x0,y:y0}})}
@@ -1917,8 +1940,8 @@ async function buildSwiftJob(){
   for(const pt of it.parts||[]){let pe=pt.ps&&oldP.get(pt.ps.guid);if(!pe){pe=xItem(doc,'Item',pt.name||'Part','Material',xKids(el).length);xSet(pe,'Description','Text','',{group:'Item'});xSet(pe,'Price Total','Number','[Qty] * [Price Each]',{locked:'-1',units:'$',group:'Estimating'});xItems(el).appendChild(pe)}
    xName(pe,pt.name||'Part');xSet(pe,'Qty','Number',tdToPs(pt.formula,it),{group:'Estimating'});xSet(pe,'Price Each','Number',(num(pt.mat)+num(pt.lab))||'',{units:'$',group:'Estimating'});if(pt.unit)xSet(pe,'Units','Text',pt.unit,{group:'Estimating'});pt.ps={guid:pe.getAttribute('GUID')};keepP.add(pt.ps.guid)}
   for(const [g,c] of oldP)if(!keepP.has(g)&&own(g))c.remove();for(const g of keepP)NEWIDS.add(g);
-  {const extra=['thick','slope','waste','markup','qtyUnit'].some(k=>String(p[k]||'').trim()&&num(p[k])!==0)||(p.basis&&p.basis!=='main')||(it.parts||[]).some(pt=>num(pt.lab))||(it.type!=='linear'&&String(p.height||'').trim())||(it.type!=='area'&&String(p.depth||'').trim());
-   if(extra)xSet(el,'TakeoffDesk Data','Text',JSON.stringify({v:1,props:p,vars:it.vars||[],parts:it.parts||[],desc:it.desc||'',qtyGen}),{systemhidden:'-1',group:'Other'});else{const o=xNode(el,'TakeoffDesk Data');if(o)o.remove()}}
+  {const extra=(p.fx&&Object.keys(p.fx).length)||(it.locks&&Object.keys(it.locks).length)||['thick','slope','waste','markup','qtyUnit'].some(k=>String(p[k]||'').trim()&&num(p[k])!==0)||(p.basis&&p.basis!=='main')||(it.parts||[]).some(pt=>num(pt.lab))||(it.type!=='linear'&&String(p.height||'').trim())||(it.type!=='area'&&String(p.depth||'').trim());
+   if(extra)xSet(el,'TakeoffDesk Data','Text',JSON.stringify({v:1,props:p,vars:it.vars||[],parts:it.parts||[],desc:it.desc||'',qtyGen,locks:it.locks||{}}),{systemhidden:'-1',group:'Other'});else{const o=xNode(el,'TakeoffDesk Data');if(o)o.remove()}}
   // sections
   const secs=new Map(xKids(el).filter(c=>/Section$/.test(c.getAttribute('Class')||'')).map(c=>[c.getAttribute('GUID'),c])),subs=new Map();for(const sc of secs.values())for(const c of xKids(sc))if(c.getAttribute('Class')==='Area Subtract Section')subs.set(c.getAttribute('GUID'),c);
   const keepS=new Set();let si=0;const P=sh=>pinfo[sh.pg];
@@ -2389,7 +2412,9 @@ function openLists(action){let L=getLists().map(l=>({...l,values:[...(l.values||
  ov.addEventListener('keydown',e=>{if(e.key==='Escape')ov.remove()})}
 $('#bLNew').onclick=()=>openLists('new');$('#bLDel').onclick=()=>openLists('open');$('#bLProps').onclick=()=>openLists('open');$('#bLFolder').onclick=()=>openLists('folder');
 listsDatalist();
-{const _rp=renderProps;renderProps=function(){_rp();document.querySelectorAll('#props [data-pk=name],#props [data-f=desc]').forEach(i=>i.setAttribute('list','tdLists'))}}
+{const _rp=renderProps;renderProps=function(){_rp();document.querySelectorAll('#props [data-pk=name],#props [data-f=desc]').forEach(i=>i.setAttribute('list','tdLists'));
+ const it=selItem();if(!it)return;const L=it.locks||{},map={name:'[data-f=name]',desc:'[data-f=desc]',color:'[data-f=color]',group:'[data-f=group]',waste:'[data-k=waste]',cost:'[data-k=cost]',markup:'[data-k=markup]',depth:'[data-k=depth]',slope:'[data-k=slope]',height:'[data-k=height]',thick:'[data-k=thick]'};
+ for(const [k,sel] of Object.entries(map)){if(!L[k])continue;const el=document.querySelector('#props '+sel);if(el){el.disabled=true;el.title='Locked — unlock it in Properties (lock column)';el.classList.add('locked')}}}}
 
 /* ---------- Templates manager ---------- */
 function tplEditor(t,onSave){const isNew=!t;t=t?JSON.parse(JSON.stringify(t)):{name:'',type:'area',group:'General',color:COLORS[0],props:{},parts:[],vars:[]};
