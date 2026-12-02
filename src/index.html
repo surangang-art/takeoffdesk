@@ -810,7 +810,7 @@ cv.addEventListener('pointerdown',e=>{
   draw();return}
  if(t==='measure'&&D.done){D.pts=[];D.done=false}
  const last=D.pts[D.pts.length-1];if(last&&dist(last,p)*V.zoom<3)return;
- if(S.arcMode&&D.pts.length&&(t==='area'||t==='cut'||t==='linear')){if(!D.arcMid){D.arcMid=p;draw();return}const A=arcPts(D.pts[D.pts.length-1],D.arcMid,p);D.arcMid=null;D.pts.push(...A);draw();return}
+ if((S.arcMode||D.arcArm)&&D.pts.length&&(t==='area'||t==='cut'||t==='linear')){if(!D.arcMid){D.arcMid=p;draw();return}const A=arcPts(D.pts[D.pts.length-1],D.arcMid,p);D.arcMid=null;D.arcArm=false;D.pts.push(...A);draw();return}
  D.pts.push(p);if(t==='segment'&&D.pts.length===2){finish();return}draw();
 });
 cv.addEventListener('pointermove',e=>{
@@ -884,7 +884,7 @@ addEventListener('keydown',e=>{
  if(e.key==='Shift'){M.shift=true;return}
  if(k==='s'){toggleSnap();return}
  if(k==='o'){toggleOrtho();return}
- if(k==='n'){S.nearOn=!S.nearOn;renderTools();return}
+ if(k==='g'){S.nearOn=!S.nearOn;renderTools();toast(S.nearOn?'Snap onto lines on':'Snap onto lines off');return}
  if(k==='f'){fit();return}
  if(e.key==='+'||e.key==='='){zoomAt(cv.clientWidth/2,cv.clientHeight/2,1.25);return}
  if(e.key==='-'||e.key==='_'){zoomAt(cv.clientWidth/2,cv.clientHeight/2,.8);return}
@@ -1519,7 +1519,7 @@ $('#bRHtml').onclick=()=>{const css=[...document.styleSheets].flatMap(ss=>{try{r
  saveFile(safeName()+' report.html',`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(Object.fromEntries(REPS)[S.rep])}</title><style>body{background:#eee;margin:0;padding:20px}${css}@media print{body{background:#fff;padding:0}.paper{box-shadow:none}}</style></head><body><div class="paper">${reportHTML(S.rep)}</div></body></html>`)};
 /* settings */
 const SETS=[['storage','Data Storage'],['general','General'],['company','Company'],['keys','Keyboard Hotkeys'],['interface','Interface'],['zoom','Zoom / Pan'],['annot','Annotations'],['graphics','Graphics'],['takeoff','Takeoff Tools'],['snapping','Snapping'],['notif','Notifications'],['pgroups','Property Groups'],['advanced','Advanced']];
-const KEYLIST=[['V','Select and edit'],['H or hold Space','Pan'],['A','Area'],['R','Rectangle area'],['L','Linear'],['C','Count'],['X','Cut-out'],['M','Measure'],['K','Calibrate scale (Dimension)'],['T','Text note'],['W','Arrow'],['B','Highlighter'],['U','Revision cloud'],['S','Snap on / off'],['O','Ortho on / off'],['N','Snap onto lines'],['F','Fit page'],['+ / −','Zoom in / out'],['Enter, double-click, right-click','Finish shape'],['Backspace','Remove last point / delete selected'],['Esc','Cancel'],['Shift (hold)','Straight lines while drawing'],['Ctrl/⌘+Z, Ctrl/⌘+Shift+Z','Undo / redo'],['Ctrl/⌘+C, V, D','Copy, paste, duplicate'],['Ctrl/⌘+S, Ctrl/⌘+O','Save / open'],['PageUp / PageDown','Previous / next page']];
+const KEYLIST=[['V','Select and edit'],['H or hold Space','Pan'],['A','Area'],['R','Rectangle area'],['L','Linear'],['C','Count'],['X','Cut-out'],['M','Measure'],['K','Calibrate scale (Dimension)'],['T','Text note'],['W','Arrow'],['B','Highlighter'],['U','Revision cloud'],['S','Snap on / off'],['O','Ortho on / off'],['G','Snap onto lines'],['F','Fit page'],['+ / −','Zoom in / out'],['Enter, double-click, right-click','Finish shape'],['N','New section: finish the current section and start another for the same item; when not drawing, continue the selected takeoff'],['C (while drawing)','Close the area or line (a line goes back to its first point)'],['A (while drawing)','Next click is an arc point between the last click and the following click'],['1 / 2 / 3 / 4','New Area / Linear / Segment / Count'],['Backspace','Remove last point / delete selected'],['Esc','Cancel'],['Shift (hold)','Straight lines while drawing'],['Ctrl/⌘+Z, Ctrl/⌘+Shift+Z','Undo / redo'],['Ctrl/⌘+C, V, D','Copy, paste, duplicate'],['Ctrl/⌘+S, Ctrl/⌘+O','Save / open'],['PageUp / PageDown','Previous / next page']];
 function renderSettings(){
  $('#setList').innerHTML=SETS.map(([k,l])=>`<div class="tn${S.setSec===k?' sel':''}" data-sec="${k}"><span class="ti">${svgI('gear')}</span><span class="nm">${l}</span></div>`).join('');
  const fi=(k,lab,type='text',ph='')=>`<label class="fld"><span>${lab}</span><input data-set="${k}" type="${type}" ${type==='number'?'step="any"':''} value="${esc(SET[k]??'')}" placeholder="${esc(ph)}"></label>`;
@@ -2754,8 +2754,8 @@ $('#bLvlReset').onclick=()=>{const pg=S.cur;if(!pg)return;delete pg.lvl;setLvl(p
 /* overlays drawn after the page: arc preview, level line, plugin drawings */
 const PDRAW=[];
 const _paint18=paint;paint=function(){_paint18();const pg=S.cur;if(!pg)return;const v=vv();
- if(S.arcMode&&D.arcMid&&D.pts.length&&M.in&&['area','cut','linear'].includes(S.tool)){const a=D.pts[D.pts.length-1],P=[a,...arcPts(a,D.arcMid,M.eff)];ctx.save();ctx.strokeStyle=toolColor();ctx.lineWidth=2;ctx.setLineDash([6,4]);pathPts(ctx,P,v,false);ctx.stroke();ctx.setLineDash([]);const m=toS(D.arcMid,v);ctx.fillStyle=toolColor();ctx.beginPath();ctx.arc(m[0],m[1],4,0,7);ctx.fill();ctx.restore()}
- else if(S.arcMode&&D.pts.length&&M.in&&!D.arcMid&&['area','cut','linear'].includes(S.tool)){const m=toS(M.eff,v);ctx.save();ctx.font='600 12px Archivo,system-ui,sans-serif';ctx.fillStyle='#17191c';ctx.fillText('Arc: click a point on the curve',m[0]+14,m[1]-12);ctx.restore()}
+ if((S.arcMode||D.arcArm)&&D.arcMid&&D.pts.length&&M.in&&['area','cut','linear'].includes(S.tool)){const a=D.pts[D.pts.length-1],P=[a,...arcPts(a,D.arcMid,M.eff)];ctx.save();ctx.strokeStyle=toolColor();ctx.lineWidth=2;ctx.setLineDash([6,4]);pathPts(ctx,P,v,false);ctx.stroke();ctx.setLineDash([]);const m=toS(D.arcMid,v);ctx.fillStyle=toolColor();ctx.beginPath();ctx.arc(m[0],m[1],4,0,7);ctx.fill();ctx.restore()}
+ else if((S.arcMode||D.arcArm)&&D.pts.length&&M.in&&!D.arcMid&&['area','cut','linear'].includes(S.tool)){const m=toS(M.eff,v);ctx.save();ctx.font='600 12px Archivo,system-ui,sans-serif';ctx.fillStyle='#17191c';ctx.fillText('Arc: click a point on the curve',m[0]+14,m[1]-12);ctx.restore()}
  if(S.tool==='level'&&LV.length===1&&M.in){const a=toS(LV[0],v),b=toS(M.b,v);ctx.save();ctx.strokeStyle='#1f6fff';ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore()}
  for(const f of PDRAW){try{ctx.save();f(ctx,pg,p=>toS(p,v));ctx.restore()}catch(e){console.error('plugin draw',e)}}};
 
@@ -2874,12 +2874,27 @@ Object.assign(TD,{
 const _rpl18=runPlugins;runPlugins=function(){for(const k of Object.keys(PEV))delete PEV[k];PMENU.length=0;PDRAW.length=0;for(const id of PCOLS.splice(0)){const i=COLDEF.findIndex(c=>c[0]===id);if(i>=0)COLDEF.splice(i,1)}return _rpl18.apply(this,arguments)};
 const _ch18=changed;changed=function(){_ch18.apply(this,arguments);refreshViews();emitP('change')};
 const _sp18=setPage;setPage=function(pg){const r=_sp18.apply(this,arguments);LV=[];renderLvl();emitP('page',S.cur);return r};
-const _st18=setTool;setTool=function(t){if(t!=='level')LV=[];D.arcMid=null;const r=_st18.apply(this,arguments);emitP('tool',S.tool);return r};
-const _fs18=finishShape;finishShape=function(){D.arcMid=null;const r=_fs18.apply(this,arguments);emitP('takeoff',selItem());return r};
+const _st18=setTool;setTool=function(t){if(t!=='level')LV=[];D.arcMid=null;D.arcArm=false;const r=_st18.apply(this,arguments);emitP('tool',S.tool);return r};
+const _fs18=finishShape;finishShape=function(){D.arcMid=null;D.arcArm=false;const r=_fs18.apply(this,arguments);emitP('takeoff',selItem());return r};
 const _sj18=saveJob;saveJob=async function(){const r=await _sj18.apply(this,arguments);if(r)emitP('save',S.job);return r};
 const _ex18=exportXlsx;exportXlsx=async function(){emitP('export','xlsx');return _ex18.apply(this,arguments)};for(const id of ['bXlsx','bXlsx2','bRXlsx','bEXlsx']){const b=$('#'+id);if(b)b.onclick=exportXlsx}
 renderLvl();
 document.querySelectorAll('[data-ic]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svgI(b.dataset.ic))});
+/* PlanSwift hotkeys while taking off: N new section, C close, A arc point, 1-4 new takeoff */
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;if(e.target.closest&&e.target.closest('input,select,textarea,[contenteditable]'))return;if($('.ov'))return;
+ const k=e.key.toLowerCase(),t=S.tool,drawT=['area','cut','linear'].includes(t),pts=D.pts,live=pts.length>0&&!D.done;
+ const done=()=>{e.preventDefault();e.stopImmediatePropagation();renderStatus();draw()};
+ if(k==='a'&&drawT){D.arcArm=!D.arcArm;D.arcMid=null;toast(D.arcArm?(pts.length?'Arc: click a point on the curve, then where the curve ends':'Arc: click the start point, then a point on the curve, then the end'):'Arc cancelled');return done()}
+ if(k==='c'&&live&&drawT){if(t==='linear'){if(pts.length<2){toast('A line needs at least 2 points to close');return done()}const a=pts[0],z=pts[pts.length-1];if(dist(a,z)>1e-9)pts.push(a.slice())}else if(pts.length<3){toast('An area needs at least 3 points');return done()}
+  D.arcMid=null;D.arcArm=false;finish();toast(t==='linear'?'Line closed':'Area closed');return done()}
+ if(k==='n'){
+  if(live&&(drawT||t==='segment')){const need=t==='linear'||t==='segment'?2:3;if(pts.length>=need)finish();else{D.pts=[];D.done=false}D.arcMid=null;D.arcArm=false;const it=selItem();toast('New section'+(it?' of “'+it.name+'”':'')+' — click on the drawing');return done()}
+  const it=(S.selShape&&S.items.find(i=>i.id===S.selShape.it))||selItem();
+  if(it){continueWith(it);return done()}
+  toast('Select a takeoff item first, then press N for a new section');return done()}
+ if(/^[1-4]$/.test(e.key)&&!live){const tool=['area','linear','segment','count'][+e.key-1],b=document.querySelector('.rbtn[data-tool="'+tool+'"]');if(b){b.click();return done()}}
+},true);
 /* Digitizer Record (as PlanSwift): keep adding to one takeoff item until stopped */
 Object.assign(RIC,{record:'<circle cx="16" cy="16" r="12" fill="#d0172e"/><circle cx="12.5" cy="12" r="4" fill="#ff8a7a" opacity=".55"/>'});
 S.rec=null;

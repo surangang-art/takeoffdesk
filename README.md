@@ -102,8 +102,8 @@ The installers are **not code-signed** yet, so the first launch needs one extra 
 | Key | Action | Key | Action |
 |---|---|---|---|
 | V | Select / edit | S | Snap on/off |
-| O | Ortho on/off | | |
-| H or Space-drag | Pan | N | Snap onto lines |
+| O | Ortho on/off | G | Snap onto lines |
+| H or Space-drag | Pan | N | New section (PlanSwift): finish this section and start another for the same item, or continue the selected item |
 | A | Area | F | Fit page |
 | R | Rectangle area | + / − | Zoom |
 | L | Linear | Enter / double-click / right-click | Finish shape |
@@ -114,6 +114,8 @@ The installers are **not code-signed** yet, so the first launch needs one extra 
 | T | Text note | W | Arrow / callout |
 | B | Highlight | U | Revision cloud |
 | Ctrl/⌘+C, V, D | Copy, paste, duplicate | PageUp / PageDown | Previous / next page |
+| C while drawing | Close the area or line | A while drawing | Next click is an arc point |
+| 1 / 2 / 3 / 4 | New Area / Linear / Segment / Count | | |
 
 ## Build it yourself
 
