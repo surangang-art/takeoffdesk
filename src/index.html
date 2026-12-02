@@ -347,6 +347,8 @@ pre.code{background:var(--bg);padding:10px;border-radius:6px;font-size:12px;over
 .pgnode .pm{font-size:11px;font-weight:700;padding:1px 5px;border-radius:4px;background:#e2f4e8;color:#16764a;margin-right:4px}
 .colpk{display:flex;gap:10px;align-items:flex-start}.colpk ul{list-style:none;margin:0;padding:4px;border:1px solid var(--line);border-radius:6px;max-height:320px;overflow:auto;flex:1;min-width:240px}.colpk li{padding:3px 6px;border-radius:4px;cursor:pointer}.colpk li.sel{background:var(--sel)}.colpk li label{cursor:pointer;display:flex;gap:6px;align-items:center}.colbtn{display:flex;flex-direction:column;gap:6px}
 .rdg{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}.rdg .ck{grid-column:1/-1}
+.rba{position:sticky;z-index:3;flex:0 0 24px;align-self:stretch;margin-bottom:4px;border:1px solid var(--rbl);border-radius:5px;background:var(--rb1);color:var(--fg,#17191c);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 0 10px 4px var(--rb2)}.rba:hover{background:var(--sel)}.rba.l{left:0;margin-right:4px}.rba.r{right:0;margin-left:auto}.rba[hidden]{display:none}
+body{-webkit-user-select:none;user-select:none}input,textarea,select,[contenteditable],.paper,.paper *,#summary,#summary *,.dlg p,.dlg li,#printArea,#printArea *{-webkit-user-select:text;user-select:text}
 </style>
 </head>
 <body>
@@ -2873,6 +2875,12 @@ const _sj18=saveJob;saveJob=async function(){const r=await _sj18.apply(this,argu
 const _ex18=exportXlsx;exportXlsx=async function(){emitP('export','xlsx');return _ex18.apply(this,arguments)};for(const id of ['bXlsx','bXlsx2','bRXlsx','bEXlsx']){const b=$('#'+id);if(b)b.onclick=exportXlsx}
 renderLvl();
 document.querySelectorAll('[data-ic]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svgI(b.dataset.ic))});
+/* ribbon: arrows and mouse wheel when the tools are wider than the window */
+function ribbonArrows(){document.querySelectorAll('.ribbon').forEach(r=>{if(!r.querySelector(':scope>.rba')){const mk=(c,t,d)=>{const b=document.createElement('button');b.className='rba '+c;b.textContent=t;b.title='More tools';b.setAttribute('aria-label','Scroll the toolbar '+(c==='l'?'left':'right'));b.onclick=()=>r.scrollBy({left:d*Math.max(200,r.clientWidth*.6),behavior:'smooth'});return b};r.prepend(mk('l','‹',-1));r.append(mk('r','›',1));
+  r.addEventListener('scroll',()=>rbUpd(r),{passive:true});r.addEventListener('wheel',e=>{if(r.scrollWidth>r.clientWidth+2&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){r.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})}rbUpd(r)})}
+function rbUpd(r){const L=r.querySelector(':scope>.rba.l'),R=r.querySelector(':scope>.rba.r');if(!L||!R)return;const more=r.scrollWidth-r.clientWidth;L.hidden=r.scrollLeft<=2;R.hidden=more<=30||r.scrollLeft>=more-30}
+addEventListener('resize',()=>document.querySelectorAll('.ribbon').forEach(rbUpd));document.addEventListener('click',e=>{if(e.target.closest('.tab,[data-tab]'))setTimeout(()=>document.querySelectorAll('.ribbon').forEach(rbUpd),30)});
+setTimeout(ribbonArrows,50);try{new ResizeObserver(()=>document.querySelectorAll('.ribbon').forEach(rbUpd)).observe(document.body)}catch(e){}
 if(location.protocol==='file:')window.__tkdEval=c=>eval(c);   // test hook, local files only
 Object.assign(window.__tkd||{},{pgT,arcPts,rasterSnap,COLDEF,customReportHTML,layoutRows,openPageWindow,VIEWS,swiftLegends,legendsFromSwift,emitP,thin});
 

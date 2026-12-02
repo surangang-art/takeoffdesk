@@ -12,6 +12,7 @@
 - **Report designer:** Reports › Report Designer. Pick columns, group by folder, type or page, sort, filter by type or folder and show totals. Save the layout and it appears in the report list next time, with print, Excel and HTML.
 - **Single Click gap:** Tools › Single Click Gap. Enter your widest door or window opening and Single Click closes openings up to that width, so the fill stays in the room.
 - **Legend in .SwiftJob files:** PlanSwift page legends are read and placed in the same spot, moving a legend is saved back, and a legend shown in TakeoffDesk is written as a PlanSwift legend.
+- **Toolbar fits any window:** when a ribbon is wider than the window, ‹ and › arrows appear and the mouse wheel scrolls it, so tools at the end (Dimension Line, Freehand, Highlight…) are always reachable.
 - **Plugins can do more:** `TD.on('change' | 'page' | 'tool' | 'takeoff' | 'save' | 'export' | 'view', fn)`, `TD.addMenu('canvas' | 'item' | 'page' | 'all', label, fn)`, `TD.addColumn(id, label, fn, 'number' | 'money')`, `TD.drawOverlay(fn)`, `TD.addItem`, `TD.addNote`, `TD.items()`, `TD.pages()`, `TD.exportRows()` and `TD.store` for plugin settings.
 
 ## 2.2 — 2026-12-01
