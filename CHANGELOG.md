@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.5 — 2026-12-02
+- **Claude panel, like Claude for Excel:** a **Claude** button on the Home tab (and next to Undo/Redo) opens Claude docked on the right side of the drawing. Drag its edge to resize it or use ⇔ to make it wider.
+- **Connect from the panel:** *Sign in with email*, *Use an API key*, or *Cloud provider or gateway* (Amazon Bedrock, Google Vertex AI or your company's gateway that speaks the Anthropic Messages API).
+- **Skills:** /check-takeoff, /suggest-parts, /read-drawing and /boq-summary. Type **/** in the box to pick one, or click it on the start screen. *Create and manage your own skills* saves your own requests, like /check-slabs.
+- **Chat:** answers appear as Claude writes them, with tables and lists. Item names in answers are links — click one to select that item and zoom to it on the drawing. **+** attaches pictures, PDFs, text or CSV files; the page button sends the current drawing page. Pick the model and effort (Low, Medium, High — High thinks longer before answering). The microphone uses Mac dictation or Windows voice typing. Stop a long answer with the stop button.
+- **History:** each job keeps its past chats on this computer; open them from the clock button, or start a new chat.
+- Changes Claude suggests (new items, parts, values) still wait for you to press **Apply**, and Undo works.
+
 ## 2.4 — 2026-12-02
 - **New look that matches your computer:** calm light-grey and white, or dark grey in Dark Mode, following your Mac or Windows setting automatically (View › Theme › Auto). Buttons, selections and the active tool use the **accent colour you chose** in System Settings › Appearance (Mac) or Settings › Personalisation › Colours (Windows). On the Mac the sidebars and toolbar are softly see-through, so your wallpaper colour shows through like in Finder. Takeoff colours are not changed. The light green look is still there as **Green** and **Green dark**, with Blue and Gray.
 - **Smooth like macOS:** dialogs grow in gently and fade out when closed, with the background slightly blurred; menus open with a short fade; messages slide up; side panels slide open and closed; tab changes fade; Zoom In, Zoom Out and Fit Page glide instead of jumping. Turning on Reduce motion in your system settings switches the animations off.

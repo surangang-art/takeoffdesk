@@ -396,6 +396,57 @@ body.view-in #stage,body.view-in .view{animation:tdFade .18s var(--ease)}
 .aiopt button b{font-size:14px}.aiopt button span{font-size:12.5px;color:var(--mute);line-height:1.35}
 .aiopt button.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
 .aisteps{margin:6px 0 10px 18px;padding:0;font-size:13px;line-height:1.55}
+/* ---- 2.5 Claude panel docked on the right, like Claude for Excel ---- */
+body.cp main{grid-template-columns:var(--lw,300px) minmax(0,1fr) var(--rw,330px) var(--cw,380px)}
+#aiPanel{position:relative;inset:auto;width:auto;z-index:5;grid-column:4;grid-row:1;display:flex;flex-direction:column;min-height:0;background:var(--panel);border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:none;animation:cpIn .26s var(--ease,ease)}
+@keyframes cpIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+#aiPanel[hidden]{display:none!important}
+@media(max-width:1100px){body.cp main{grid-template-columns:var(--lw,280px) minmax(0,1fr) var(--cw,360px)}#aiPanel{grid-column:3}}
+@media(max-width:720px){body.cp main{grid-template-columns:minmax(0,1fr)}#aiPanel{position:absolute;right:0;top:0;bottom:0;width:min(380px,94vw);z-index:25;box-shadow:-10px 0 30px rgba(0,0,0,.2)}}
+#aiPanel .cpgrip{position:absolute;left:-3px;top:0;bottom:0;width:6px;cursor:col-resize;z-index:2}
+#aiPanel .cph{display:flex;align-items:center;gap:2px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
+#aiPanel .cph .sp{flex:1}
+#aiPanel .ib{width:28px;height:28px;border:0;border-radius:7px;background:none;color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#aiPanel .ib:hover{background:var(--hov);color:var(--ink)}#aiPanel .ib svg{width:17px;height:17px}
+#aiPanel .cpbody{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
+#aiPanel .cpw{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 22px;gap:8px}
+#aiPanel .cpw h2{font:600 19px/1.25 var(--f);margin:6px 0 0}
+#aiPanel .cpw p{margin:0;color:var(--mute);font-size:13px;line-height:1.45}
+#aiPanel .cpstar{width:34px;height:34px;color:#D97757}
+#aiPanel .cpbtn{width:100%;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--btn);font-weight:600;cursor:pointer}
+#aiPanel .cpbtn.dark{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+#aiPanel .cplink{border:0;background:none;color:var(--mute);font-size:12.5px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}#aiPanel .cplink:hover{color:var(--ink)}
+#aiPanel .cpsk{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:8px}
+#aiPanel .chip{border:1px solid var(--line);background:var(--btn);border-radius:8px;padding:4px 11px;font:500 12.5px var(--f);cursor:pointer;color:var(--ink)}#aiPanel .chip:hover{border-color:var(--acc)}
+#aiPanel .cpnote{font-size:11.5px;color:var(--mute);text-align:center;padding:4px 10px}
+#aiPanel .aimsgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.5}
+#aiPanel .aim.ai{background:none;padding:0;max-width:100%}
+#aiPanel .aim.me{background:var(--hov);color:var(--ink);border:1px solid var(--line)}
+#aiPanel .aim table{border-collapse:collapse;margin:6px 0;font-size:12.5px;width:100%}#aiPanel .aim td,#aiPanel .aim th{border:1px solid var(--line);padding:3px 6px;text-align:left}#aiPanel .aim th{background:var(--hov)}
+#aiPanel .aim ul,#aiPanel .aim ol{margin:4px 0;padding-left:20px}#aiPanel .aim h4{margin:8px 0 2px;font-size:13.5px}
+#aiPanel .aim pre{background:var(--hov);padding:8px;border-radius:6px;overflow:auto;font-size:12px}
+#aiPanel a.itl{color:var(--link);text-decoration:none;border-bottom:1px dotted var(--link);cursor:pointer;font-weight:600}
+#aiPanel .think{font-size:12px;color:var(--mute);font-style:italic}
+#aiPanel .cpf{border-top:1px solid var(--line);padding:8px 10px 10px}
+#aiPanel .cpbox{border:1px solid var(--line);border-radius:12px;background:var(--btn);padding:8px 8px 6px;transition:border-color .15s}
+#aiPanel .cpbox:focus-within{border-color:var(--acc)}
+#aiPanel #aiIn{width:100%;border:0;background:none;resize:none;min-height:40px;max-height:160px;font:inherit;color:var(--ink);outline:none;padding:2px 4px}
+#aiPanel .cprow{display:flex;align-items:center;gap:4px;margin-top:4px}
+#aiPanel .cprow .sp{flex:1}
+#aiPanel .mdl{border:0;background:none;color:var(--mute);font:500 12px var(--f);cursor:pointer;padding:3px 6px;border-radius:6px}#aiPanel .mdl:hover{background:var(--hov)}
+#aiPanel #aiSend{width:30px;height:30px;border-radius:8px;border:0;background:#D97757;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#aiPanel #aiSend:disabled{opacity:.45;cursor:default}
+#aiPanel #aiSend.stop{background:var(--ink)}
+#aiPanel .att{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px}#aiPanel .att:empty{display:none}
+#aiPanel .att span{font-size:11.5px;background:var(--hov);border:1px solid var(--line);border-radius:6px;padding:2px 6px;display:inline-flex;gap:5px;align-items:center}
+#aiPanel .att button{border:0;background:none;cursor:pointer;color:var(--mute);padding:0}
+#aiPanel .slash{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:6px;overflow:hidden}#aiPanel .slash:empty{display:none}
+#aiPanel .slash div{padding:6px 10px;cursor:pointer;font-size:12.5px}#aiPanel .slash div b{margin-right:6px}#aiPanel .slash div:hover,#aiPanel .slash div.on{background:var(--sel)}
+#aiPanel .hist{padding:8px}#aiPanel .hist .tn{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:7px;cursor:pointer}#aiPanel .hist .tn:hover{background:var(--hov)}
+#aiPanel .hist .tn .nm{flex:1}#aiPanel .hist .tn small{color:var(--mute)}
+#aiPanel .rec{animation:recp 1s infinite}@keyframes recp{50%{opacity:.4}}
+.skl{display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:center;max-height:280px;overflow:auto;margin:8px 0}.skl .nm{font-weight:600}
+.tb2.cltop{display:inline-flex;align-items:center;gap:5px}.tb2.cltop.on{border-color:#D97757;background:color-mix(in srgb,#D97757 14%,var(--btn))}
 </style>
 </head>
 <body>
@@ -405,7 +456,7 @@ body.view-in #stage,body.view-in .view{animation:tdFade .18s var(--ease)}
     <button class="b only-narrow l" id="tL" title="Pages and takeoff">Pages</button>
     <div class="tablist" role="tablist"><button class="tab on" data-tab="home" role="tab">Home</button><button class="tab" data-tab="page" role="tab">Page</button><button class="tab" data-tab="tools" role="tab">Tools</button><button class="tab" data-tab="view" role="tab">View</button><button class="tab" data-tab="est" role="tab">Estimating</button><button class="tab" data-tab="lists" role="tab">Lists</button><button class="tab" data-tab="tpl" role="tab">Templates</button><button class="tab" data-tab="rep" role="tab">Reports</button><button class="tab" data-tab="set" role="tab">Settings</button><button class="tab" data-tab="help" role="tab">Help</button><button class="tab" data-tab="ai" role="tab">Claude AI</button><button class="tab" data-tab="plug" role="tab">Plugins</button></div>
     <input id="qsearch" class="qs" type="search" placeholder="Search items" aria-label="Search takeoff items">
-    <button class="tb2" id="bUndo" title="Undo (Ctrl/⌘+Z)">Undo</button><button class="tb2" id="bRedo" title="Redo (Ctrl/⌘+Shift+Z)">Redo</button>
+    <button class="tb2" id="bUndo" title="Undo (Ctrl/⌘+Z)">Undo</button><button class="tb2" id="bRedo" title="Redo (Ctrl/⌘+Shift+Z)">Redo</button><button class="tb2 cltop" id="bClaudeTop" title="Claude — open or close the Claude panel"><svg viewBox="0 0 32 32" width="14" height="14" aria-hidden="true"><path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8L6.8 25.2M10 4.6l12 22.8M22 4.6L10 27.4M4.6 10l22.8 12M4.6 22l22.8-12" stroke="#D97757" stroke-width="2.6" stroke-linecap="round"/></svg>Claude</button>
     <span class="title" id="title">TakeoffDesk</span>
     <button class="b only-narrow r" id="tR" title="Templates, parts and inputs">Inputs</button>
   </div>
@@ -415,7 +466,7 @@ body.view-in #stage,body.view-in .view{animation:tdFade .18s var(--ease)}
     <div class="grp"><div class="btns"><button class="rbtn" data-tool="select" data-ic="select" title="Select and edit (V)"><span>Select</span></button><button class="rbtn" data-tool="zoomwin" data-ic="zoomwin" title="Drag a box to zoom into that part of the drawing"><span>Zoom</span></button><button class="rbtn" id="bFit" data-ic="fit" title="Fit page (F)"><span>Fit<br>Page</span></button><button class="rbtn" id="bZin" data-ic="zin" title="Zoom in (+)"><span>Zoom<br>In</span></button><button class="rbtn" id="bZout" data-ic="zout" title="Zoom out (−)"><span>Zoom<br>Out</span></button><button class="rbtn" data-tool="pan" data-ic="pan" title="Pan (H, or hold Space)"><span>Pan</span></button></div><div class="cap">Zoom / Pan</div></div>
     <div class="grp"><div class="btns"><button class="rbtn" id="bScale" data-ic="scale" title="Set page scale"><span>Scale</span></button><button class="rbtn" data-tool="calib" data-ic="dimension" title="Calibrate scale from a dimension (K)"><span>Dimension</span></button><button class="rbtn" data-tool="measure" data-ic="measure" title="Measure, not saved (M)"><span>Measure</span></button></div><div class="cap">Measure</div></div>
     <div class="grp"><div class="btns"><button class="rbtn" data-tool="area" data-ic="area" title="Area (A)"><span>Area</span></button><button class="rbtn" data-tool="rect" data-ic="rect" title="Rectangle area (R)"><span>Rect</span></button><button class="rbtn" data-tool="linear" data-ic="linear" title="Linear (L)"><span>Linear</span></button><button class="rbtn" data-tool="segment" data-ic="segment" title="Separate straight segments: each two clicks is one segment (for edges, beams, kerbs)"><span>Segment</span></button><button class="rbtn" data-tool="count" data-ic="count" title="Count (C)"><span>Count</span></button><button class="rbtn" data-tool="cut" data-ic="cut" title="Cut-out from the selected area (X)"><span>Cut-out</span></button><button class="rbtn" data-tool="sclick" data-ic="sclick" title="Click inside a closed room or space to take off its area in one click"><span>Single<br>Click</span></button><button class="rbtn" id="bArc" data-ic="arc" title="Arc: while drawing an area or line, click a point on the curve and then the end of the curve"><span>Arc</span></button><button class="rbtn" id="bSend" data-ic="senddata" title="Copy quantities of the selected item (or all items) to paste into Excel"><span>Send<br>Data</span></button><button class="rbtn" id="bTpl" data-ic="template" title="New item from a template"><span>Template</span></button></div><div class="cap">Takeoff</div></div><div class="grp"><div class="btns"><button class="rbtn recb" id="bRecord" data-ic="record" title="Digitizer Record: select a takeoff item, then press Record — every click on the drawing adds to that item until you press Record again or Esc"><span>Digitizer<br>Record <b class="dd" data-recdd="1">▾</b></span></button><button class="rbtn" id="bNewSec" data-ic="newsec" title="Draw another section for the selected takeoff item"><span>New<br>Section</span></button></div><div class="cap">Record</div></div>
-    <div class="grp"><div class="btns"><label class="rbtn mkc" title="Colour for new notes, arrows and clouds (also recolours the selected markup)"><span class="mksw" data-ic="mkcolor"></span><input type="color" id="mkColor"><span>Markup<br>Color</span></label><button class="rbtn" data-tool="note" data-ic="note" title="Text note (T)"><span>Note</span></button><button class="rbtn" data-tool="arrow" data-ic="arrow" title="Arrow with callout text (W)"><span>Arrow</span></button><button class="rbtn" data-tool="box" data-ic="highlight" title="Highlighter (B)"><span>Highlight</span></button><button class="rbtn" data-tool="cloud" data-ic="cloud" title="Revision cloud (U)"><span>Cloud</span></button><button class="rbtn" data-tool="dim" data-ic="dimline" title="Dimension line — click two points to show the real length on the drawing"><span>Dimension<br>Line</span></button><button class="rbtn" data-tool="freehl" data-ic="freehl" title="Freehand highlighter — hold the mouse button down and paint"><span>Freehand</span></button><button class="rbtn" id="bImg" data-ic="image" title="Save this page with markups as an image"><span>Image</span></button><button class="rbtn" id="bOverlay" data-ic="overlay" title="Show another page on top of this one in colour to compare revisions"><span>Overlay</span></button></div><div class="cap">Annotations</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bOffset" data-ic="offset" title="Copy the selected shape at a set distance (other wall face, footpath around a building…)"><span>Offset</span></button></div><div class="cap">Plugins</div></div>
+    <div class="grp"><div class="btns"><label class="rbtn mkc" title="Colour for new notes, arrows and clouds (also recolours the selected markup)"><span class="mksw" data-ic="mkcolor"></span><input type="color" id="mkColor"><span>Markup<br>Color</span></label><button class="rbtn" data-tool="note" data-ic="note" title="Text note (T)"><span>Note</span></button><button class="rbtn" data-tool="arrow" data-ic="arrow" title="Arrow with callout text (W)"><span>Arrow</span></button><button class="rbtn" data-tool="box" data-ic="highlight" title="Highlighter (B)"><span>Highlight</span></button><button class="rbtn" data-tool="cloud" data-ic="cloud" title="Revision cloud (U)"><span>Cloud</span></button><button class="rbtn" data-tool="dim" data-ic="dimline" title="Dimension line — click two points to show the real length on the drawing"><span>Dimension<br>Line</span></button><button class="rbtn" data-tool="freehl" data-ic="freehl" title="Freehand highlighter — hold the mouse button down and paint"><span>Freehand</span></button><button class="rbtn" id="bImg" data-ic="image" title="Save this page with markups as an image"><span>Image</span></button><button class="rbtn" id="bOverlay" data-ic="overlay" title="Show another page on top of this one in colour to compare revisions"><span>Overlay</span></button></div><div class="cap">Annotations</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bOffset" data-ic="offset" title="Copy the selected shape at a set distance (other wall face, footpath around a building…)"><span>Offset</span></button></div><div class="cap">Plugins</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bClaude" data-ic="claude2" title="Claude — ask about this job, check the takeoff, suggest parts and read drawings"><span>Claude</span></button></div><div class="cap">Claude</div></div>
   </div>
   <div class="ribbon" data-panel="page" hidden><div class="grp"><div class="btns"><button class="rbtn" id="bAddPages" data-ic="addpage" title="Add PDF, TIF or image pages"><span>Add<br>Pages</span></button></div><div class="cap">Add</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bRename" data-ic="rename" title="Rename this page"><span>Rename</span></button><button class="rbtn" id="bBatchRen" data-ic="batchren" title="Rename many pages at once"><span>Batch Rename<br>Pages</span></button></div><div class="cap">Rename / Sort</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bRotL" data-ic="rotl" title="Rotate page 90° anticlockwise"><span>Rotate<br>Left</span></button><button class="rbtn" id="bRot" data-ic="rotate" title="Rotate page 90° clockwise"><span>Rotate<br>Right</span></button><button class="rbtn" id="bRot180" data-ic="rot180" title="Rotate page 180°"><span>Rotate<br>180</span></button><button class="rbtn" id="bBatchRot" data-ic="batchrot" title="Rotate every page of this file"><span>Batch Rotate<br>Pages</span></button></div><div class="cap">Rotate</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bInvert" data-ic="invert" title="Invert the drawing colours (white lines on black and back)"><span>Invert</span></button><button class="rbtn" data-tool="crop" data-ic="crop" title="Drag a box: that part of the page becomes a new page with the same scale"><span>Crop as<br>New Page</span></button></div><div class="cap">Image Tools</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bPrev" data-ic="prev" title="Previous page (PageUp)"><span>Previous</span></button><button class="rbtn" id="bNext" data-ic="next" title="Next page (PageDown)"><span>Next</span></button></div><div class="cap">Navigate</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bScale2" data-ic="scale" title="Set page scale"><span>Page<br>Scale</span></button></div><div class="cap">Scale</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bCopyImg" data-ic="copyimg" title="Copy this page with takeoff as a picture"><span>Copy to<br>Clipboard</span></button><button class="rbtn" data-tool="origin" data-ic="origin" title="Click the point to use as 0,0 for coordinates"><span>Set<br>Origin</span></button><button class="rbtn" id="bOffOrigin" data-ic="offorigin" title="Move the 0,0 point by a set distance"><span>Offset<br>Origin</span></button><button class="rbtn" id="bClosePg" data-ic="closepg" title="Remove this page from the job"><span>Close<br>Page</span></button></div><div class="cap">Other</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bLevel" data-ic="level" title="Level the page: click two points along a line that should be level"><span>Level<br>Page</span></button><button class="rbtn" id="bLvlAng" data-ic="lvlang" title="Turn the page by an exact angle"><span>Level by<br>Angle</span></button><button class="rbtn" id="bFlipH" data-ic="fliph" title="Mirror the page left to right"><span>Flip<br>Across</span></button><button class="rbtn" id="bFlipV" data-ic="flipv" title="Mirror the page top to bottom"><span>Flip<br>Up/Down</span></button><button class="rbtn" id="bLvlReset" data-ic="lvlreset" title="Show the page as it was (no level or flip)"><span>Reset<br>View</span></button></div><div class="cap">Level &amp; Flip</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bPgMult" data-ic="typical" title="Typical page: multiply everything on this page, for example a typical floor used 5 times"><span>Typical<br>×</span></button><button class="rbtn" id="bPgWin" data-ic="newwin" title="Open this page in a second window (good for a second screen)"><span>New<br>Window</span></button></div><div class="cap">Typical &amp; Window</div></div></div>
   <div class="ribbon" data-panel="tools" hidden><div class="grp"><div class="btns"><button class="rbtn" id="bItRotL" data-ic="rotl" title="Rotate the selected takeoff 90° anticlockwise"><span>Rotate<br>Left</span></button><button class="rbtn" id="bItRotR" data-ic="rotate" title="Rotate the selected takeoff 90° clockwise"><span>Rotate<br>Right</span></button><button class="rbtn" id="bItFlipV" data-ic="flipv" title="Flip the selected takeoff top to bottom"><span>Flip<br>Vertically</span></button><button class="rbtn" id="bItFlipH" data-ic="fliph" title="Flip the selected takeoff left to right"><span>Flip<br>Horizontally</span></button></div><div class="cap">Takeoff Item</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bPitch" data-ic="pitch" title="Roof pitch and slope factor calculator"><span>Pitch</span></button><button class="rbtn" id="bTri" data-ic="tri" title="Area of a triangle from three sides"><span>Triangulate</span></button></div><div class="cap">Calculations</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bTif" data-ic="tif" title="Save pages as TIF images"><span>PDF to TIF<br>Converter</span></button></div><div class="cap">Convert</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bXlsx3" data-ic="excel" title="Export the takeoff to Excel"><span>Export to<br>Excel</span></button><button class="rbtn" id="bAttach" data-ic="attach" title="Keep an Excel file, spec or other document inside this job"><span>Attach File<br>to Job</span></button><button class="rbtn" id="bAttOpen" data-ic="attopen" title="Open or remove files attached to this job"><span>Open File<br>in Job</span></button></div><div class="cap">Excel / Files</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bZip" data-ic="zipjob" title="Save the whole job (drawings and takeoff) as one .tdjob file"><span>Zip<br>Job</span></button><button class="rbtn" id="bUnzip" data-ic="unzipjob" title="Open a .tdjob file and add it to your jobs"><span>Unzip<br>Job</span></button></div><div class="cap">Zip</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bSwOut" data-ic="swiftout" title="Save this job as a PlanSwift .SwiftJob file"><span>Save as<br>SwiftJob</span></button><button class="rbtn" id="bSwIn" data-ic="swiftin" title="Open a PlanSwift .SwiftJob file"><span>Open<br>SwiftJob</span></button></div><div class="cap">PlanSwift</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bImg2" data-ic="image" title="Save this page with takeoff as a PNG"><span>Save<br>Screenshot</span></button></div><div class="cap">Other</div></div><div class="grp"><div class="btns"><button class="rbtn" id="bSnapOpt" data-ic="snapopt" title="Snapping: ends, midpoints, crossings, along lines and scanned drawings"><span>Snap<br>Options</span></button><button class="rbtn" id="bScGap" data-ic="gap" title="Single Click: close door and window openings up to a set width"><span>Single Click<br>Gap</span></button></div><div class="cap">Snapping</div></div></div>
@@ -497,7 +548,7 @@ body.view-in #stage,body.view-in .view{animation:tdFade .18s var(--ease)}
 <script>window.UTIF||document.write('<script src="https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js"><\/script>')</script>
 <script>
 {
-const APP_VERSION='2.4.0',APP_BUILD='__BUILD__',REPO='surangang-art/takeoffdesk'; // stamped by scripts/stamp.mjs
+const APP_VERSION='2.5.0',APP_BUILD='__BUILD__',REPO='surangang-art/takeoffdesk'; // stamped by scripts/stamp.mjs
 /* ---------- basics ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2629,7 +2680,7 @@ const AI_TOOLS=[
 function aiContext(){const pg=S.cur,un=u();const lines=S.items.map(it=>{const q=qty(it);const pgs=[...new Set(it.shapes.map(s=>(pageById(s.pg)||{}).name).filter(Boolean))];
  return `- ${it.name} [${it.type}] folder="${it.group||'General'}" qty=${fmt(q.ww)} ${q.bunit||q.unit}${it.type==='area'?` area=${fmt(q.area)} perimeter=${fmt(q.per)} depth=${it.props.depth||''}`:it.type==='linear'?` length=${fmt(q.len)} height=${it.props.height||''}`:''} waste=${it.props.waste||0}% rate=${it.props.cost||''} total=${fmt(q.price||0)} shapes=${it.shapes.length}${pgs.length?' pages='+pgs.join('|'):''}${(it.parts||[]).length?' parts='+(it.parts||[]).map(p=>p.name+':'+p.formula).join('; '):''}`});
  return `Job: ${S.job?jobTitle():S.name||'(not saved as a job)'}\nUnits: ${S.units} (length ${un.len}, area ${un.area}, volume ${un.vol})\nPages: ${S.pages.map(p=>p.name+(p.scale?' ('+(p.slabel||'scaled')+')':' (NOT SCALED)')).join(', ')||'none'}\nCurrent page: ${pg?pg.name:'none'}\nSelected item: ${selItem()?selItem().name:'none'}\nItems (${S.items.length}):\n${lines.join('\n')||'(none yet)'}`}
-const AI_SYS=()=>`You are the AI assistant inside TakeoffDesk, a quantity takeoff and estimating app (similar to PlanSwift) used by a main contractor's quantity surveyor. Help with takeoff, quantities, materials, waste, rates and checking the job. Be concise and practical; use the job's units. Formulas in TakeoffDesk use names like Area, Perimeter, Length, WallArea, Volume, Count, Depth, Height, Thickness and functions roundup(), rounddown(), cos(). When you propose new items, parts or value changes, use the tools — the user will approve each one before it is applied. Do not invent quantities you cannot see; say what is missing (for example unscaled pages). Rates you suggest are indicative only and must be checked by the user.\n\nCurrent job data:\n${aiContext()}`;
+let AI_SYS=()=>`You are the AI assistant inside TakeoffDesk, a quantity takeoff and estimating app (similar to PlanSwift) used by a main contractor's quantity surveyor. Help with takeoff, quantities, materials, waste, rates and checking the job. Be concise and practical; use the job's units. Formulas in TakeoffDesk use names like Area, Perimeter, Length, WallArea, Volume, Count, Depth, Height, Thickness and functions roundup(), rounddown(), cos(). When you propose new items, parts or value changes, use the tools — the user will approve each one before it is applied. Do not invent quantities you cannot see; say what is missing (for example unscaled pages). Rates you suggest are indicative only and must be checked by the user.\n\nCurrent job data:\n${aiContext()}`;
 let aiMsgs=[],aiBusy=false;
 function aiPanel(){let p=$('#aiPanel');if(p){p.hidden=false;$('#aiIn').focus();return}
  p=document.createElement('aside');p.id='aiPanel';p.innerHTML=`<div class="aih">${svgI('claude')}<b>Claude AI</b><span class="sp"></span><button class="b sm" id="aiNew" title="Start a new conversation">New chat</button><button class="x" id="aiX" aria-label="Close">×</button></div>
@@ -3018,6 +3069,212 @@ aiAccount=function(after){const has=!!aiKey();let mode=has?'key':'email';
  addEventListener('focus',function f(){if(!ov.isConnected){removeEventListener('focus',f);return}const i=ov.querySelector('#aiK');if(i&&mode==='email'&&!i.value)i.focus()})};
 const aiAcctBtn=$('#bAiAcct');if(aiAcctBtn)aiAcctBtn.onclick=()=>aiAccount();
 Object.assign(window.__tkd||{},{applyUI,smoothZoom,aiLoadKey,aiStoreKey});
+/* ================= 2.5: Claude panel docked like Claude for Excel ================= */
+Object.assign(RIC,{claude2:'<path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8L6.8 25.2M10 4.6l12 22.8M22 4.6L10 27.4M4.6 10l22.8 12M4.6 22l22.8-12" stroke="#D97757" stroke-width="2.6" stroke-linecap="round"/>'});
+const CI={star:'<svg class="cpstar" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8L6.8 25.2M10 4.6l12 22.8M22 4.6L10 27.4M4.6 10l22.8 12M4.6 22l22.8-12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+ wide:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>',
+ hist:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>',
+ newc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 9v6M9 12h6"/></svg>',
+ more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ page:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 15l3-3 2 2 3-4"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+ stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>',
+ trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+ cloud:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" width="15" height="15"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg>'};
+
+/* ---- connection: Anthropic directly, or a cloud provider / company gateway ---- */
+const aiConn=()=>SET.aiConn&&SET.aiConn.kind==='gateway'&&SET.aiConn.url?SET.aiConn:{kind:'anthropic'};
+const aiReady=()=>aiConn().kind==='gateway'?(!!aiKey()||SET.aiConn.auth==='none'):!!aiKey();
+function aiEndpoint(){const c=aiConn(),h={'content-type':'application/json','anthropic-version':'2023-06-01'};
+ if(c.kind==='gateway'){const k=AIK||'';if(c.auth==='bearer'&&k)h.authorization='Bearer '+k;else if(c.auth!=='none'&&k)h['x-api-key']=k;h['anthropic-dangerous-direct-browser-access']='true';return {url:String(c.url).replace(/\/+$/,'').replace(/\/v1\/messages$/,'')+'/v1/messages',headers:h}}
+ h['x-api-key']=AIK||'';h['anthropic-dangerous-direct-browser-access']='true';return {url:'https://api.anthropic.com/v1/messages',headers:h}}
+const aiModelId=m=>{const c=aiConn();return c.kind==='gateway'&&c.model?c.model:m};
+function aiErr(status,j){const m=j&&j.error&&j.error.message||('HTTP '+status);return new Error(status===401||status===403?'the key was not accepted — check it in Account':status===429?'too many requests or no credit left on the account — '+m:status===404?'the address or model was not found — '+m:m)}
+aiCall=async function(messages,opt={}){await aiLoadKey();if(!aiReady())throw new Error('connect your Claude account first');
+ const body={model:aiModelId(opt.model||aiModel()),max_tokens:opt.max_tokens||2000,messages};if(opt.system)body.system=opt.system;if(!opt.noTools)body.tools=AI_TOOLS;
+ const {url,headers}=aiEndpoint();const r=await fetch(url,{method:'POST',headers,body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw aiErr(r.status,j);return j};
+/* streaming: text appears as Claude writes it */
+async function aiStream(body,onEv,signal){const {url,headers}=aiEndpoint();
+ const r=await fetch(url,{method:'POST',headers,body:JSON.stringify({...body,stream:true}),signal});
+ if(!r.ok){const j=await r.json().catch(()=>({}));const e=aiErr(r.status,j);e.status=r.status;throw e}
+ const ct=r.headers.get('content-type')||'';if(!/event-stream/i.test(ct)||!r.body){const j=await r.json();(j.content||[]).forEach((b,i)=>{if(b.type==='text')onEv({type:'text',index:i,text:b.text})});return j}
+ const rd=r.body.getReader(),dec=new TextDecoder(),msg={content:[],stop_reason:null};let buf='';
+ const handle=ev=>{if(ev.type==='content_block_start'){const b=ev.content_block||{};msg.content[ev.index]=b.type==='text'?{type:'text',text:b.text||''}:b.type==='tool_use'?{type:'tool_use',id:b.id,name:b.name,input:{},_j:''}:b.type==='thinking'?{type:'thinking',thinking:'',signature:''}:{...b};if(b.type==='thinking')onEv({type:'thinking'})}
+  else if(ev.type==='content_block_delta'){const b=msg.content[ev.index],d=ev.delta||{};if(!b)return;if(d.type==='text_delta'){b.text+=d.text;onEv({type:'text',index:ev.index,text:b.text})}else if(d.type==='input_json_delta')b._j+=d.partial_json||'';else if(d.type==='thinking_delta')b.thinking+=d.thinking||'';else if(d.type==='signature_delta')b.signature=d.signature}
+  else if(ev.type==='content_block_stop'){const b=msg.content[ev.index];if(b&&b.type==='tool_use'){try{b.input=b._j?JSON.parse(b._j):{}}catch(e){b.input={}}delete b._j}}
+  else if(ev.type==='message_delta'){msg.stop_reason=ev.delta&&ev.delta.stop_reason||msg.stop_reason}
+  else if(ev.type==='error')throw new Error(ev.error&&ev.error.message||'Claude stopped with an error')};
+ for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true}).replace(/\r/g,'');let i;while((i=buf.indexOf('\n\n'))>=0){const ch=buf.slice(0,i);buf=buf.slice(i+2);const data=ch.split('\n').filter(l=>l.startsWith('data:')).map(l=>l.slice(5).trim()).join('');if(!data)continue;let ev;try{ev=JSON.parse(data)}catch(e){continue}handle(ev)}}
+ msg.content=msg.content.filter(Boolean);return msg}
+
+/* ---- models and effort ---- */
+const AI_EFFORT=[['low','Low','quick answers'],['medium','Medium','thinks a little first'],['high','High','thinks carefully — slower']];
+const aiEffort=()=>SET.aiEffort||'medium';
+const shortModel=m=>{const f=AI_MODELS.find(x=>x[0]===m);return f?f[1].split(' —')[0].replace('Claude ',''):m};
+function aiThinking(){if(SET.aiNoThink)return null;const e=aiEffort();return e==='high'?8000:e==='medium'?2500:null}
+
+/* ---- skills ---- */
+const AI_SKILLS=[
+ {name:'check-takeoff',desc:'Find missing, odd or wrong items',prompt:'Check this job for anything that looks missing, inconsistent or wrong: unscaled pages, items without rates or shapes, unusual waste, missing typical parts, quantities that look out of proportion. Give a short prioritised list and link each item.'},
+ {name:'suggest-parts',desc:'Materials and labour for the selected item',needItem:1,prompt:'Suggest the usual materials and labour parts, with TakeoffDesk formulas and units, for the item "{item}". Use the add_parts tool.'},
+ {name:'read-drawing',desc:'Describe this page and what to take off',page:1,prompt:'Look at this drawing page. Tell me what it shows (drawing type, scale in the title block if visible), and list the main items I should take off from it, with the takeoff type for each (area, linear or count).'},
+ {name:'boq-summary',desc:'Bill of quantities summary of the job',prompt:'Write a bill of quantities summary of this job grouped by folder as a markdown table with columns Item, Quantity, Unit, Rate, Amount (quantities including waste). Give folder subtotals and a grand total, and list any items that have no rate.'}];
+const userSkills=()=>Array.isArray(SET.aiSkills)?SET.aiSkills:[];
+const allSkills=()=>[...AI_SKILLS,...userSkills().map(s=>({...s,mine:1}))];
+function skillPrompt(sk,extra){const it=selItem();let p=sk.prompt.replace(/\{item\}/g,it?it.name:'');if(extra)p+='\n\nAlso: '+extra;return p}
+
+/* ---- chat state and history (kept per job on this computer) ---- */
+let CP={id:null,msgs:[],title:'',busy:false,abort:null,attach:[],pageOn:false,view:'chat'};
+const chatKey=()=>'tkd:chats:'+(S.job&&S.job.id?S.job.id:'local');
+const loadChats=()=>{try{return JSON.parse(localStorage.getItem(chatKey())||'[]')}catch(e){return []}};
+function saveChat(){if(!CP.msgs.length)return;const strip=m=>({role:m.role,content:typeof m.content==='string'?m.content:m.content.map(b=>b.type==='image'||b.type==='document'?{type:'text',text:'[attached: '+(b._name||'page picture')+']'}:b)});
+ let list=loadChats().filter(c=>c.id!==CP.id);list.unshift({id:CP.id,title:CP.title||'Chat',ts:Date.now(),msgs:CP.msgs.map(strip)});list=list.slice(0,30);
+ for(;;){try{localStorage.setItem(chatKey(),JSON.stringify(list));break}catch(e){if(list.length<=1)break;list.pop()}}}
+function newChat(){if(CP.abort)CP.abort.abort();CP={id:'c'+Date.now().toString(36),msgs:[],title:'',busy:false,abort:null,attach:[],pageOn:false,view:'chat'};aiMsgs=CP.msgs;cpRender()}
+
+/* ---- markdown with links to takeoff items ---- */
+function mdRich(t){const lines=String(t||'').replace(/\r/g,'').split('\n');let out='',list=null,tbl=null,code=null;
+ const inl=s=>esc(s).replace(/\[\[([^\]]{1,120})\]\]/g,(m,n)=>`<a class="itl" data-item="${n.replace(/"/g,'&quot;')}">${n}</a>`).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/`([^`]+)`/g,'<code>$1</code>');
+ const flush=()=>{if(list){out+=`</${list}>`;list=null}if(tbl){out+='<table>'+tbl.map((r,i)=>'<tr>'+r.map(c=>i===0?`<th>${inl(c)}</th>`:`<td>${inl(c)}</td>`).join('')+'</tr>').join('')+'</table>';tbl=null}};
+ for(const l of lines){if(code!==null){if(/^```/.test(l)){out+='<pre>'+esc(code)+'</pre>';code=null}else code+=(code?'\n':'')+l;continue}
+  if(/^```/.test(l)){flush();code='';continue}
+  const tr=l.trim();if(/^\|.*\|$/.test(tr)){if(list){out+=`</${list}>`;list=null}const cells=tr.slice(1,-1).split('|').map(c=>c.trim());if(cells.every(c=>/^:?-{2,}:?$/.test(c)))continue;(tbl=tbl||[]).push(cells);continue}
+  if(tbl)flush();
+  let m;if((m=tr.match(/^[-*•]\s+(.*)/))){if(list!=='ul'){flush();out+='<ul>';list='ul'}out+='<li>'+inl(m[1])+'</li>';continue}
+  if((m=tr.match(/^\d+[.)]\s+(.*)/))){if(list!=='ol'){flush();out+='<ol>';list='ol'}out+='<li>'+inl(m[1])+'</li>';continue}
+  flush();if((m=tr.match(/^#{1,4}\s+(.*)/))){out+='<h4>'+inl(m[1])+'</h4>';continue}if(!tr){out+='<div style="height:6px"></div>';continue}out+='<div>'+inl(l)+'</div>'}
+ if(code!==null)out+='<pre>'+esc(code)+'</pre>';flush();return out}
+function gotoItem(name){const it=S.items.find(i=>i.name.toLowerCase()===String(name).toLowerCase())||S.items.find(i=>i.name.toLowerCase().includes(String(name).toLowerCase()));if(!it)return toast('No item named “'+name+'” in this job');
+ S.sel=it.id;S.selShape=null;const sh=it.shapes[0];if(sh){const pg=pageById(sh.pg);if(pg&&pg!==S.cur)setPage(pg);const pts=it.shapes.filter(s=>s.pg===sh.pg).flatMap(s=>s.pts),t=S.cur&&pgT(S.cur),P=t?pts.map(p=>tApply(t,p)):pts;
+  if(P.length){const x0=Math.min(...P.map(p=>p[0])),x1=Math.max(...P.map(p=>p[0])),y0=Math.min(...P.map(p=>p[1])),y1=Math.max(...P.map(p=>p[1])),W=cv.clientWidth,H=cv.clientHeight,w=Math.max(x1-x0,20),h=Math.max(y1-y0,20),z=clamp(Math.min(W/w,H/h)*.6,0.02,40);smoothView(z,W/2-(x0+x1)/2*z,H/2-(y0+y1)/2*z,300)}}
+ renderAll()}
+
+/* ---- the panel ---- */
+function cpEl(){let p=$('#aiPanel');if(p&&p.classList.contains('cp2'))return p;if(p)p.remove();
+ p=document.createElement('aside');p.id='aiPanel';p.className='cp2';p.setAttribute('aria-label','Claude');$('main').appendChild(p);
+ p.addEventListener('click',cpClick);p.addEventListener('input',cpInput);p.addEventListener('keydown',cpKey);
+ p.addEventListener('pointerdown',e=>{if(!e.target.classList.contains('cpgrip'))return;e.preventDefault();const x0=e.clientX,w0=p.getBoundingClientRect().width,f=cvF(cv.getBoundingClientRect());document.querySelector('main').style.transition='none';
+  const mv=ev=>{const w=clamp(w0+(x0-ev.clientX)/f,300,760);document.body.style.setProperty('--cw',w+'px')};const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);document.querySelector('main').style.transition='';SET.cpW=parseInt(getComputedStyle(document.body).getPropertyValue('--cw'))||380;saveSET();scheduleHi()};addEventListener('pointermove',mv);addEventListener('pointerup',up)});return p}
+function cpOpen(){document.body.style.setProperty('--cw',(num(SET.cpW)||380)+'px');document.body.classList.add('cp');const p=cpEl();p.hidden=false;if(!CP.id)newChat();else cpRender();SET.cpOpen=true;saveSET();btnOn('bClaude',true);$('#bClaudeTop').classList.add('on');setTimeout(()=>{dispatchEvent(new Event('resize'));const i=$('#aiIn');if(i)i.focus()},280)}
+function cpClose(){const p=$('#aiPanel');if(p)p.hidden=true;document.body.classList.remove('cp');SET.cpOpen=false;saveSET();btnOn('bClaude',false);$('#bClaudeTop').classList.remove('on');setTimeout(()=>dispatchEvent(new Event('resize')),280)}
+aiPanel=function(){cpOpen()};
+const cpHead=()=>`<div class="cpgrip" title="Drag to resize"></div><div class="cph"><span>Claude</span><span class="sp"></span>${aiReady()?`<button class="ib" data-c="wide" title="Wider / narrower">${CI.wide}</button><button class="ib" data-c="hist" title="Past chats">${CI.hist}</button><button class="ib" data-c="new" title="New chat">${CI.newc}</button><button class="ib" data-c="more" title="More">${CI.more}</button>`:''}<button class="ib" data-c="close" title="Close">${CI.x}</button></div>`;
+function cpRender(){const p=cpEl();if(p.hidden)return;
+ if(!aiReady()){p.innerHTML=cpHead()+`<div class="cpbody"><div class="cpw">${CI.star}<h2>Claude, right in your takeoff</h2><p>Check quantities, suggest parts and read drawings — with links to the items it used.</p>
+  <div style="width:100%;display:grid;gap:8px;margin-top:14px"><button class="cpbtn dark" data-c="email">Sign in with email</button><button class="cpbtn" data-c="key">Use an API key</button></div>
+  <button class="cplink" data-c="gw" style="margin-top:8px">${CI.cloud} Cloud provider or gateway</button>
+  <p style="font-size:11.5px;margin-top:10px">Uses your own Anthropic account. Claude is AI and can make mistakes.</p></div></div>`;return}
+ if(CP.view==='hist'){const list=loadChats();p.innerHTML=cpHead()+`<div class="cpbody"><div class="hist"><div style="display:flex;align-items:center;gap:8px;margin:2px 4px 8px"><button class="ib" data-c="back" title="Back">←</button><b>Past chats</b></div>${list.length?list.map(c=>`<div class="tn" data-chat="${c.id}"><span class="nm">${esc(c.title||'Chat')}</span><small>${esc(new Date(c.ts).toLocaleDateString())}</small><button class="ib" data-delchat="${c.id}" title="Delete">${CI.trash}</button></div>`).join(''):'<p class="mute" style="padding:8px">No past chats for this job yet.</p>'}</div></div>`;return}
+ const empty=!CP.msgs.length;
+ p.innerHTML=cpHead()+`<div class="cpbody">${empty?`<div class="cpw">${CI.star}<h2>Get started with these skills:</h2><div class="cpsk">${allSkills().map(s=>`<button class="chip" data-skill="${esc(s.name)}" title="${esc(s.desc||s.prompt.slice(0,80))}">/${esc(s.name)}</button>`).join('')}</div><button class="cplink" data-c="skills" style="margin-top:10px;text-decoration:underline">Create and manage your own skills</button></div>`:''}<div class="aimsgs" id="aiMsgs"${empty?' hidden':''}></div></div>
+ <div class="cpnote">Claude is AI and can make mistakes. Check quantities and rates.</div>
+ <div class="cpf"><div class="slash" id="cpSlash"></div><div class="cpbox"><div class="att" id="cpAtt"></div><textarea id="aiIn" rows="2" placeholder="Ask Claude for help — type / for skills"></textarea>
+  <div class="cprow"><button class="ib" data-c="attach" title="Attach a file">${CI.plus}</button><button class="ib${CP.pageOn?' on':''}" data-c="page" title="Include the current drawing page" style="${CP.pageOn?'color:var(--acc)':''}">${CI.page}</button><span class="sp"></span><button class="mdl" data-c="model" title="Model and effort">${esc(shortModel(aiModel()))} · ${esc((AI_EFFORT.find(e=>e[0]===aiEffort())||[])[1]||'')}</button><button class="ib" data-c="mic" title="Dictate">${CI.mic}</button><button id="aiSend" class="${CP.busy?'stop':''}" title="${CP.busy?'Stop':'Send'}" aria-label="${CP.busy?'Stop':'Send'}">${CP.busy?CI.stop:CI.up}</button></div></div></div>`;
+ cpAttRender();if(!empty)cpReplay()}
+function cpAttRender(){const a=$('#cpAtt');if(!a)return;a.innerHTML=[...(CP.pageOn&&S.cur?[`<span>${CI.page.replace('<svg','<svg width="13" height="13"')} ${esc(S.cur.name)}<button data-c="page" title="Remove">×</button></span>`]:[]),...CP.attach.map((f,i)=>`<span>📎 ${esc(f.name)}<button data-unatt="${i}" title="Remove">×</button></span>`)].join('')}
+/* rebuild the message list from the conversation (for history and re-render) */
+function cpReplay(){const box=$('#aiMsgs');if(!box)return;box.innerHTML='';const results={};
+ for(const m of CP.msgs)if(m.role==='user'&&Array.isArray(m.content))for(const b of m.content)if(b.type==='tool_result')results[b.tool_use_id]=b.content;
+ for(const m of CP.msgs){const blocks=typeof m.content==='string'?[{type:'text',text:m.content}]:m.content;
+  if(m.role==='user'){const t=blocks.filter(b=>b.type==='text').map(b=>b._shown||b.text).join('\n').trim();const at=blocks.filter(b=>b.type==='image'||b.type==='document').length;if(t||at)aiAdd('me',(at?'<div class="mute" style="font-size:11.5px">📎 '+at+' attached</div>':'')+mdLite(t));continue}
+  for(const b of blocks){if(b.type==='text'&&b.text.trim())aiAdd('ai',mdRich(b.text));else if(b.type==='tool_use'){const r=results[b.id];aiAdd('prop','<b>Claude suggested:</b><div class="aip"><div>'+aiDescribe(b)+'</div><div class="row"><span class="'+(r&&!/not to apply/.test(r)?'ok':'mute')+'">'+(r?(/not to apply/.test(r)?'Skipped':'Applied'):'Not answered')+'</span></div></div>')}}}}
+const cpBusy=on=>{CP.busy=on;const b=$('#aiSend');if(b){b.className=on?'stop':'';b.innerHTML=on?CI.stop:CI.up;b.title=on?'Stop':'Send'}};
+function cpShowMsgs(){const box=$('#aiMsgs');if(box&&box.hidden){box.hidden=false;const w=box.parentNode.querySelector('.cpw');if(w)w.remove()}}
+/* send */
+aiSend=async function(text,opt={}){if(!aiReady())return cpOpen();if(document.body.classList.contains('cp')===false||$('#aiPanel').hidden)cpOpen();if(CP.busy)return;
+ const inp=$('#aiIn');let q=String(text!=null?text:(inp?inp.value:'')).trim();let shown=q,page=CP.pageOn||!!opt.page;
+ const sm=q.match(/^\/([\w-]+)\s*([\s\S]*)$/);if(sm){const sk=allSkills().find(s=>s.name===sm[1]);if(sk){if(sk.needItem&&!selItem()){toast('Select a takeoff item first, then use /'+sk.name);return}q=skillPrompt(sk,sm[2].trim());if(sk.page)page=true;shown='/'+sk.name+(sm[2]?' '+sm[2]:'')}}
+ if(!q&&!CP.attach.length)return;if(inp&&text==null)inp.value='';const sl=$('#cpSlash');if(sl)sl.innerHTML='';
+ const content=[];if(page&&S.cur){try{const im=await pageImageBlock();if(im){im._name='page '+S.cur.name;content.push(im)}}catch(e){console.warn(e)}}
+ for(const f of CP.attach)content.push(f.block);content.push({type:'text',text:q||'Please look at the attached file.',_shown:shown});
+ CP.attach=[];CP.pageOn=false;cpAttRender();const pb=$('#aiPanel [data-c=page]');if(pb)pb.style.color='';
+ if(!CP.title)CP.title=(shown||'Chat').slice(0,60);cpShowMsgs();aiAdd('me',(content.length>1?'<div class="mute" style="font-size:11.5px">📎 '+(content.length-1)+' attached</div>':'')+mdLite(shown));
+ CP.msgs.push({role:'user',content});await aiTurn()};
+const apiMsgs=think=>CP.msgs.map(m=>({role:m.role,content:typeof m.content==='string'?m.content:m.content.filter(b=>think||(b.type!=='thinking'&&b.type!=='redacted_thinking')).map(b=>{const {_shown,_name,...x}=b;return x})}));
+aiTurn=async function(){cpBusy(true);const wait=aiAdd('ai pending','Thinking…');let bubble=null,raf=0,latest='';CP.abort=new AbortController();
+ const onEv=ev=>{if(ev.type==='thinking'){wait.innerHTML='<span class="think">Thinking…</span>'}else if(ev.type==='text'){latest=ev.text;if(!bubble){wait.remove();bubble=aiAdd('ai','')}if(!raf)raf=requestAnimationFrame(()=>{raf=0;bubble.innerHTML=mdRich(latest);const box=$('#aiMsgs');if(box)box.scrollTop=1e9})}};
+ try{await aiLoadKey();const think=aiThinking();const body={model:aiModelId(aiModel()),max_tokens:think?think+6000:4000,system:AI_SYS(),tools:AI_TOOLS,messages:apiMsgs(!!think)};if(think)body.thinking={type:'enabled',budget_tokens:think};
+  let r;try{r=await aiStream(body,onEv,CP.abort.signal)}catch(e){if(think&&e.status===400&&/thinking|budget/i.test(e.message)){SET.aiNoThink=true;saveSET();delete body.thinking;body.max_tokens=4000;body.messages=apiMsgs(false);r=await aiStream(body,onEv,CP.abort.signal)}else throw e}
+  if(raf){cancelAnimationFrame(raf);raf=0}wait.remove();CP.msgs.push({role:'assistant',content:r.content||[]});
+  const blocks=r.content||[],txt=blocks.filter(b=>b.type==='text');
+  if(bubble){bubble.innerHTML=mdRich(txt.map(b=>b.text).join('\n'))}else if(txt.length){aiAdd('ai',mdRich(txt.map(b=>b.text).join('\n')))}
+  const tools=blocks.filter(b=>b.type==='tool_use');cpBusy(false);CP.abort=null;saveChat();emitP('ai',{chat:CP.id});
+  if(tools.length)aiProposals(tools)}
+ catch(e){if(raf)cancelAnimationFrame(raf);wait.remove();cpBusy(false);CP.abort=null;if(e.name==='AbortError'){aiAdd('sys','Stopped.');CP.msgs.push({role:'assistant',content:[{type:'text',text:(latest||'')+' [stopped]'}]})}else{aiAdd('err','Claude could not answer: '+esc(e.message||String(e)));if(CP.msgs.length&&CP.msgs[CP.msgs.length-1].role==='user')CP.msgs.pop()}saveChat()}};
+/* panel clicks */
+async function cpClick(e){const it=e.target.closest('a.itl');if(it){e.preventDefault();gotoItem(it.dataset.item);return}
+ const sk=e.target.closest('[data-skill]');if(sk){const s=allSkills().find(x=>x.name===sk.dataset.skill);if(s)aiSend('/'+s.name);return}
+ const un=e.target.closest('[data-unatt]');if(un){CP.attach.splice(+un.dataset.unatt,1);cpAttRender();return}
+ const ch=e.target.closest('[data-chat]');if(ch&&!e.target.closest('[data-delchat]')){const c=loadChats().find(x=>x.id===ch.dataset.chat);if(c){CP={...CP,id:c.id,title:c.title,msgs:c.msgs,view:'chat',attach:[],pageOn:false};aiMsgs=CP.msgs;cpRender()}return}
+ const dc=e.target.closest('[data-delchat]');if(dc){const list=loadChats().filter(x=>x.id!==dc.dataset.delchat);try{localStorage.setItem(chatKey(),JSON.stringify(list))}catch(er){}if(CP.id===dc.dataset.delchat)newChat();CP.view='hist';cpRender();return}
+ const b=e.target.closest('[data-c],#aiSend');if(!b)return;const c=b.id==='aiSend'?(CP.busy?'stop':'send'):b.dataset.c;
+ if(c==='send')aiSend();else if(c==='stop'){if(CP.abort)CP.abort.abort()}
+ else if(c==='close')cpClose();else if(c==='email')aiAccount(()=>cpRender(),'email');else if(c==='key')aiAccount(()=>cpRender(),'key');else if(c==='gw')aiGateway();
+ else if(c==='new')newChat();else if(c==='hist'){CP.view='hist';cpRender()}else if(c==='back'){CP.view='chat';cpRender()}
+ else if(c==='wide'){const w=(num(SET.cpW)||380)<520?600:380;SET.cpW=w;saveSET();document.body.style.setProperty('--cw',w+'px');setTimeout(()=>dispatchEvent(new Event('resize')),280)}
+ else if(c==='page'){if(!S.cur)return toast('Open a drawing first');CP.pageOn=!CP.pageOn;const pb=$('#aiPanel .cprow [data-c=page]');if(pb)pb.style.color=CP.pageOn?'var(--acc)':'';cpAttRender()}
+ else if(c==='attach')cpAttach();else if(c==='mic')cpMic(b);else if(c==='skills')manageSkills();
+ else if(c==='model'||c==='more'){const r=b.getBoundingClientRect(),z=num(getComputedStyle(document.documentElement).zoom)||1;
+  const models=AI_MODELS.map(([v,l])=>({label:l.split(' —')[0],checked:aiModel()===v,run:()=>{SET.aiModel=v;saveSET();cpRender()}}));const eff=AI_EFFORT.map(([v,l,d])=>({label:'Effort: '+l+' — '+d,checked:aiEffort()===v,run:()=>{SET.aiEffort=v;SET.aiNoThink=false;saveSET();cpRender()}}));
+  const items=c==='model'?[...models,'-',...eff]:[{label:'Account and connection…',run:()=>aiConn().kind==='gateway'?aiGateway():aiAccount(()=>cpRender())},{label:'Cloud provider or gateway…',run:()=>aiGateway()},'-',{label:'Model and effort',sub:[...models,'-',...eff]},{label:'Manage skills…',run:()=>manageSkills()},'-',{label:'Delete this chat',disabled:!CP.msgs.length,run:()=>{const list=loadChats().filter(x=>x.id!==CP.id);try{localStorage.setItem(chatKey(),JSON.stringify(list))}catch(er){}newChat()}}];
+  showCtx(r.left*z,(c==='model'?r.top-8:r.bottom+4)*z,items);if(c==='model'){const m=document.querySelector('.ctx');if(m){const h=m.getBoundingClientRect().height;m.style.top=Math.max(4,(r.top-h-6))+'px'}}}}
+function cpInput(e){if(e.target.id!=='aiIn')return;const t=e.target;t.style.height='auto';t.style.height=Math.min(160,t.scrollHeight)+'px';const v=t.value,sl=$('#cpSlash');if(!sl)return;
+ const m=v.match(/^\/([\w-]*)$/);sl.innerHTML=m?allSkills().filter(s=>s.name.startsWith(m[1])).map((s,i)=>`<div data-pick="${esc(s.name)}" class="${i===0?'on':''}"><b>/${esc(s.name)}</b><span class="mute">${esc(s.desc||'')}</span></div>`).join(''):''}
+function cpKey(e){if(e.target.id!=='aiIn')return;const sl=$('#cpSlash'),opts=sl?[...sl.querySelectorAll('[data-pick]')]:[];
+ if(opts.length&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();let i=opts.findIndex(o=>o.classList.contains('on'));i=(i+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length;opts.forEach((o,k)=>o.classList.toggle('on',k===i));return}
+ if(opts.length&&(e.key==='Tab'||e.key==='Enter')){e.preventDefault();const o=opts.find(x=>x.classList.contains('on'))||opts[0];e.target.value='/'+o.dataset.pick+' ';sl.innerHTML='';return}
+ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiSend()}}
+document.addEventListener('click',e=>{const p=e.target.closest('#cpSlash [data-pick]');if(!p)return;const i=$('#aiIn');i.value='/'+p.dataset.pick+' ';$('#cpSlash').innerHTML='';i.focus()});
+/* attach files: pictures, PDFs, text and CSV */
+function cpAttach(){const fi=document.createElement('input');fi.type='file';fi.multiple=true;fi.accept='image/png,image/jpeg,image/webp,image/gif,application/pdf,.txt,.csv,.md,.json';
+ fi.onchange=async()=>{for(const f of fi.files){if(f.size>20e6){toast(f.name+' is larger than 20 MB');continue}try{let block;
+   if(/^image\//.test(f.type)){const u=await new Promise(r=>{const rd=new FileReader();rd.onload=()=>r(rd.result);rd.readAsDataURL(f)});block={type:'image',source:{type:'base64',media_type:f.type,data:String(u).split(',')[1]}}}
+   else if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){const u=await new Promise(r=>{const rd=new FileReader();rd.onload=()=>r(rd.result);rd.readAsDataURL(f)});block={type:'document',source:{type:'base64',media_type:'application/pdf',data:String(u).split(',')[1]}}}
+   else{const t=(await f.text()).slice(0,200000);block={type:'text',text:'Attached file "'+f.name+'":\n'+t}}
+   block._name=f.name;CP.attach.push({name:f.name,block})}catch(e){toast('Could not attach '+f.name)}}cpAttRender()};fi.click()}
+/* dictation */
+function cpMic(btn){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,inp=$('#aiIn');if(inp)inp.focus();
+ if(!SR){toast(IS_MAC?'Press the 🌐 Fn key twice (or Control twice) and speak — Mac dictation types into the box':'Press Windows + H and speak — voice typing types into the box');return}
+ if(CP.rec){CP.rec.stop();return}const r=new SR();r.interimResults=true;r.continuous=false;const base=inp.value;CP.rec=r;btn.classList.add('rec');
+ r.onresult=ev=>{inp.value=(base?base+' ':'')+[...ev.results].map(x=>x[0].transcript).join('')};r.onend=()=>{CP.rec=null;btn.classList.remove('rec')};r.onerror=()=>{CP.rec=null;btn.classList.remove('rec')};r.start()}
+/* own skills */
+function manageSkills(){let list=userSkills().map(s=>({...s}));
+ const ov=modal(`<h3>Your skills</h3><p>A skill is a saved request you can run with <b>/name</b> in the Claude panel — for example “check that every slab has mesh and DPM”.</p><div class="skl" id="sklL"></div>
+  <label class="fld"><span>Name (one word, no spaces)</span><input id="skN" placeholder="check-slabs"></label><label class="fld"><span>What Claude should do</span><textarea id="skP" rows="3" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--btn);color:var(--ink);font:inherit" placeholder="Check every slab item has mesh and DPM parts and a rate"></textarea></label>
+  <label class="ck"><input type="checkbox" id="skPg"> Also send the current drawing page</label><button class="b" data-x="add">Add skill</button>`,()=>{SET.aiSkills=list;saveSET();cpRender();toast('Skills saved')},'Save');
+ const paint=()=>{$('#sklL').innerHTML=list.length?list.map((s,i)=>`<span class="nm">/${esc(s.name)} <span class="mute" style="font-weight:400">${esc(s.prompt.slice(0,70))}</span></span><button class="b sm" data-x="del" data-i="${i}">Delete</button>`).join(''):'<span class="mute">No skills of your own yet.</span>'};paint();
+ ov.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='del'){list.splice(+x.dataset.i,1);paint()}
+  if(x.dataset.x==='add'){const n=$('#skN').value.trim().toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-|-$/g,''),pr=$('#skP').value.trim();if(!n||!pr)return toast('Give the skill a name and what Claude should do');if(AI_SKILLS.some(s=>s.name===n))return toast('That name is used by a built-in skill');list=list.filter(s=>s.name!==n);list.push({name:n,prompt:pr,page:$('#skPg').checked,desc:pr.slice(0,60)});$('#skN').value='';$('#skP').value='';paint()}})}
+/* cloud provider / gateway */
+function aiGateway(){const c=SET.aiConn||{};const ov=modal(`<h3>Cloud provider or gateway</h3><p>Use Claude through your company’s gateway — for example Amazon Bedrock or Google Vertex AI behind a gateway such as LiteLLM, or another service that speaks the Anthropic Messages API.</p>
+  <label class="fld"><span>Gateway address</span><input id="gwU" value="${esc(c.url||'')}" placeholder="https://ai-gateway.yourcompany.com"></label>
+  <label class="fld"><span>Sign-in</span><select id="gwA"><option value="x-api-key"${c.auth==='x-api-key'||!c.auth?' selected':''}>API key (x-api-key header)</option><option value="bearer"${c.auth==='bearer'?' selected':''}>Token (Authorization: Bearer)</option><option value="none"${c.auth==='none'?' selected':''}>None (the gateway signs in for you)</option></select></label>
+  <label class="fld"><span>Key or token</span><input id="gwK" type="password" autocomplete="off" placeholder="${aiConn().kind==='gateway'&&aiKey()?'Saved — paste a new one to replace it':'paste here'}"></label>
+  <label class="fld"><span>Model name on the gateway (optional)</span><input id="gwM" value="${esc(c.model||'')}" placeholder="for example anthropic.claude-sonnet-5-5 — empty uses the model you pick"></label><div id="gwT" class="mute"></div>`,()=>{
+  const url=$('#gwU').value.trim();if(!/^https:\/\//i.test(url)){$('#gwT').textContent='Enter the gateway address starting with https://';return false}
+  SET.aiConn={kind:'gateway',url,auth:$('#gwA').value,model:$('#gwM').value.trim()};saveSET();const k=$('#gwK').value.trim();
+  (async()=>{if(k)await aiStoreKey(k);cpRender();try{aiRenderAcct()}catch(e){}toast('Checking the gateway…');aiCall([{role:'user',content:'Reply with the single word: connected'}],{max_tokens:10,noTools:true}).then(()=>toast('Connected through the gateway'),e=>toast('Gateway did not answer: '+(e.message||e)))})()},'Connect');
+ if(aiConn().kind==='gateway'){const ft=ov.querySelector('.dlg>.row:last-child');const b=document.createElement('button');b.className='b';b.textContent='Use Anthropic directly';b.onclick=async()=>{SET.aiConn=null;saveSET();await aiForgetKey();ov.remove();cpRender();try{aiRenderAcct()}catch(e){}toast('Switched back to Anthropic — connect your account')};ft.prepend(b)}}
+/* the account window can open straight on email or key */
+{const _acc=aiAccount;aiAccount=function(after,mode){_acc(after);if(mode){const o=document.querySelector('.ov [data-opt="'+mode+'"]');if(o)o.click()}}}
+const _sto25=aiStoreKey;aiStoreKey=async function(k){const r=await _sto25(k);setTimeout(()=>{cpRender();try{aiRenderAcct()}catch(e){}},50);return r};
+const _fgt25=aiForgetKey;aiForgetKey=async function(){await _fgt25();setTimeout(()=>{cpRender();try{aiRenderAcct()}catch(e){}},50)};
+aiRenderAcct=(o=>function(){o();const b=$('#bAiAcct');if(b&&aiReady())b.querySelector('span').innerHTML='Account<br>(connected)'})(aiRenderAcct);
+/* ribbon: Claude button on Home (like Excel) and the Claude AI tab */
+$('#bClaude').onclick=()=>{const p=$('#aiPanel');if(p&&!p.hidden&&document.body.classList.contains('cp'))cpClose();else cpOpen()};
+$('#bClaudeTop').onclick=()=>$('#bClaude').onclick();
+$('#bAi').onclick=()=>cpOpen();
+$('#bAiCheck').onclick=()=>{cpOpen();aiSend('/check-takeoff')};
+$('#bAiParts').onclick=()=>{if(!selItem())return toast('Select an item first');cpOpen();aiSend('/suggest-parts')};
+$('#bAiDraw').onclick=()=>{if(!S.cur)return toast('Open a drawing first');cpOpen();aiSend('/read-drawing')};
+{const o=AI_SYS;AI_SYS=()=>o()+'\n\nFormatting: write short paragraphs and bullet lists; use markdown tables for schedules. When you mention a takeoff item that exists in this job, write its exact name in double square brackets, like [[Floor slab 150]], so the user can click it to see it on the drawing.'}
+const _setPage25=setPage;setPage=function(){const r=_setPage25.apply(this,arguments);if(CP.pageOn)cpAttRender();return r};
+if(SET.cpOpen)setTimeout(cpOpen,400);
+document.querySelectorAll('[data-ic]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svgI(b.dataset.ic))});
+Object.assign(window.__tkd||{},{cpOpen,cpClose,mdRich,aiStream,CP:()=>CP});
 /* ribbon: arrows and mouse wheel when the tools are wider than the window */
 function ribbonArrows(){document.querySelectorAll('.ribbon').forEach(r=>{if(!r.querySelector(':scope>.rba')){const mk=(c,t,d)=>{const b=document.createElement('button');b.className='rba '+c;b.textContent=t;b.title='More tools';b.setAttribute('aria-label','Scroll the toolbar '+(c==='l'?'left':'right'));b.onclick=()=>rbScroll(r,d*Math.max(200,r.clientWidth*.6));return b};r.prepend(mk('l','‹',-1));r.append(mk('r','›',1));
   r.addEventListener('scroll',()=>rbUpd(r),{passive:true});r.addEventListener('wheel',e=>{if(r.scrollWidth>r.clientWidth+2&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){r.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})}rbUpd(r)})}
