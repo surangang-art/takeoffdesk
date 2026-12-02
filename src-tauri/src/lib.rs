@@ -82,6 +82,78 @@ fn read_opened(path: String, state: tauri::State<'_, Opened>) -> Result<tauri::i
         .map_err(|e| e.to_string())
 }
 
+/// The accent colour chosen in System Settings > Appearance (Mac) or
+/// Settings > Personalisation > Colours (Windows), as #RRGGBB.
+#[tauri::command]
+#[allow(unreachable_code)]
+fn system_accent() -> Option<String> {
+    #[cfg(target_os = "macos")]
+    {
+        let code: Option<i32> = std::process::Command::new("defaults")
+            .args(["read", "-g", "AppleAccentColor"])
+            .output()
+            .ok()
+            .filter(|o| o.status.success())
+            .and_then(|o| String::from_utf8_lossy(&o.stdout).trim().parse().ok());
+        let hex = match code {
+            Some(-1) => "#8C8C8C",
+            Some(0) => "#E0383E",
+            Some(1) => "#F7821B",
+            Some(2) => "#E5A800",
+            Some(3) => "#62BA46",
+            Some(5) => "#953D96",
+            Some(6) => "#F74F9E",
+            _ => "#007AFF",
+        };
+        return Some(hex.to_string());
+    }
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::process::CommandExt;
+        let out = std::process::Command::new("reg")
+            .args(["query", r"HKCU\Software\Microsoft\Windows\DWM", "/v", "AccentColor"])
+            .creation_flags(0x0800_0000)
+            .output()
+            .ok()?;
+        let text = String::from_utf8_lossy(&out.stdout).to_string();
+        let v = text.split_whitespace().find(|t| t.starts_with("0x"))?;
+        let n = u32::from_str_radix(v.trim_start_matches("0x"), 16).ok()?;
+        let (r, g, b) = (n & 0xff, (n >> 8) & 0xff, (n >> 16) & 0xff);
+        return Some(format!("#{:02X}{:02X}{:02X}", r, g, b));
+    }
+    None
+}
+
+const KEY_SERVICE: &str = "TakeoffDesk";
+const KEY_ACCOUNT: &str = "anthropic-api-key";
+
+fn key_entry() -> Result<keyring::Entry, String> {
+    keyring::Entry::new(KEY_SERVICE, KEY_ACCOUNT).map_err(|e| e.to_string())
+}
+
+/// The Claude API key from the Mac Keychain / Windows Credential Manager.
+#[tauri::command]
+fn ai_key_get() -> Result<Option<String>, String> {
+    match key_entry()?.get_password() {
+        Ok(k) => Ok(Some(k)),
+        Err(keyring::Error::NoEntry) => Ok(None),
+        Err(e) => Err(e.to_string()),
+    }
+}
+
+#[tauri::command]
+fn ai_key_set(key: String) -> Result<(), String> {
+    key_entry()?.set_password(&key).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn ai_key_delete() -> Result<(), String> {
+    match key_entry()?.delete_credential() {
+        Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
+        Err(e) => Err(e.to_string()),
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let first = openable(std::env::args().skip(1).collect(), None);
@@ -107,7 +179,14 @@ pub fn run() {
             pending: Mutex::new(first),
             allowed: Mutex::new(Vec::new()),
         })
-        .invoke_handler(tauri::generate_handler![opened_files, read_opened])
+        .invoke_handler(tauri::generate_handler![
+            opened_files,
+            read_opened,
+            system_accent,
+            ai_key_get,
+            ai_key_set,
+            ai_key_delete
+        ])
         .build(tauri::generate_context!())
         .expect("error while running TakeoffDesk");
 

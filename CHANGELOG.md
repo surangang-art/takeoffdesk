@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4 — 2026-12-02
+- **New look that matches your computer:** calm light-grey and white, or dark grey in Dark Mode, following your Mac or Windows setting automatically (View › Theme › Auto). Buttons, selections and the active tool use the **accent colour you chose** in System Settings › Appearance (Mac) or Settings › Personalisation › Colours (Windows). On the Mac the sidebars and toolbar are softly see-through, so your wallpaper colour shows through like in Finder. Takeoff colours are not changed. The light green look is still there as **Green** and **Green dark**, with Blue and Gray.
+- **Smooth like macOS:** dialogs grow in gently and fade out when closed, with the background slightly blurred; menus open with a short fade; messages slide up; side panels slide open and closed; tab changes fade; Zoom In, Zoom Out and Fit Page glide instead of jumping. Turning on Reduce motion in your system settings switches the animations off.
+- **App icon in the macOS shape:** the icon now follows Apple's icon grid — the smooth "squircle" shape with the standard margin and soft shadow on the Mac, and the same shape on Windows.
+- **Claude AI: sign in with email or an API key.** Claude AI › Account offers two ways. *Sign in with email* opens the Anthropic sign-in page in your browser and walks you through connecting; *Use an API key* takes a key you already have. The key is now kept in your Mac's Keychain or Windows Credential Manager instead of inside TakeoffDesk (a key saved before moves there automatically).
+
 ## 2.3 — 2026-12-02
 - **Better snapping:** besides line ends, the cursor now snaps to the **midpoint** of a line (triangle marker) and to **where two lines cross** (circle marker). On **scanned PDFs, TIFs and pictures** TakeoffDesk looks at the picture itself and snaps to line ends, corners and crossings. Tools › Snap Options turns each kind on or off.
 - **Arc:** Home › Arc. While drawing an area, cut-out or line, click a point on the curve and then the end of the curve — curved walls and edges come out as a smooth arc.

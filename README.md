@@ -32,6 +32,7 @@ The layout is the familiar estimating-desk arrangement: a ribbon of tools across
 - **Reports:** all items by type and folder, by folder, parts list, takeoff by page and quote summary; your own layouts from the **Report designer** (columns, grouping, sorting, filters, totals); print or export to Excel, CSV or HTML. **Estimating › Columns** picks the columns of the Takeoff Summary and the Excel/CSV export.
 - **Plugins:** small scripts that add buttons, right-click menu items, report columns and drawings on the page, and react to changes, page switches, saves and exports.
 - **Tools:** rotate / flip takeoff, roof pitch calculator, triangulate, batch rename and batch rotate pages, close page, copy page to clipboard.
+- **Appearance:** follows your Mac or Windows light/dark setting and accent colour, with see-through sidebars on the Mac; Green, Green dark, Blue and Gray themes are also available.
 - **Settings:** company, job name, currency, defaults, snapping, mouse wheel and hotkeys.
 - **Output:**
   - Excel (.xlsx) with a Summary sheet and a per-shape Shapes sheet for checking

@@ -354,6 +354,48 @@ body{-webkit-user-select:none;user-select:none}input,textarea,select,[contentedi
 .rbtn.recb.recon{background:linear-gradient(#ffe2a8,#f7b24a 55%,#f39c25);border-color:#d9850b;color:#3b2500}.rbtn.recb.recon svg{filter:drop-shadow(0 0 3px rgba(200,16,46,.6))}
 .itnode .recdot{display:block;width:10px;height:10px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#d0172e 60%,#8a0b1e);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .itnode.recit .nm{font-weight:700}
+/* ---- 2.4 appearance: follows macOS / Windows (light or dark + system accent colour) ---- */
+:root{--sys:#007aff}
+:root[data-ui=mac]{color-scheme:light;--acc:var(--sys);--accd:color-mix(in srgb,var(--sys) 88%,#000);--onacc:#fff;--bg:#ececed;--panel:#f6f6f7;--ink:#1d1d1f;--mute:#6e6e73;--line:#d9d9dd;--btn:#ffffff;--stage:#d6d6da;--okbg:#e3f4e8;--okfg:#18723f;--nobg:#fdeee0;
+ --rb1:#f8f8f9;--rb2:#efeff1;--rbl:#d2d2d7;--cap:#86868b;--tabbg:#e6e6e9;--tree:#fbfbfc;--sel:color-mix(in srgb,var(--sys) 20%,#fff);--accon1:color-mix(in srgb,var(--sys) 16%,#fff);--accon2:color-mix(in srgb,var(--sys) 30%,#fff);--link:color-mix(in srgb,var(--sys) 82%,#000);--hov:rgba(0,0,0,.045)}
+:root[data-ui=macdark]{color-scheme:dark;--acc:color-mix(in srgb,var(--sys) 88%,#fff);--accd:var(--sys);--onacc:#fff;--bg:#1e1e1f;--panel:#262628;--ink:#f2f2f7;--mute:#98989f;--line:#3a3a3d;--btn:#2e2e30;--stage:#141415;--okbg:#14321f;--okfg:#7ee0ae;--nobg:#3a2a14;
+ --rb1:#2c2c2e;--rb2:#252527;--rbl:#3e3e42;--cap:#98989f;--tabbg:#1c1c1e;--tree:#202022;--sel:color-mix(in srgb,var(--sys) 40%,#1e1e1f);--accon1:color-mix(in srgb,var(--sys) 36%,#2c2c2e);--accon2:color-mix(in srgb,var(--sys) 24%,#252527);--link:color-mix(in srgb,var(--sys) 60%,#fff);--hov:rgba(255,255,255,.07)}
+/* glass sidebars and toolbar on the Mac (the desktop colour shows through softly, as in Finder) */
+:root.vib body{background:transparent}
+:root.vib[data-ui=mac]{--panel:rgba(246,246,247,.80);--tree:rgba(251,251,252,.55);--rb1:rgba(248,248,249,.78);--rb2:rgba(239,239,241,.78);--tabbg:rgba(230,230,233,.66);--bg:rgba(236,236,237,.6)}
+:root.vib[data-ui=macdark]{--panel:rgba(38,38,40,.78);--tree:rgba(32,32,34,.5);--rb1:rgba(44,44,46,.74);--rb2:rgba(37,37,39,.74);--tabbg:rgba(28,28,30,.6);--bg:rgba(30,30,31,.55)}
+:root.vib #stage{background:var(--stage)}
+:root.vib .dlg,:root.vib .ctx,:root.vib #appMenu{background:color-mix(in srgb,var(--panel) 100%,var(--btn));-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6)}
+:root[data-ui=mac] .dlg,:root[data-ui=macdark] .dlg{border:1px solid var(--line);border-radius:12px}
+:root[data-ui=mac] .b.pri,:root[data-ui=macdark] .b.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+
+/* ---- smooth motion, macOS style ---- */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.32,1.28,.6,1)}
+@keyframes tdFade{from{opacity:0}to{opacity:1}}
+@keyframes tdOut{from{opacity:1}to{opacity:0}}
+@keyframes tdPop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes tdPopOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(.96) translateY(4px)}}
+@keyframes tdMenu{from{opacity:0;transform:scale(.96) translateY(-4px)}to{opacity:1;transform:none}}
+.ov{animation:tdFade .18s var(--ease);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.ov>*{animation:tdPop .26s var(--spring)}
+.ov-x{position:fixed;inset:0;background:rgba(10,10,12,.45);display:grid;place-items:center;z-index:50;padding:16px;pointer-events:none;animation:tdOut .16s var(--ease) forwards}
+.ov-x>*{animation:tdPopOut .16s var(--ease) forwards}
+.ctx,#appMenu{animation:tdMenu .15s var(--ease);transform-origin:top left}
+.ctx.td-x,#appMenu.td-x{animation:tdOut .12s var(--ease) forwards;pointer-events:none}
+#toast{transition:opacity .2s var(--ease),transform .3s var(--spring);transform:translate(-50%,12px)}#toast.show{transform:translate(-50%,0)}
+main{transition:grid-template-columns .26s var(--ease)}
+.ribbon:not([hidden]){animation:tdFade .16s var(--ease)}
+.rbtn,.b,.tn{transition:background-color .12s var(--ease),border-color .12s var(--ease),transform .1s var(--ease)}
+.rbtn:active,.b:active{transform:scale(.97)}
+body.view-in #stage,body.view-in .view{animation:tdFade .18s var(--ease)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- Claude sign-in choices ---- */
+.aiopt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.aiopt button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--btn);cursor:pointer}
+.aiopt button b{font-size:14px}.aiopt button span{font-size:12.5px;color:var(--mute);line-height:1.35}
+.aiopt button.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.aisteps{margin:6px 0 10px 18px;padding:0;font-size:13px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -455,7 +497,7 @@ body{-webkit-user-select:none;user-select:none}input,textarea,select,[contentedi
 <script>window.UTIF||document.write('<script src="https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js"><\/script>')</script>
 <script>
 {
-const APP_VERSION='2.3.0',APP_BUILD='__BUILD__',REPO='surangang-art/takeoffdesk'; // stamped by scripts/stamp.mjs
+const APP_VERSION='2.4.0',APP_BUILD='__BUILD__',REPO='surangang-art/takeoffdesk'; // stamped by scripts/stamp.mjs
 /* ---------- basics ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2504,7 +2546,7 @@ let noScaleOpen=false;
 function noScaleDialog(){if(noScaleOpen)return;noScaleOpen=true;const pg=S.cur;
  const ov=modal(`<h3>This page has no scale</h3><p>“${esc(pg?pg.name:'')}” needs a scale before you take off, so lengths, areas and quantities come out right.</p><ul class="nsl"><li><b>Scale</b> — pick the drawing scale (for example 1:50, 1:100).</li><li><b>Dimension</b> — click both ends of a line you know the length of, then type its length.</li></ul>`,()=>{openScale()},'Scale…',{dim:()=>{_setTool('calib');toast('Click both ends of a known length on the drawing')}});
  const okB=ov.querySelector('[data-m=ok]');if(okB)okB.insertAdjacentHTML('beforebegin','<button class="b" data-m="dim">Dimension</button>');
- const done=()=>{noScaleOpen=false};new MutationObserver((m,o)=>{if(!document.body.contains(ov)){done();o.disconnect()}}).observe(document.body,{childList:true})}
+ const done=()=>{noScaleOpen=false};ov.addEventListener('tdclose',done);new MutationObserver((m,o)=>{if(!document.body.contains(ov)){done();o.disconnect()}}).observe(document.body,{childList:true})}
 const needScaleFor=t=>SET.needScale!==false&&TK_TOOLS.has(t)&&S.cur&&!S.cur.scale;
 const _setTool=setTool;
 setTool=function(t){if(needScaleFor(t)){_setTool('select');noScaleDialog();return}_setTool(t)};
@@ -2561,7 +2603,7 @@ Object.assign(RIC,{claude:'<circle cx="16" cy="16" r="13" fill="#d97757"/><path 
  aidraw:'<rect x="4" y="5" width="22" height="18" rx="1.5" fill="#fff" stroke="#6b7a90" stroke-width="1.5"/><path d="M8 18l5-6 4 4 3-3 4 5" stroke="#22a862" stroke-width="1.8" fill="none"/><circle cx="24" cy="24" r="6" fill="#d97757"/><path d="M21.5 24h5M24 21.5v5" stroke="#fff" stroke-width="2"/>'});
 document.querySelectorAll('[data-ic]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svgI(b.dataset.ic))});
 const AI_MODELS=[['claude-sonnet-5-5','Claude Sonnet 5.5 — fast and capable (recommended)'],['claude-opus-5-5','Claude Opus 5.5 — most capable, slower, costs more'],['claude-haiku-5-5','Claude Haiku 5.5 — fastest, lowest cost']];
-const aiKey=()=>{try{return localStorage.getItem('tkd:aiKey')||''}catch(e){return ''}};
+let aiKey=()=>{try{return localStorage.getItem('tkd:aiKey')||''}catch(e){return ''}};
 const aiModel=()=>SET.aiModel||AI_MODELS[0][0];
 function aiAccount(after){const has=!!aiKey();
  const ov=modal(`<h3>${has?'Claude account':'Connect your Claude account'}</h3>
@@ -2913,6 +2955,69 @@ const _st19=setTool;setTool=function(t){const r=_st19.apply(this,arguments);cons
 const _rpg19=renderPages;renderPages=function(){const r=_rpg19.apply(this,arguments);recUI();return r};const _rit19=renderItems;renderItems=function(){const r=_rit19.apply(this,arguments);recUI();return r};const _rpr19=renderProps;renderProps=function(){const r=_rpr19.apply(this,arguments);recUI();return r};
 const _rs19=renderStatus;renderStatus=function(){_rs19.apply(this,arguments);const it=recItem();if(it&&SET.statusHints!==false)$('#hint').textContent='● Recording “'+it.name+'” — click on the drawing to add to it · Enter finishes a section · press Record or Esc to stop'};
 document.querySelectorAll('[data-ic]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svgI(b.dataset.ic))});recUI();
+/* ================= 2.4: appearance, motion, Claude sign-in ================= */
+const IS_TAURI=!!(window.__TAURI__&&window.__TAURI__.core);
+const IS_MAC=/Mac/i.test(navigator.platform||navigator.userAgent);
+const tInvoke=(cmd,args)=>window.__TAURI__.core.invoke(cmd,args);
+/* system accent colour (System Settings > Appearance on the Mac, Personalisation > Colours on Windows) */
+async function loadAccent(){if(!IS_TAURI)return;try{const c=await tInvoke('system_accent');if(c&&/^#[0-9a-f]{6}$/i.test(c))document.documentElement.style.setProperty('--sys',c)}catch(e){}}
+loadAccent();addEventListener('focus',loadAccent);
+/* themes: Auto / Light / Dark follow the system look; Green, Green dark, Blue and Gray are kept as choices */
+(function(){const sel=$('#ui');if(!sel)return;sel.innerHTML='<option value="system">Auto (match Mac / Windows)</option><option value="light">Light</option><option value="dark">Dark</option><option value="green">Green</option><option value="greendark">Green dark</option><option value="blue">Blue</option><option value="gray">Gray</option>';
+ let m='system';try{m=localStorage.getItem('tkd:ui')||'system'}catch(e){}if(![...sel.options].some(o=>o.value===m))m='system';sel.value=m;applyUI(m)})();
+applyUI=function(m){S.ui=m;const dark=mqDark&&mqDark.matches;const r=m==='system'?(dark?'macdark':'mac'):m==='light'?'mac':m==='dark'?'macdark':m==='green'?'green':m==='greendark'?'dark':m;
+ const root=document.documentElement;root.dataset.ui=r;root.classList.toggle('vib',IS_TAURI&&IS_MAC&&(r==='mac'||r==='macdark'));try{localStorage.setItem('tkd:ui',m)}catch(e){}draw()};
+$('#ui').onchange=e=>applyUI(e.target.value);applyUI($('#ui').value);
+/* closing animation for dialogs and menus */
+const reduceMotion=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+const _rm24=Element.prototype.remove;
+Element.prototype.remove=function(){const c=this.classList;
+ if(this.isConnected&&!this.__tdx&&c&&(c.contains('ov')||c.contains('ctx')||this.id==='appMenu')&&!reduceMotion()){this.__tdx=true;
+  if(c.contains('ov'))c.replace('ov','ov-x');else c.add('td-x');
+  this.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));try{this.dispatchEvent(new Event('tdclose'))}catch(e){}const el=this;setTimeout(()=>_rm24.call(el),170);return}
+ return _rm24.call(this)};
+/* smooth zoom for the zoom buttons */
+function smoothView(z1,ox1,oy1,ms=200){if(reduceMotion()){V.zoom=z1;V.ox=ox1;V.oy=oy1;afterView();return}const z0=V.zoom,ox0=V.ox,oy0=V.oy,t0=performance.now();
+ const step=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3),z=Math.exp(Math.log(z0)+(Math.log(z1)-Math.log(z0))*e);V.zoom=z;V.ox=ox0+(ox1-ox0)*e;V.oy=oy0+(oy1-oy0)*e;draw();if(k<1)requestAnimationFrame(step);else afterView()};requestAnimationFrame(step)}
+function smoothZoom(f){const W=cv.clientWidth,H=cv.clientHeight,sx=W/2,sy=H/2,z=clamp(V.zoom*f,0.02,80),b=toB(sx,sy),t=S.cur&&pgT(S.cur),q=t?tApply(t,b):b;smoothView(z,sx-q[0]*z,sy-q[1]*z)}
+for(const [id,f] of [['bZin',1.35],['bZout',1/1.35]]){const b=$('#'+id);if(b)b.onclick=()=>{if(S.cur)smoothZoom(f)}}
+function smoothFit(){const pg=S.cur;if(!pg)return;const z0=V.zoom,ox=V.ox,oy=V.oy;fit();const z1=V.zoom,x1=V.ox,y1=V.oy;V.zoom=z0;V.ox=ox;V.oy=oy;smoothView(z1,x1,y1,240)}
+for(const id of ['bFit','bFit2']){const b=$('#'+id);if(b)b.onclick=smoothFit}
+/* tab and view changes fade in */
+document.addEventListener('click',e=>{if(e.target.closest('.tab,[data-tab]')){document.body.classList.remove('view-in');void document.body.offsetWidth;document.body.classList.add('view-in')}});
+
+/* ================= Claude sign-in: email (through the Anthropic Console) or API key; key kept in Keychain / Credential Manager ================= */
+let AIK=null;
+aiKey=function(){if(AIK)return AIK;try{return localStorage.getItem('tkd:aiKey')||(localStorage.getItem('tkd:aiKeyOS')?'(saved in the system key store)':'')}catch(e){return ''}};
+async function aiLoadKey(){if(AIK)return AIK;let ls='';try{ls=localStorage.getItem('tkd:aiKey')||''}catch(e){}
+ if(IS_TAURI){if(ls){try{await tInvoke('ai_key_set',{key:ls});localStorage.removeItem('tkd:aiKey');localStorage.setItem('tkd:aiKeyOS','1');AIK=ls;return AIK}catch(e){AIK=ls;return AIK}}
+  try{if(localStorage.getItem('tkd:aiKeyOS')){const k=await tInvoke('ai_key_get');if(k){AIK=k;return AIK}localStorage.removeItem('tkd:aiKeyOS')}}catch(e){console.warn('key store',e)}return ''}
+ AIK=ls||null;return ls}
+async function aiStoreKey(k){if(IS_TAURI){try{await tInvoke('ai_key_set',{key:k});localStorage.setItem('tkd:aiKeyOS','1');localStorage.removeItem('tkd:aiKey');AIK=k;return 'os'}catch(e){console.warn('key store',e)}}try{localStorage.setItem('tkd:aiKey',k)}catch(e){}AIK=k;return 'local'}
+async function aiForgetKey(){AIK=null;try{localStorage.removeItem('tkd:aiKey');localStorage.removeItem('tkd:aiKeyOS')}catch(e){}if(IS_TAURI){try{await tInvoke('ai_key_delete')}catch(e){}}}
+const _aiCall24=aiCall;aiCall=async function(){await aiLoadKey();if(!AIK)throw new Error('connect your Claude account first (Claude AI › Account)');return _aiCall24.apply(this,arguments)};
+aiAccount=function(after){const has=!!aiKey();let mode=has?'key':'email';
+ const ov=modal(`<h3>${has?'Claude account':'Connect your Claude account'}</h3>
+  <p>The AI assistant runs on Claude, made by Anthropic, and uses <b>your own Anthropic account</b> — use is charged to that account. Choose how to connect:</p>
+  <div class="aiopt"><button type="button" data-opt="email"><b>Sign in with email</b><span>Sign in to Anthropic in your browser with your email, and TakeoffDesk guides you to connect.</span></button><button type="button" data-opt="key"><b>Use an API key</b><span>Already have a key that starts with sk-ant-? Paste it.</span></button></div>
+  <div id="aiEmail"><ol class="aisteps"><li>Click <b>Open Anthropic sign-in</b> — your browser opens the Anthropic Console.</li><li>Sign in with your email (Anthropic emails you a sign-in link). New here? Sign up and add billing.</li><li>On the <b>API keys</b> page click <b>Create key</b>, name it “TakeoffDesk”, and copy it.</li><li>Come back here and paste it below.</li></ol><button type="button" class="b pri" data-x="open">Open Anthropic sign-in</button></div>
+  <label class="fld"><span>API key</span><input id="aiK" type="password" autocomplete="off" spellcheck="false" placeholder="${has?'Saved — paste a new key to replace it':'sk-ant-…'}"></label>
+  <label class="fld"><span>Model</span><select id="aiM">${AI_MODELS.map(([v,l])=>`<option value="${v}"${aiModel()===v?' selected':''}>${l}</option>`).join('')}</select></label>
+  <p class="mute" style="font-size:12.5px">${IS_TAURI?(IS_MAC?'The key is kept in your Mac’s Keychain, not in TakeoffDesk.':'The key is kept in Windows Credential Manager, not in TakeoffDesk.'):'The key is kept only on this computer.'} When you ask something, your question and a summary of this job are sent to Anthropic for the answer. Signing in to Claude with no key at all needs a TakeoffDesk sign-in server, which isn’t set up yet.</p>
+  <div id="aiTest" class="mute"></div>`,()=>{const k=$('#aiK').value.trim();
+  if(k&&!/^sk-ant-/.test(k)){$('#aiTest').textContent='That doesn’t look like an Anthropic API key — it starts with sk-ant-.';return false}
+  if(!k&&!aiKey()){$('#aiTest').textContent=mode==='email'?'Sign in, create a key and paste it here first.':'Paste your API key first.';return false}
+  SET.aiModel=$('#aiM').value;saveSET();
+  (async()=>{if(k)await aiStoreKey(k);try{aiRenderAcct()}catch(e){}toast('Checking the connection to Claude…');
+   aiCall([{role:'user',content:'Reply with the single word: connected'}],{max_tokens:10,noTools:true}).then(()=>{toast('Claude is connected');if(after)after()},e=>toast('Could not connect to Claude: '+(e.message||e)))})()},has?'Save':'Connect');
+ const ft=ov.querySelector('.dlg>.row:last-child');if(has&&ft){const b=document.createElement('button');b.className='b warn';b.textContent='Sign out';b.dataset.x='out';ft.prepend(b)}
+ const show=m=>{mode=m;ov.querySelectorAll('[data-opt]').forEach(b=>b.classList.toggle('on',b.dataset.opt===m));ov.querySelector('#aiEmail').hidden=m!=='email'};show(mode);
+ ov.addEventListener('click',async e=>{const o=e.target.closest('[data-opt]');if(o){show(o.dataset.opt);return}const x=e.target.closest('[data-x]');if(!x)return;
+  if(x.dataset.x==='open'){openLink('https://console.anthropic.com/settings/keys');setTimeout(()=>{const i=ov.querySelector('#aiK');if(i)i.focus()},400)}
+  if(x.dataset.x==='out'){await aiForgetKey();try{aiRenderAcct()}catch(e){}ov.remove();toast('Signed out of Claude')}});
+ addEventListener('focus',function f(){if(!ov.isConnected){removeEventListener('focus',f);return}const i=ov.querySelector('#aiK');if(i&&mode==='email'&&!i.value)i.focus()})};
+const aiAcctBtn=$('#bAiAcct');if(aiAcctBtn)aiAcctBtn.onclick=()=>aiAccount();
+Object.assign(window.__tkd||{},{applyUI,smoothZoom,aiLoadKey,aiStoreKey});
 /* ribbon: arrows and mouse wheel when the tools are wider than the window */
 function ribbonArrows(){document.querySelectorAll('.ribbon').forEach(r=>{if(!r.querySelector(':scope>.rba')){const mk=(c,t,d)=>{const b=document.createElement('button');b.className='rba '+c;b.textContent=t;b.title='More tools';b.setAttribute('aria-label','Scroll the toolbar '+(c==='l'?'left':'right'));b.onclick=()=>rbScroll(r,d*Math.max(200,r.clientWidth*.6));return b};r.prepend(mk('l','‹',-1));r.append(mk('r','›',1));
   r.addEventListener('scroll',()=>rbUpd(r),{passive:true});r.addEventListener('wheel',e=>{if(r.scrollWidth>r.clientWidth+2&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){r.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})}rbUpd(r)})}
