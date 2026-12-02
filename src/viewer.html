@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TakeoffDesk – Page</title>
+<style>
+html,body{margin:0;height:100%;background:#3b3f45;overflow:hidden;font:13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#17191c}
+#bar{position:fixed;top:0;left:0;right:0;height:36px;background:#e9f5ec;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid #b9d8c2;z-index:2}
+#bar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+#st{color:#3f6b4e}
+button{font:inherit;padding:3px 11px;border:1px solid #9cc3a8;background:#fff;border-radius:4px;cursor:pointer}button:hover{background:#d9f0e0}
+#cv{position:absolute;top:37px;left:0;width:100%;height:calc(100% - 37px);cursor:grab;touch-action:none}#cv.drag{cursor:grabbing}
+#msg{position:absolute;top:45%;width:100%;text-align:center;color:#e8e8e8;font-size:15px}
+</style></head>
+<body>
+<div id="bar"><b id="t">TakeoffDesk</b><span id="st"></span><button id="fit" title="Fit page">Fit</button><button id="zi" title="Zoom in">+</button><button id="zo" title="Zoom out">−</button></div>
+<canvas id="cv"></canvas><div id="msg">Waiting for the drawing from TakeoffDesk…</div>
+<script>
+'use strict';
+const id=new URLSearchParams(location.search).get('id')||'';
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');let img=null,z=1,ox=0,oy=0,got=false,first=true;
+function size(){const d=devicePixelRatio||1;cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);paint()}
+function fit(){if(!img)return;const W=cv.clientWidth,H=cv.clientHeight;z=Math.min((W-30)/img.width,(H-30)/img.height);ox=(W-img.width*z)/2;oy=(H-img.height*z)/2;paint()}
+function paint(){const d=devicePixelRatio||1;cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,cv.clientWidth,cv.clientHeight);if(!img)return;cx.imageSmoothingQuality='high';cx.shadowColor='rgba(0,0,0,.35)';cx.shadowBlur=14;cx.fillStyle='#fff';cx.fillRect(ox,oy,img.width*z,img.height*z);cx.shadowBlur=0;cx.drawImage(img,ox,oy,img.width*z,img.height*z)}
+function zoomAt(x,y,f){const nz=Math.min(40,Math.max(.02,z*f));ox=x-(x-ox)*nz/z;oy=y-(y-oy)*nz/z;z=nz;paint()}
+function onMsg(m){if(!m||m.id!==id||m.type!=='img')return;got=true;document.getElementById('t').textContent=m.name||'Page';document.title='TakeoffDesk – '+(m.name||'Page');document.getElementById('st').textContent=m.scale||'';
+ const im=new Image();im.onload=()=>{const keep=img&&!first;img=im;document.getElementById('msg').hidden=true;if(!keep){first=false;fit()}else paint()};im.src=m.url}
+let bc=null;try{bc=new BroadcastChannel('tkd-view');bc.onmessage=e=>onMsg(e.data)}catch(e){}
+const T=window.__TAURI__;try{if(T&&T.event)T.event.listen('tkd-view',e=>onMsg(e.payload))}catch(e){}
+function hello(){const m={type:'hello',id};try{bc&&bc.postMessage(m)}catch(e){}try{T&&T.event&&T.event.emit('tkd-view-hello',m)}catch(e){}}
+hello();const hi=setInterval(()=>{if(got)clearInterval(hi);else hello()},1500);
+addEventListener('beforeunload',()=>{const m={type:'bye',id};try{bc&&bc.postMessage(m)}catch(e){}try{T&&T.event&&T.event.emit('tkd-view-hello',m)}catch(e){}});
+cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*.0015))},{passive:false});
+let drag=null;cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ox,oy};cv.setPointerCapture(e.pointerId);cv.classList.add('drag')});
+cv.addEventListener('pointermove',e=>{if(!drag)return;ox=drag.ox+e.clientX-drag.x;oy=drag.oy+e.clientY-drag.y;paint()});
+cv.addEventListener('pointerup',()=>{drag=null;cv.classList.remove('drag')});
+document.getElementById('fit').onclick=fit;document.getElementById('zi').onclick=()=>zoomAt(cv.clientWidth/2,cv.clientHeight/2,1.25);document.getElementById('zo').onclick=()=>zoomAt(cv.clientWidth/2,cv.clientHeight/2,.8);
+addEventListener('resize',size);size();
+</script>
+</body></html>

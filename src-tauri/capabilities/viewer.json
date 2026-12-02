@@ -1,0 +1,10 @@
+{
+  "identifier": "viewer",
+  "description": "Second page windows (Page > New Window): they only receive the page picture from the main window.",
+  "windows": [
+    "view-*"
+  ],
+  "permissions": [
+    "core:event:default"
+  ]
+}

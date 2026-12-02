@@ -17,18 +17,20 @@ The layout is the familiar estimating-desk arrangement: a ribbon of tools across
 - **PlanSwift files:** open and save `.SwiftJob` jobs without losing PlanSwift data (see below).
 - **Drawings:** PDF (multi-page, vector), TIF/TIFF (multi-page, LZW and CCITT G4, reads the scan DPI), PNG, JPG.
 - **Scale:** metric presets (1:1 to 1:2500), imperial presets (decimal feet or feet-and-inches) (1/16" = 1'-0" to 1" = 100'), or **calibrate** from any known dimension (`6000` mm, `12'6"`). Apply to one page or the whole file.
-- **Takeoff tools:** Area, Rectangle, Linear, Count, Cut-out (deducts from an area), Measure.
-- **Snapping:** endpoint snap on vector PDFs, read from the drawing's line work. The cursor stays on a point instead of jumping between neighbours. Short hatch lines and text outlines are filtered out, and you set the threshold. Optional snap anywhere along a line. Hold Shift to draw straight horizontal or vertical lines.
+- **Takeoff tools:** Area, Rectangle, Linear, Segment, Count, Cut-out (deducts from an area), Single Click (fills a closed room; can close door openings up to a width you set), Measure, and **Arc** for curved walls and edges.
+- **Typical pages and items:** multiply everything on a page (a typical floor used 5 times) or give one item a multiplier.
+- **Snapping:** endpoints, midpoints and crossing lines on vector PDFs, read from the drawing's line work; on scanned PDFs, TIFs and pictures TakeoffDesk finds line ends, corners and crossings in the picture itself. The cursor stays on a point instead of jumping between neighbours. Short hatch lines and text outlines are filtered out, and you set the threshold. Optional snap anywhere along a line. Hold Shift to draw straight horizontal or vertical lines.
 - **Items:** group, colour, depth / height / thickness, waste %, unit rate. Rates can apply to area, perimeter, length, wall area or volume.
 - **Assemblies (parts):** give any item parts such as concrete, mesh, blocks or plaster. Each part's quantity comes from a formula (`Area*Depth*1.05`, `roundup(WallArea*12.5)`), and each part can carry a material rate and a labour rate. Add your own variables to use in formulas.
 - **Templates:** concrete slab, blockwork wall, plaster and paint, floor tiling, roof sheeting and doors are built in. Save any item as your own template.
 - **Slope:** set a roof pitch on area items to get the sloped area.
-- **Markups:** text notes, arrows with callout text, highlights and revision clouds.
+- **Markups:** text notes, arrows with callout text, highlights, freehand highlighter, revision clouds and dimension lines that show the real length.
 - **Editing:** select a shape and drag its corners or the whole shape. Copy, paste, duplicate and delete shapes; undo or redo.
-- **Pages:** rotate pages 90°; summary for all pages or just the current page.
+- **Pages:** rotate pages 90°, level a crooked scan by any angle, flip a page, open a page in a second window; summary for all pages or just the current page.
 - **Themes:** Auto, Light, Dark, Blue and Gray.
 - **Estimating:** an estimate grid by folder with cost each, markup %, price each and price total, edited in place.
-- **Reports:** all items by type and folder, by folder, parts list, takeoff by page and quote summary; print or export to Excel, CSV or HTML.
+- **Reports:** all items by type and folder, by folder, parts list, takeoff by page and quote summary; your own layouts from the **Report designer** (columns, grouping, sorting, filters, totals); print or export to Excel, CSV or HTML. **Estimating › Columns** picks the columns of the Takeoff Summary and the Excel/CSV export.
+- **Plugins:** small scripts that add buttons, right-click menu items, report columns and drawings on the page, and react to changes, page switches, saves and exports.
 - **Tools:** rotate / flip takeoff, roof pitch calculator, triangulate, batch rename and batch rotate pages, close page, copy page to clipboard.
 - **Settings:** company, job name, currency, defaults, snapping, mouse wheel and hotkeys.
 - **Output:**
@@ -64,7 +66,7 @@ TakeoffDesk opens and saves PlanSwift `.SwiftJob` job files, so you can pass a j
 
 - **Open:** Home › Open › *Open SwiftJob*, Tools › PlanSwift › *Open SwiftJob*, or drop a `.SwiftJob` file on the window. It becomes a new TakeoffDesk job with its pages, scales, folders, takeoff items (Area, Linear, Segment, Count), sections, cut-outs, arcs, colours, Qty and Price Each formulas, custom number properties, material parts and notes.
 - **Save:** Home › *SwiftJob* or Tools › PlanSwift › *Save as SwiftJob* writes one `.SwiftJob` file.
-- **Nothing is lost on the way through.** TakeoffDesk keeps the original PlanSwift data and only rewrites what you changed. Opening a PlanSwift job and saving it again without edits gives a byte-for-byte identical file. PlanSwift features TakeoffDesk does not show (legends, overlays, dimensions, phases, divisions, hatch and texture fills and so on) are kept untouched.
+- **Nothing is lost on the way through.** TakeoffDesk keeps the original PlanSwift data and only rewrites what you changed. Opening a PlanSwift job and saving it again without edits gives a byte-for-byte identical file. The page legend position is shared both ways. Other PlanSwift features TakeoffDesk does not show (overlays, dimensions, phases, divisions, hatch and texture fills and so on) are kept untouched.
 - TakeoffDesk-only settings ride along in hidden properties named *TakeoffDesk Data* and *TakeoffDesk Job*; PlanSwift ignores them.
 
 Limits worth knowing:
@@ -161,11 +163,8 @@ app-icon.png              source for all app icons (`npm run icons`)
 
 ## Roadmap
 
-- Raster snapping for scanned TIFs
 - PDF export of marked-up pages, and printing
 - Auto-count of repeated symbols
-- Overlay two drawing revisions to spot changes
-- Arc segments in areas and runs (arcs from PlanSwift files are already read)
 
 ## Licence
 

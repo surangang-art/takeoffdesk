@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.3 — 2026-12-02
+- **Better snapping:** besides line ends, the cursor now snaps to the **midpoint** of a line (triangle marker) and to **where two lines cross** (circle marker). On **scanned PDFs, TIFs and pictures** TakeoffDesk looks at the picture itself and snaps to line ends, corners and crossings. Tools › Snap Options turns each kind on or off.
+- **Arc:** Home › Arc. While drawing an area, cut-out or line, click a point on the curve and then the end of the curve — curved walls and edges come out as a smooth arc.
+- **Typical pages and items:** Page › Typical × multiplies everything on a page (a typical floor used 5 times shows ×5 in the page list). Items have a **Multiplier (typical)** property for the same thing on one item.
+- **Dimension lines:** Home › Dimension Line. Click two points and the real length is written on the drawing. View › Dimensions shows or hides them; they print and export with the page.
+- **Freehand highlighter:** Home › Freehand. Hold the mouse button down and paint over the drawing.
+- **Level and flip a page:** Page › Level Page (click two points along a line that should be level), Level by Angle, Flip Across, Flip Up/Down and Reset View. Only the view changes — takeoff and quantities stay exactly the same, and labels stay upright.
+- **New Window:** Page › New Window opens the page in a second window (handy on a second screen). It updates as you take off.
+- **Estimating columns:** Estimating › Columns chooses and orders the columns of the Takeoff Summary and the Excel/CSV export.
+- **Report designer:** Reports › Report Designer. Pick columns, group by folder, type or page, sort, filter by type or folder and show totals. Save the layout and it appears in the report list next time, with print, Excel and HTML.
+- **Single Click gap:** Tools › Single Click Gap. Enter your widest door or window opening and Single Click closes openings up to that width, so the fill stays in the room.
+- **Legend in .SwiftJob files:** PlanSwift page legends are read and placed in the same spot, moving a legend is saved back, and a legend shown in TakeoffDesk is written as a PlanSwift legend.
+- **Plugins can do more:** `TD.on('change' | 'page' | 'tool' | 'takeoff' | 'save' | 'export' | 'view', fn)`, `TD.addMenu('canvas' | 'item' | 'page' | 'all', label, fn)`, `TD.addColumn(id, label, fn, 'number' | 'money')`, `TD.drawOverlay(fn)`, `TD.addItem`, `TD.addNote`, `TD.items()`, `TD.pages()`, `TD.exportRows()` and `TD.store` for plugin settings.
+
 ## 2.2 — 2026-12-01
 - **Legend on the drawing:** the takeoff legend is now part of the page, like a stamp. Drag it with the Select tool to place it, and it zooms with the drawing and prints and exports with the page. Each area, line and count shows its colour and symbol with the quantity. Double-click it or use View › Adjust Legend to change the title, size and quantities; right-click it to put it back in the corner or hide it.
 - **Uses more of your computer:** Settings › Graphics › Performance (Automatic, Standard, High, Maximum). On stronger computers TakeoffDesk keeps more pages ready in memory, prepares the next pages in the background so switching is instant, renders drawings sharper, and reads PDFs on a separate processor core so the app stays responsive.
