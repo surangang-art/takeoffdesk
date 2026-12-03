@@ -1,6 +1,13 @@
 # Changelog
 
 ## 2.5 — 2026-12-02
+- **Much faster, especially on Windows:**
+  - The drawing and the cursor are now on separate layers, so moving the mouse while taking off no longer redraws the whole drawing.
+  - Panning and zooming move the drawing at once and sharpen it a moment after you stop.
+  - Page pictures kept in memory are about 3 times smaller, and fewer are kept (many Windows PCs were using the heaviest setting), so large CAD PDFs open faster and use far less memory.
+  - Snapping to crossing lines checks only lines near the cursor.
+  - Reading the Windows accent colour and the key store no longer pauses the window.
+  - The blur behind dialogs is now only used on the Mac.
 - **Claude panel, like Claude for Excel:** a **Claude** button on the Home tab (and next to Undo/Redo) opens Claude docked on the right side of the drawing. Drag its edge to resize it or use ⇔ to make it wider.
 - **Connect from the panel:** *Sign in with email*, *Use an API key*, or *Cloud provider or gateway* (Amazon Bedrock, Google Vertex AI or your company's gateway that speaks the Anthropic Messages API).
 - **Skills:** /check-takeoff, /suggest-parts, /read-drawing and /boq-summary. Type **/** in the box to pick one, or click it on the start screen. *Create and manage your own skills* saves your own requests, like /check-slabs.

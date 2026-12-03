@@ -63,7 +63,7 @@ aside{background:var(--panel);overflow:auto;min-height:0}
 .eye svg{width:16px;height:16px}.eye.off{opacity:.35}
 .mute{color:var(--mute)}.pad{padding:4px 6px;margin:0}
 #stage{position:relative;background:var(--stage);overflow:hidden;min-height:0}
-#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}
+#cv,#cvScene{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}#cvScene{pointer-events:none;transform-origin:0 0}
 .banner{position:absolute;left:12px;bottom:12px;max-width:min(560px,calc(100% - 210px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.15);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
 .banner b{font-weight:700}
 .empty-stage{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
@@ -311,7 +311,7 @@ a.rbtn{text-decoration:none}
 #appMenu .am-j{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 8px;border-radius:6px;cursor:pointer;color:var(--link);font:inherit;font-size:14px}
 #appMenu .am-j:hover{background:var(--sel)}#appMenu .am-j.cur{font-weight:700}#appMenu .am-j u{display:inline-block;min-width:14px}
 #ptabs{position:absolute;left:0;right:0;top:0;height:30px;display:none;align-items:flex-end;gap:2px;padding:0 6px;background:var(--rb2);border-bottom:1px solid var(--rbl);z-index:3;overflow-x:auto}
-#stage.tabs #ptabs{display:flex}#stage.tabs #cv{top:30px;height:calc(100% - 30px)}
+#stage.tabs #ptabs{display:flex}#stage.tabs #cv,#stage.tabs #cvScene{top:30px;height:calc(100% - 30px)}
 #ptabs .pt{display:flex;align-items:center;gap:6px;max-width:220px;height:26px;padding:0 6px 0 12px;border:1px solid var(--rbl);border-bottom:0;border-radius:7px 7px 0 0;background:var(--rb1);font-size:12.5px;cursor:pointer;white-space:nowrap}
 #ptabs .pt span{overflow:hidden;text-overflow:ellipsis}#ptabs .pt.on{background:var(--panel);font-weight:700;box-shadow:inset 0 2px 0 var(--acc)}
 #ptabs .pt button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:15px;line-height:1;padding:0 2px}#ptabs .ptn{border:0;background:none;font-size:18px;cursor:pointer;color:var(--mute);padding:0 8px;height:26px}
@@ -376,7 +376,7 @@ body{-webkit-user-select:none;user-select:none}input,textarea,select,[contentedi
 @keyframes tdPop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
 @keyframes tdPopOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(.96) translateY(4px)}}
 @keyframes tdMenu{from{opacity:0;transform:scale(.96) translateY(-4px)}to{opacity:1;transform:none}}
-.ov{animation:tdFade .18s var(--ease);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.ov{animation:tdFade .18s var(--ease)}:root.mac .ov{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .ov>*{animation:tdPop .26s var(--spring)}
 .ov-x{position:fixed;inset:0;background:rgba(10,10,12,.45);display:grid;place-items:center;z-index:50;padding:16px;pointer-events:none;animation:tdOut .16s var(--ease) forwards}
 .ov-x>*{animation:tdPopOut .16s var(--ease) forwards}
@@ -500,7 +500,7 @@ body.cp main{grid-template-columns:var(--lw,300px) minmax(0,1fr) var(--rw,330px)
     <nav class="acc"><button class="on" data-acc="pages"><span data-ic="pages"></span>Pages, Bookmarks</button><button data-acc="summary"><span data-ic="summary"></span>Takeoff Summary</button><button data-acc="notes"><span data-ic="note"></span>Notes</button></nav>
   </aside>
   <section id="stage">
-    <canvas id="cv" tabindex="0" aria-label="Drawing sheet"></canvas>
+    <canvas id="cvScene" aria-hidden="true"></canvas><canvas id="cv" tabindex="0" aria-label="Drawing sheet"></canvas>
     <button class="edgebtn" id="lpExp" title="Show Pages, Bookmarks" aria-label="Show left panel">»</button>
     <div id="banner"></div>
     <div id="emptyStage"></div>
@@ -681,7 +681,8 @@ const V={zoom:1,ox:0,oy:0};
 const vv=()=>({z:V.zoom,ox:V.ox,oy:V.oy,t:S.cur?pgT(S.cur):null});
 const toS=(p,v)=>{const t=v.t;if(t){const x=t[0]*p[0]+t[2]*p[1]+t[4],y=t[1]*p[0]+t[3]*p[1]+t[5];return [x*v.z+v.ox,y*v.z+v.oy]}return [p[0]*v.z+v.ox,p[1]*v.z+v.oy]};
 const toB=(sx,sy)=>{const q=[(sx-V.ox)/V.zoom,(sy-V.oy)/V.zoom],t=S.cur&&S.cur.lvl?pgT(S.cur):null;return t?tInv(t,q):q};
-let pend=false;const draw=()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;paint()})};
+let pend=false;let SCN=null,NO_DIRTY=0;
+const draw=()=>{if(!NO_DIRTY&&SCN)SCN.dirty=true;if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;paint()})};
 new ResizeObserver(()=>{draw();scheduleHi()}).observe(cv);
 function fit(){const pg=S.cur;if(!pg)return;const W=cv.clientWidth,H=cv.clientHeight;const z=Math.min((W-40)/pg.w,(H-40)/pg.h);V.zoom=z>0?z:1;V.ox=(W-pg.w*V.zoom)/2;V.oy=(H-pg.h*V.zoom)/2;afterView()}
 function zoomAt(sx,sy,f){const z=clamp(V.zoom*f,0.02,80);const b0=toB(sx,sy),t0=S.cur&&pgT(S.cur),b=t0?tApply(t0,b0):b0;V.zoom=z;V.ox=sx-b[0]*z;V.oy=sy-b[1]*z;afterView()}
@@ -792,9 +793,9 @@ function addDemo(){
 function clearSample(){if(!S.sample)return;S.pages=S.pages.filter(p=>p.kind!=='demo');S.items=S.items.filter(i=>!i.shapes.some(s=>s.pg==='demo:1'));S.notes=S.notes.filter(n=>n.pg!=='demo:1');S.sample=false;S.sel=null;S.selShape=null;UNDO.length=0;REDO.length=0;if(S.cur&&S.cur.kind==='demo')S.cur=null;banner('');}
 
 /* ---------- painting ---------- */
-function paint(){
+function paintScene(ctx,out){
  const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
- if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ if(out.width!==Math.round(W*dpr)||out.height!==Math.round(H*dpr)){out.width=Math.round(W*dpr);out.height=Math.round(H*dpr)}
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
  const pg=S.cur;if(!pg)return;const v=vv();
  ctx.save();ctx.translate(V.ox,V.oy);ctx.scale(V.zoom,V.zoom);if(v.t)ctx.transform(v.t[0],v.t[1],v.t[2],v.t[3],v.t[4],v.t[5]);
@@ -806,8 +807,21 @@ function paint(){
   const iw=pg.w/(pg.dpi||72),ih=pg.h/(pg.dpi||72),size=pg.kind==='img'&&!pg.dpi?pg.w+' × '+pg.h+' px':S.units==='metric'?fmt(iw*25.4,0)+' × '+fmt(ih*25.4,0)+' mm':fmt(iw,2)+' × '+fmt(ih,2)+' in';
   if(a[1]>20){ctx.textBaseline='bottom';ctx.textAlign='left';ctx.fillText(pg.scale?'Scaled '+(pg.slabel||''):'Not scaled',Math.max(6,a[0]),a[1]-5);ctx.textAlign='center';ctx.fillText(size,(a[0]+b[0])/2,a[1]-5)}
   if(b[1]<H-20){const it=selItem();ctx.textBaseline='top';ctx.textAlign='center';ctx.fillText('Measurement type: '+(it?it.name:'<not assigned>'),(a[0]+b[0])/2,b[1]+6)}}
- drawItems(ctx,pg,v,false);drawNotes(ctx,pg,v,false);drawLegend(ctx,pg,v);drawPreview(ctx,v);drawCursor(ctx,v,W,H);
+ drawItems(ctx,pg,v,false);drawNotes(ctx,pg,v,false);drawLegend(ctx,pg,v);
 }
+/* Fast drawing: the drawing (page, takeoff, notes, legend) is kept as a ready picture and only redrawn when something
+   in it changes. Mouse moves only redraw the cursor layer. Panning and zooming slide or scale the picture at once and
+   sharpen it a moment after you stop. */
+function paint(){const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ if(!SCN){const c=document.getElementById('cvScene');SCN={c,x:c.getContext('2d'),dirty:true,key:'',z:0,ox:0,oy:0,t:0,moved:false}}
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+ const pg=S.cur;if(!pg||!W||!H){SCN.dirty=true;if(!pg){SCN.x.setTransform(1,0,0,1,0,0);SCN.x.clearRect(0,0,SCN.c.width,SCN.c.height)}return}const v=vv();
+ const key=[pg.id,W,H,dpr,v.t?v.t.join(','):'',SET.invert?1:0,document.documentElement.dataset.ui||''].join('|'),same=SCN.z===V.zoom&&SCN.ox===V.ox&&SCN.oy===V.oy;
+ if(SCN.dirty||SCN.key!==key||SET.fastView===false){paintScene(SCN.x,SCN.c);SCN.dirty=false;SCN.key=key;SCN.z=V.zoom;SCN.ox=V.ox;SCN.oy=V.oy;clearTimeout(SCN.t);if(SCN.moved){SCN.c.style.transform='';SCN.moved=false}}
+ else if(!same){const k=V.zoom/SCN.z;SCN.c.style.transform=`translate(${V.ox-SCN.ox*k}px,${V.oy-SCN.oy*k}px) scale(${k})`;SCN.moved=true;clearTimeout(SCN.t);SCN.t=setTimeout(()=>{SCN.dirty=true;draw()},150)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);drawPreview(ctx,v);drawCursor(ctx,v,W,H)}
+const drawLite=()=>{NO_DIRTY++;try{draw()}finally{NO_DIRTY--}};
 function drawSheet(c,pg){
  c.imageSmoothingEnabled=SET.smooth!=='off';c.imageSmoothingQuality=SET.smooth==='low'?'low':'high';
  if(pg.kind==='pdf'){const low=lowCache.get(pg.id);if(low)c.drawImage(low.c,0,0,pg.w,pg.h);else{c.fillStyle='#888';c.font='600 16px Archivo,sans-serif';c.textAlign='center';c.fillText('Rendering page…',pg.w/2,pg.h/2)}if(hi&&hi.pid===pg.id)c.drawImage(hi.c,hi.x0,hi.y0,hi.w,hi.h)}
@@ -914,7 +928,7 @@ cv.addEventListener('pointermove',e=>{
    if(!drag.moved){if(Math.hypot(dx,dy)*V.zoom<4){draw();return}commit();drag.moved=true}
    const tgt=drag.note?drag.note.pts:getSelShape()?.sh.pts;if(tgt)drag.orig.forEach((q,i)=>{tgt[i]=[q[0]+dx,q[1]+dy]})}
   else{const sh=getSelShape();if(sh){if(!drag.moved){commit();drag.moved=true}sh.sh.pts[drag.vi]=M.eff.slice()}}}
- draw();
+ if(drag)draw();else drawLite();
 });
 cv.addEventListener('pointerup',e=>{if(pan){pan=null;setCursor();return}if(drag){const moved=drag.moved;drag=null;if(moved)changed()}});
 cv.addEventListener('dblclick',e=>{if(['area','cut','linear','measure'].includes(S.tool))finish();else if(S.tool==='select'&&S.selNote){const n=S.notes.find(x=>x.id===S.selNote);if(n&&(n.type==='text'||n.type==='arrow'))openNoteText(n.text,txt=>{commit();n.text=txt;changed()},n.type==='arrow','Save')}});
@@ -2640,10 +2654,10 @@ function adjustLegend(){const pg=S.cur;if(!pg)return toast('Open a drawing first
 /* ================= performance: use more of the computer's memory and processor ================= */
 const HW={cores:navigator.hardwareConcurrency||4,mem:navigator.deviceMemory||0};
 function PERF(){let lv=SET.perf||'auto';if(lv==='auto'){const m=HW.mem||(HW.cores>=10?16:HW.cores>=6?8:4);lv=m>=16||HW.cores>=10?'max':m>=8||HW.cores>=6?'high':'standard'}
- return {lv,cache:{standard:4,high:10,max:20}[lv],low:{standard:4200,high:6000,max:8000}[lv],hi:{standard:24e6,high:48e6,max:80e6}[lv],sclick:{standard:4200,high:5200,max:6500}[lv],pre:lv!=='standard'}}
+ return {lv,cache:{standard:3,high:6,max:10}[lv],low:{standard:3000,high:3600,max:4400}[lv],hi:{standard:16e6,high:24e6,max:36e6}[lv],sclick:{standard:4200,high:5200,max:6500}[lv],pre:lv!=='standard'}}
 function hwText(){const p=PERF();return `This computer: ${HW.cores} processor cores${HW.mem?', '+(HW.mem>=8?'8 GB or more':HW.mem+' GB')+' memory':''}. Using the “${{standard:'Standard',high:'High',max:'Maximum'}[p.lv]}” level: keeps ${p.cache} pages ready in memory${p.pre?', prepares the next pages in the background':''}, and renders drawings ${p.lv==='max'?'at the highest':p.lv==='high'?'at higher':'at normal'} sharpness.`}
 // prepare neighbouring pages in the background so switching is instant
-{const _sp2=setPage;setPage=function(pg){_sp2(pg);if(!pg||!PERF().pre)return;const i=S.pages.indexOf(pg),near=[S.pages[i+1],S.pages[i-1],S.pages[i+2]].filter(Boolean);
+{const _sp2=setPage;setPage=function(pg){_sp2(pg);if(!pg||!PERF().pre)return;const i=S.pages.indexOf(pg),near=[S.pages[i+1]].filter(Boolean);
  const idle=window.requestIdleCallback||(f=>setTimeout(f,400));idle(async()=>{for(const p of near){if(S.cur!==pg)return;try{await ensureLow(p)}catch(e){}}})}}
 
 /* ================= Claude AI assistant (needs the user's own Anthropic account) ================= */
@@ -2740,7 +2754,7 @@ Object.assign(RIC,{
 /* ================= 2.3: snapping upgrade (midpoints, intersections, scanned drawings) ================= */
 const segX=(a,b,c,d)=>{const r=[b[0]-a[0],b[1]-a[1]],s2=[d[0]-c[0],d[1]-c[1]],den=r[0]*s2[1]-r[1]*s2[0];if(Math.abs(den)<1e-9)return null;const t=((c[0]-a[0])*s2[1]-(c[1]-a[1])*s2[0])/den,u2=((c[0]-a[0])*r[1]-(c[1]-a[1])*r[0])/den;if(t<-1e-6||t>1+1e-6||u2<-1e-6||u2>1+1e-6)return null;return [a[0]+t*r[0],a[1]+t*r[1]]};
 function snapExtras(b,segIdx,g,r,best){
- if(best&&best.kind==='end')return best;const L=[...segIdx].slice(0,140).map(i=>g.segs[i]);
+ if(best&&best.kind==='end')return best;const L=[];for(const i of segIdx){const sg=g.segs[i];if(dist(proj(b,sg[0],sg[1]),b)<=r*1.2){L.push(sg);if(L.length>=40)break}}
  if(SET.snapInt!==false){let bd=r;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const X=segX(L[i][0],L[i][1],L[j][0],L[j][1]);if(!X)continue;const d=dist(X,b);if(d<bd){bd=d;best={p:X,kind:'int'}}}if(best&&best.kind==='int')return best}
  if(SET.snapMid!==false){let bd=r*.9;for(const s2 of L){const m=[(s2[0][0]+s2[1][0])/2,(s2[0][1]+s2[1][1])/2];if(dist(s2[0],s2[1])<r*2)continue;const d=dist(m,b);if(d<bd){bd=d;best={p:m,kind:'mid'}}}}
  return best}
@@ -3008,11 +3022,11 @@ const _rs19=renderStatus;renderStatus=function(){_rs19.apply(this,arguments);con
 document.querySelectorAll('[data-ic]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svgI(b.dataset.ic))});recUI();
 /* ================= 2.4: appearance, motion, Claude sign-in ================= */
 const IS_TAURI=!!(window.__TAURI__&&window.__TAURI__.core);
-const IS_MAC=/Mac/i.test(navigator.platform||navigator.userAgent);
+const IS_MAC=/Mac/i.test(navigator.platform||navigator.userAgent);document.documentElement.classList.toggle('mac',IS_MAC);
 const tInvoke=(cmd,args)=>window.__TAURI__.core.invoke(cmd,args);
 /* system accent colour (System Settings > Appearance on the Mac, Personalisation > Colours on Windows) */
 async function loadAccent(){if(!IS_TAURI)return;try{const c=await tInvoke('system_accent');if(c&&/^#[0-9a-f]{6}$/i.test(c))document.documentElement.style.setProperty('--sys',c)}catch(e){}}
-loadAccent();addEventListener('focus',loadAccent);
+let accentAt=0;loadAccent();accentAt=Date.now();addEventListener('focus',()=>{if(Date.now()-accentAt>30000){accentAt=Date.now();loadAccent()}});
 /* themes: Auto / Light / Dark follow the system look; Green, Green dark, Blue and Gray are kept as choices */
 (function(){const sel=$('#ui');if(!sel)return;sel.innerHTML='<option value="system">Auto (match Mac / Windows)</option><option value="light">Light</option><option value="dark">Dark</option><option value="green">Green</option><option value="greendark">Green dark</option><option value="blue">Blue</option><option value="gray">Gray</option>';
  let m='system';try{m=localStorage.getItem('tkd:ui')||'system'}catch(e){}if(![...sel.options].some(o=>o.value===m))m='system';sel.value=m;applyUI(m)})();
@@ -3035,7 +3049,7 @@ for(const [id,f] of [['bZin',1.35],['bZout',1/1.35]]){const b=$('#'+id);if(b)b.o
 function smoothFit(){const pg=S.cur;if(!pg)return;const z0=V.zoom,ox=V.ox,oy=V.oy;fit();const z1=V.zoom,x1=V.ox,y1=V.oy;V.zoom=z0;V.ox=ox;V.oy=oy;smoothView(z1,x1,y1,240)}
 for(const id of ['bFit','bFit2']){const b=$('#'+id);if(b)b.onclick=smoothFit}
 /* tab and view changes fade in */
-document.addEventListener('click',e=>{if(e.target.closest('.tab,[data-tab]')){document.body.classList.remove('view-in');void document.body.offsetWidth;document.body.classList.add('view-in')}});
+
 
 /* ================= Claude sign-in: email (through the Anthropic Console) or API key; key kept in Keychain / Credential Manager ================= */
 let AIK=null;
@@ -3275,6 +3289,7 @@ const _setPage25=setPage;setPage=function(){const r=_setPage25.apply(this,argume
 if(SET.cpOpen)setTimeout(cpOpen,400);
 document.querySelectorAll('[data-ic]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svgI(b.dataset.ic))});
 Object.assign(window.__tkd||{},{cpOpen,cpClose,mdRich,aiStream,CP:()=>CP});
+{const _av=afterView;afterView=function(){NO_DIRTY++;try{return _av.apply(this,arguments)}finally{NO_DIRTY--}}}
 /* ribbon: arrows and mouse wheel when the tools are wider than the window */
 function ribbonArrows(){document.querySelectorAll('.ribbon').forEach(r=>{if(!r.querySelector(':scope>.rba')){const mk=(c,t,d)=>{const b=document.createElement('button');b.className='rba '+c;b.textContent=t;b.title='More tools';b.setAttribute('aria-label','Scroll the toolbar '+(c==='l'?'left':'right'));b.onclick=()=>rbScroll(r,d*Math.max(200,r.clientWidth*.6));return b};r.prepend(mk('l','‹',-1));r.append(mk('r','›',1));
   r.addEventListener('scroll',()=>rbUpd(r),{passive:true});r.addEventListener('wheel',e=>{if(r.scrollWidth>r.clientWidth+2&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){r.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})}rbUpd(r)})}

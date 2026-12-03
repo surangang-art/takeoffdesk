@@ -84,7 +84,7 @@ fn read_opened(path: String, state: tauri::State<'_, Opened>) -> Result<tauri::i
 
 /// The accent colour chosen in System Settings > Appearance (Mac) or
 /// Settings > Personalisation > Colours (Windows), as #RRGGBB.
-#[tauri::command]
+#[tauri::command(async)]
 #[allow(unreachable_code)]
 fn system_accent() -> Option<String> {
     #[cfg(target_os = "macos")]
@@ -132,7 +132,7 @@ fn key_entry() -> Result<keyring::Entry, String> {
 }
 
 /// The Claude API key from the Mac Keychain / Windows Credential Manager.
-#[tauri::command]
+#[tauri::command(async)]
 fn ai_key_get() -> Result<Option<String>, String> {
     match key_entry()?.get_password() {
         Ok(k) => Ok(Some(k)),
@@ -141,12 +141,12 @@ fn ai_key_get() -> Result<Option<String>, String> {
     }
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 fn ai_key_set(key: String) -> Result<(), String> {
     key_entry()?.set_password(&key).map_err(|e| e.to_string())
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 fn ai_key_delete() -> Result<(), String> {
     match key_entry()?.delete_credential() {
         Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
