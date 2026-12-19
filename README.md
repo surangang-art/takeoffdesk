@@ -19,6 +19,7 @@ The layout is the familiar estimating-desk arrangement: a ribbon of tools across
 - **Scale:** metric presets (1:1 to 1:2500), imperial presets (decimal feet or feet-and-inches) (1/16" = 1'-0" to 1" = 100'), or **calibrate** from any known dimension (`6000` mm, `12'6"`). Apply to one page or the whole file.
 - **Takeoff tools:** Area, Rectangle, Linear, Segment, Count, Cut-out (deducts from an area), Single Click (fills a closed room; can close door openings up to a width you set), Measure, and **Arc** for curved walls and edges.
 - **Typical pages and items:** multiply everything on a page (a typical floor used 5 times) or give one item a multiplier.
+- **Recording options (like PlanSwift):** Snap, Ortho (90° or 45°), Freehand tracing, Verify Points (type the exact length and angle after each click), Point-to-Point or Box mode remembered for each tool, and a Magnifier loupe.
 - **Snapping:** endpoints, midpoints and crossing lines on vector PDFs, read from the drawing's line work; on scanned PDFs, TIFs and pictures TakeoffDesk finds line ends, corners and crossings in the picture itself. The cursor stays on a point instead of jumping between neighbours. Short hatch lines and text outlines are filtered out, and you set the threshold. Optional snap anywhere along a line. Hold Shift to draw straight horizontal or vertical lines.
 - **Items:** group, colour, depth / height / thickness, waste %, unit rate. Rates can apply to area, perimeter, length, wall area or volume.
 - **Assemblies (parts):** give any item parts such as concrete, mesh, blocks or plaster. Each part's quantity comes from a formula (`Area*Depth*1.05`, `roundup(WallArea*12.5)`), and each part can carry a material rate and a labour rate. Add your own variables to use in formulas.
@@ -26,6 +27,10 @@ The layout is the familiar estimating-desk arrangement: a ribbon of tools across
 - **Slope:** set a roof pitch on area items to get the sloped area.
 - **Markups:** text notes, arrows with callout text, highlights, freehand highlighter, revision clouds and dimension lines that show the real length.
 - **Editing:** select a shape and drag its corners or the whole shape. Copy, paste, duplicate and delete shapes; undo or redo.
+- **Pages and navigation:** discipline folders for pages (drag to reorder or move), bookmarks of saved views, Page Info (size, DPI, horizontal and vertical scale), quick search over commands, items, pages, bookmarks, templates and the drawing's own text.
+- **Scale:** separate horizontal and vertical scale for stretched or photocopied drawings, and a Scale Check button.
+- **Takeoff editing:** subtract one shape from an area, turn shapes into cut-outs, convert items (Area ↔ Linear, Linear ↔ Segment), move shapes to another item, count symbols (circle, square, triangle, star, arrow…) that you can rotate, Alt+drag to move, Ctrl/⌘+arrow to array-copy.
+- **Print** a page fitted to the paper or at exact scale.
 - **Pages:** rotate pages 90°, level a crooked scan by any angle, flip a page, open a page in a second window; summary for all pages or just the current page.
 - **Themes:** Auto, Light, Dark, Blue and Gray.
 - **Estimating:** an estimate grid by folder with cost each, markup %, price each and price total, edited in place.
@@ -102,23 +107,26 @@ The installers are **not code-signed** yet, so the first launch needs one extra 
 
 ## Keyboard
 
+TakeoffDesk uses **PlanSwift keys** by default. Every key can be changed in **Settings › Keyboard Hotkeys**, which can also switch back to the TakeoffDesk classic keys (version 2.6 and earlier).
+
 | Key | Action | Key | Action |
 |---|---|---|---|
-| V | Select / edit | S | Snap on/off |
-| O | Ortho on/off | G | Snap onto lines |
-| H or Space-drag | Pan | N | New section (PlanSwift): finish this section and start another for the same item, or continue the selected item |
-| A | Area | F | Fit page |
-| R | Rectangle area | + / − | Zoom |
-| L | Linear | Enter / double-click / right-click | Finish shape |
-| C | Count | Backspace | Remove last point / delete shape |
-| X | Cut-out | Esc | Cancel |
-| M | Measure | Ctrl/⌘+Z, Ctrl/⌘+Shift+Z | Undo / redo |
-| K | Calibrate scale | Ctrl/⌘+S | Save project |
-| T | Text note | W | Arrow / callout |
-| B | Highlight | U | Revision cloud |
-| Ctrl/⌘+C, V, D | Copy, paste, duplicate | PageUp / PageDown | Previous / next page |
-| C while drawing | Close the area or line | A while drawing | Next click is an arc point |
-| 1 / 2 / 3 / 4 | New Area / Linear / Segment / Count | | |
+| 1 / 2 / 3 / 4 | New Area / Linear / Segment / Count | R | Digitizer Record on/off |
+| N | New section / continue the selected item | O | Rotate count symbol 90° |
+| A while drawing | Next click is an arc point | C while drawing | Close the area or line |
+| F3 | Snap on/off | F8 | Ortho on/off (90°, or 45° from the Ortho right-click menu) |
+| F6 | Verify Points (type exact length and angle) | M | Magnifier |
+| F7 | Fit page | F10 | Zoom box |
+| F12 | Drawing ↔ Estimating grid | Space (tap) | Quick search |
+| E / D / S / F | Pan up / down / left / right | Space-drag, right-drag, middle-drag | Pan |
+| = | Text note | B | Bookmark this view |
+| PageUp / PageDown | Previous / next page | Backspace | Remove last point / delete shape |
+| Alt + drag | Move the selected shape | Ctrl/⌘ + arrows | Array-copy the selected shape |
+| Enter / double-click / right-click | Finish shape | Esc | Cancel / stop recording |
+| V / H | Select / Pan tool | L, C, X, K, W, U, Q | Linear, Count, Cut-out, Calibrate, Arrow, Cloud, Measure |
+| Ctrl/⌘+Z, Ctrl/⌘+Shift+Z | Undo / redo | Ctrl/⌘+C, V, D, S, O | Copy, paste, duplicate, save, open |
+
+On a Mac keyboard, press **fn** with the F-keys (or turn on "Use F1, F2, etc. keys as standard function keys" in System Settings › Keyboard).
 
 ## Build it yourself
 

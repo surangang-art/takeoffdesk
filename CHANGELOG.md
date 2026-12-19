@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.7 — 2026-12-20
+Works like PlanSwift when drawing.
+- **PlanSwift keys by default:** 1–4 new Area/Linear/Segment/Count, R Record, N New Section, A arc and C close while drawing, O rotate count symbol, F3 Snap, F6 Verify Points, F8 Ortho, F7 Fit, F10 Zoom box, F12 drawing ↔ Estimating, M Magnifier, E/D/S/F pan, = note, B bookmark, Space quick search, Page Up/Down, Alt+drag move, Ctrl/⌘+arrows array copy, right-drag pan.
+- **Every key can be changed** in Settings › Keyboard Hotkeys. The TakeoffDesk classic keys are still there as a second layout. Ribbon tooltips show the keys of the active layout.
+- **Recording options strip** in the status bar: Snap, Ortho, On line, **Freehand** (hold the mouse button and trace), **Verify Points** (type the exact length and angle after each click), **Point / Box** mode remembered for each tool, and a **Magnifier** loupe.
+- **Ortho at 45°:** right-click the Ortho button.
+- **Separate horizontal and vertical scale** for stretched or photocopied drawings, with *Calibrate vertical* and a **Scale Check** button. PlanSwift jobs with different X and Y scales now open with both.
+- **Subtract from area:** right-click a shape to deduct it from the selected area; turn shapes into cut-outs and back.
+- **Convert** items between Area and Linear (perimeter) and between Linear and Segment.
+- **Move shapes to another item** (PlanSwift's Reassign).
+- **Count symbols:** dot, circle, square, triangle, diamond, crosses, star or arrow, with size — and rotate them 90° with O.
+- **Bookmarks** of saved views, shown under each page.
+- **Page folders** (01 - Architectural, 02 - Structural…) in Pages, Bookmarks; drag pages to reorder them or move them into a folder.
+- **Page Info:** size on paper, DPI, horizontal and vertical scale, rotation, items.
+- **Quick search** (tap Space): commands, items, pages, bookmarks, templates and text printed on PDF drawings — it zooms to and highlights the text.
+- **Print at exact scale** (actual size) or fitted to the paper.
+
 ## 2.6 — 2026-12-19
 - **Use your Claude subscription (no API key):** a new **Use my Claude subscription** button in the Claude panel sets up TakeoffDesk as an extension for Anthropic's **Claude Desktop** app (and **Claude Code**). Claude then works with your Claude plan on the job open in TakeoffDesk:
   - reads the job, items, quantities, parts and prices, and writes a bill of quantities
