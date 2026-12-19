@@ -548,7 +548,7 @@ body.cp main{grid-template-columns:var(--lw,300px) minmax(0,1fr) var(--rw,330px)
 <script>window.UTIF||document.write('<script src="https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js"><\/script>')</script>
 <script>
 {
-const APP_VERSION='2.5.0',APP_BUILD='__BUILD__',REPO='surangang-art/takeoffdesk'; // stamped by scripts/stamp.mjs
+const APP_VERSION='2.6.0',APP_BUILD='__BUILD__',REPO='surangang-art/takeoffdesk'; // stamped by scripts/stamp.mjs
 /* ---------- basics ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3290,6 +3290,66 @@ if(SET.cpOpen)setTimeout(cpOpen,400);
 document.querySelectorAll('[data-ic]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svgI(b.dataset.ic))});
 Object.assign(window.__tkd||{},{cpOpen,cpClose,mdRich,aiStream,CP:()=>CP});
 {const _av=afterView;afterView=function(){NO_DIRTY++;try{return _av.apply(this,arguments)}finally{NO_DIRTY--}}}
+/* ================= 2.6: TakeoffDesk plugin for Claude Desktop / Claude Code (use a Claude subscription) ================= */
+const CB={last:0,calls:0,log:[]};
+function cbFindPage(p){if(p==null||p==='')return S.cur;const t=String(p).trim(),n=parseInt(t,10);if(/^\d+$/.test(t)&&S.pages[n-1])return S.pages[n-1];return S.pages.find(x=>x.id===t)||S.pages.find(x=>x.name.toLowerCase()===t.toLowerCase())||S.pages.find(x=>x.name.toLowerCase().includes(t.toLowerCase()))||null}
+const cbTable=(head,rows)=>'| '+head.join(' | ')+' |\n|'+head.map(()=>'---').join('|')+'|\n'+rows.map(r=>'| '+r.map(c=>String(c==null?'':c).replace(/\|/g,'/')).join(' | ')+' |').join('\n');
+async function bridgeTool(name,a){a=a||{};
+ switch(name){
+  case 'ping':return {text:'TakeoffDesk '+APP_VERSION+' is open'+(S.name?' with job “'+S.name+'”':'')+'.'};
+  case 'get_job':{const mult=S.pages.filter(p=>num(p.mult)>1).map(p=>p.name+' ×'+num(p.mult));return {text:(S.sample?'(This is the built-in sample plan, not a real job.)\n':'')+aiContext()+(mult.length?'\nTypical page multipliers: '+mult.join(', '):'')}}
+  case 'list_items':{const r=exportRows();let rows=r.rows;const hi=k=>r.head.findIndex(h=>new RegExp(k,'i').test(h));const fi=hi('^(folder|group)'),ti=hi('^type');
+   if(a.folder&&fi>=0)rows=rows.filter(x=>String(x[fi]).toLowerCase()===String(a.folder).toLowerCase());if(a.type&&ti>=0)rows=rows.filter(x=>String(x[ti]).toLowerCase().startsWith(String(a.type).toLowerCase()));
+   let t='Takeoff items:\n'+cbTable(r.head,rows);if(r.parts&&r.parts.length>1)t+='\n\nParts (materials and labour):\n'+cbTable(r.parts[0],r.parts.slice(1));return {text:t}}
+  case 'view_page':{const pg=cbFindPage(a.page);if(!pg)return {error:S.pages.length?'No page “'+a.page+'”. Pages: '+S.pages.map((p,i)=>(i+1)+'. '+p.name).join(', '):'No drawing is open in TakeoffDesk.'};
+   const c=await pageCanvas(pg),max=clamp(num(a.max_size)||1568,600,2000),k=Math.min(1,max/Math.max(c.width,c.height));let o=c;if(k<1){o=document.createElement('canvas');o.width=Math.round(c.width*k);o.height=Math.round(c.height*k);const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.drawImage(c,0,0,o.width,o.height)}
+   return {text:`Page “${pg.name}” (${pg.scale?'scale '+(pg.slabel||'set'):'not scaled'}), picture ${o.width}×${o.height} px, takeoff drawn in colour.`,image:o.toDataURL('image/jpeg',.88).split(',')[1],mime:'image/jpeg'}}
+  case 'create_item':case 'add_parts':case 'set_item_values':{const msg=aiApply({name,input:a});cbNote(msg);return {text:msg+' The user can press Undo in TakeoffDesk.'}}
+  case 'add_note':{const pg=cbFindPage(a.page);if(!pg)return {error:'No drawing is open in TakeoffDesk.'};const t=String(a.text||'').trim();if(!t)return {error:'The note text is empty.'};commit();
+   const x=clamp(a.x==null?0.06:num(a.x),0,1)*pg.w,y=clamp(a.y==null?0.08:num(a.y),0,1)*pg.h;S.notes.push({id:'n'+(S.nid++),pg:pg.id,type:'text',pts:[[x,y]],text:t,size:14,color:'#c81e1e'});changed();renderAll();cbNote('Note added on '+pg.name);return {text:'Note added on page “'+pg.name+'”.'}}
+  case 'show_item':{const it=S.items.find(i=>i.name.toLowerCase()===String(a.item||'').toLowerCase());if(!it)return {error:'No item named “'+a.item+'”. Items: '+S.items.map(i=>i.name).join(', ')};gotoItem(it.name);return {text:'Showing “'+it.name+'” in TakeoffDesk.'}}
+  case 'get_boq':{const r=exportRows();return {text:cbTable(r.head,r.rows)}}
+  default:return {error:'Unknown tool: '+name}}}
+function cbNote(msg){toast('Claude: '+msg);CB.log.unshift({t:Date.now(),msg});CB.log.length=Math.min(CB.log.length,20)}
+async function onBridgeCall(p){const {id,name,args}=p||{};let res;CB.last=Date.now();CB.calls++;cbStatus();
+ try{res=await bridgeTool(name,args)}catch(e){res={error:'TakeoffDesk could not do that: '+(e.message||e)}}
+ try{await tInvoke('claude_bridge_reply',{id,result:JSON.stringify(res)})}catch(e){console.warn('bridge reply',e)}emitP('claude-desktop',{name,args})}
+if(IS_TAURI&&window.__TAURI__.event)window.__TAURI__.event.listen('claude-bridge-call',e=>onBridgeCall(e.payload));
+/* building the Claude Desktop extension (.mcpb) */
+async function cbAsset(p){const r=await fetch(p);if(!r.ok)throw new Error(p);return new Uint8Array(await r.arrayBuffer())}
+async function cbPackage(){const server=await cbAsset('claude-plugin/server.js');let icon=null;try{icon=await cbAsset('claude-plugin/icon.png')}catch(e){}
+ const man={manifest_version:'0.3',name:'takeoffdesk',display_name:'TakeoffDesk',version:'1.0.0',description:'Let Claude read and update the quantity takeoff open in TakeoffDesk on this computer.',
+  long_description:'Claude can read your TakeoffDesk job (items, quantities, parts, prices), look at drawing pages, create items, add parts, change values, add notes and write a bill of quantities. TakeoffDesk must be open. Changes appear in TakeoffDesk straight away and Undo reverses them. Works only on this computer.',
+  author:{name:'TakeoffDesk'},homepage:'https://github.com/surangang-art/takeoffdesk',
+  server:{type:'node',entry_point:'server/index.js',mcp_config:{command:'node',args:['${__dirname}/server/index.js']}},
+  tools:[['get_job','Summary of the open job'],['list_items','Detailed quantities and parts'],['view_page','Picture of a drawing page'],['create_item','Create a takeoff item'],['add_parts','Add parts to an item'],['set_item_values','Change item values'],['add_note','Add a note on a page'],['show_item','Show an item on the drawing'],['get_boq','Bill of quantities']].map(([name,description])=>({name,description})),
+  compatibility:{platforms:['darwin','win32'],runtimes:{node:'>=16.0.0'}},keywords:['takeoff','quantity surveying','construction','estimating']};
+ if(icon)man.icon='icon.png';const files=[['manifest.json',JSON.stringify(man,null,2)],['server/index.js',server],['server/package.json','{"type":"commonjs","private":true}']];if(icon)files.push(['icon.png',icon]);return {zip:new Uint8Array(await zip(files).arrayBuffer()),server}}
+async function cbFolder(){const P=window.__TAURI__.path,F=window.__TAURI__.fs;const dir=await P.join(await P.documentDir(),'TakeoffDesk','Claude');try{await F.mkdir(dir,{recursive:true})}catch(e){}return dir}
+async function cbInstall(){if(!IS_TAURI)return toast('Open the TakeoffDesk app on Mac or Windows to connect Claude Desktop');
+ try{const {zip:z,server}=await cbPackage(),dir=await cbFolder(),P=window.__TAURI__.path,F=window.__TAURI__.fs,file=await P.join(dir,'TakeoffDesk.mcpb');
+  await F.writeFile(file,z);await F.writeFile(await P.join(dir,'takeoffdesk-mcp.cjs'),server);
+  try{await window.__TAURI__.opener.openPath(file);toast('Claude Desktop opens — click Install')}catch(e){try{await window.__TAURI__.opener.revealItemInDir(file)}catch(er){}toast('Open TakeoffDesk.mcpb with Claude Desktop (it is in Documents › TakeoffDesk › Claude)')}
+  return file}catch(e){toast('Could not make the Claude extension: '+(e.message||e))}}
+async function cbCodeCmd(){if(!IS_TAURI)return 'claude mcp add takeoffdesk -- node "<Documents>/TakeoffDesk/Claude/takeoffdesk-mcp.cjs"';const dir=await cbFolder(),P=window.__TAURI__.path,F=window.__TAURI__.fs,f=await P.join(dir,'takeoffdesk-mcp.cjs');try{await F.writeFile(f,await cbAsset('claude-plugin/server.js'))}catch(e){}return 'claude mcp add takeoffdesk -- node "'+f+'"'}
+function cbStatus(){const el=document.getElementById('cbStat');if(!el)return;el.innerHTML=CB.last?'<b style="color:var(--okfg)">● Connected</b> — Claude last used TakeoffDesk at '+esc(new Date(CB.last).toLocaleTimeString())+(CB.log[0]?'<br><span class="mute">Last change: '+esc(CB.log[0].msg)+'</span>':''):'<span class="mute">● Waiting for Claude — after installing, ask Claude Desktop something about your job.</span>'}
+async function claudeSubscription(){const ov=modal(`<h3>Use your Claude subscription</h3>
+  <p>With a Claude plan you can work on this job from the <b>Claude Desktop</b> app — no API key needed. Claude reads your takeoff, looks at the drawings and makes changes here in TakeoffDesk while you watch. Keep TakeoffDesk open; every change can be undone.</p>
+  <ol class="aisteps"><li>Click <b>Install in Claude Desktop</b>. Claude Desktop opens and asks to install the TakeoffDesk extension — click <b>Install</b>.</li><li>In Claude Desktop, start a chat and ask, for example: <i>“Check my TakeoffDesk job for missing items”</i> or <i>“Look at page 2 and suggest what to take off”</i>.</li></ol>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"><button class="b pri" data-x="inst">Install in Claude Desktop</button><button class="b" data-x="dl">Get Claude Desktop</button></div>
+  <div id="cbStat" style="font-size:13px;margin-bottom:10px"></div>
+  <details><summary style="cursor:pointer">Using Claude Code instead?</summary><p style="font-size:12.5px">Run this once in Terminal (needs Node.js):</p><pre id="cbCmd" style="white-space:pre-wrap;background:var(--hov);padding:8px;border-radius:6px;font-size:12px;user-select:text">…</pre><button class="b sm" data-x="copy">Copy</button></details>
+  <p class="mute" style="font-size:12px;margin-top:10px">Claude connects only to TakeoffDesk on this computer, with a secret key TakeoffDesk makes (kept in your user folder under .takeoffdesk). Chat in TakeoffDesk’s own Claude panel still needs an API key, because Anthropic allows Claude plans only in its own apps.</p>`,()=>{},'Done');
+ const no=ov.querySelector('[data-m=no]');if(no)no.remove();cbStatus();cbCodeCmd().then(c=>{const p=ov.querySelector('#cbCmd');if(p)p.textContent=c});const tick=setInterval(()=>{if(!ov.isConnected)return clearInterval(tick);cbStatus()},2000);
+ ov.addEventListener('click',async e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='inst')cbInstall();else if(x.dataset.x==='dl')openLink('https://claude.com/download');
+  else if(x.dataset.x==='copy'){const t=ov.querySelector('#cbCmd').textContent;try{await navigator.clipboard.writeText(t);toast('Copied')}catch(er){toast('Select the text and copy it')}}})}
+/* the Claude panel: offer the subscription route first */
+{const _cpr=cpRender;cpRender=function(){_cpr.apply(this,arguments);const p=$('#aiPanel');if(!p||p.hidden)return;const w=p.querySelector('.cpw .cpbtn.dark');
+  if(w&&!aiReady()&&!p.querySelector('[data-c=sub]')){const b=document.createElement('button');b.className='cpbtn dark';b.dataset.c='sub';b.textContent='Use my Claude subscription';w.parentNode.insertBefore(b,w);w.classList.remove('dark');
+   const n=document.createElement('p');n.style.cssText='font-size:11.5px;margin:-2px 0 2px';n.textContent='No API key — works with your Claude plan in the Claude Desktop app';w.parentNode.insertBefore(n,w)}}}
+document.addEventListener('click',e=>{if(e.target.closest('#aiPanel [data-c=sub]')){e.stopPropagation();claudeSubscription()}},true);
+{const _sc22=showCtx;showCtx=function(x,y,items){if(Array.isArray(items)&&items.some(i=>i&&i.label==='Cloud provider or gateway…'))items=[{label:'Use my Claude subscription (Claude Desktop)…',run:()=>claudeSubscription()},...items];return _sc22.call(this,x,y,items)}}
+Object.assign(window.__tkd||{},{bridgeTool,cbPackage,claudeSubscription});
 /* ribbon: arrows and mouse wheel when the tools are wider than the window */
 function ribbonArrows(){document.querySelectorAll('.ribbon').forEach(r=>{if(!r.querySelector(':scope>.rba')){const mk=(c,t,d)=>{const b=document.createElement('button');b.className='rba '+c;b.textContent=t;b.title='More tools';b.setAttribute('aria-label','Scroll the toolbar '+(c==='l'?'left':'right'));b.onclick=()=>rbScroll(r,d*Math.max(200,r.clientWidth*.6));return b};r.prepend(mk('l','‹',-1));r.append(mk('r','›',1));
   r.addEventListener('scroll',()=>rbUpd(r),{passive:true});r.addEventListener('wheel',e=>{if(r.scrollWidth>r.clientWidth+2&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){r.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})}rbUpd(r)})}

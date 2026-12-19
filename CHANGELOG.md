@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.6 — 2026-12-19
+- **Use your Claude subscription (no API key):** a new **Use my Claude subscription** button in the Claude panel sets up TakeoffDesk as an extension for Anthropic's **Claude Desktop** app (and **Claude Code**). Claude then works with your Claude plan on the job open in TakeoffDesk:
+  - reads the job, items, quantities, parts and prices, and writes a bill of quantities
+  - looks at drawing pages (with the takeoff drawn on them)
+  - creates items, adds parts, changes values and adds notes — changes appear at once, and **Undo** reverses them
+  - shows an item on the drawing
+- **Install in Claude Desktop** makes the extension file and opens it in Claude Desktop, which asks you to click Install. For Claude Code there is a command to copy.
+- The connection works only on your computer: TakeoffDesk listens on this computer only and uses a new secret key each time it starts. Web pages cannot use it.
+- The setup window shows when Claude last used TakeoffDesk and the last change it made.
+- TakeoffDesk's own Claude panel still needs an API key or gateway, because Anthropic allows Claude plans only in its own apps.
+
 ## 2.5 — 2026-12-02
 - **Much faster, especially on Windows:**
   - The drawing and the cursor are now on separate layers, so moving the mouse while taking off no longer redraws the whole drawing.

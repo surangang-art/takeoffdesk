@@ -6,6 +6,8 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use tauri::{Emitter, Manager};
 
+mod claude_bridge;
+
 const OPENABLE: &[&str] = &[
     "tdjob", "swiftjob", "pdf", "tif", "tiff", "png", "jpg", "jpeg", "webp",
 ];
@@ -185,8 +187,14 @@ pub fn run() {
             system_accent,
             ai_key_get,
             ai_key_set,
-            ai_key_delete
+            ai_key_delete,
+            claude_bridge::claude_bridge_reply,
+            claude_bridge::claude_bridge_info
         ])
+        .setup(|app| {
+            claude_bridge::start(app.handle().clone());
+            Ok(())
+        })
         .build(tauri::generate_context!())
         .expect("error while running TakeoffDesk");
 

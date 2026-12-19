@@ -30,6 +30,8 @@ The layout is the familiar estimating-desk arrangement: a ribbon of tools across
 - **Themes:** Auto, Light, Dark, Blue and Gray.
 - **Estimating:** an estimate grid by folder with cost each, markup %, price each and price total, edited in place.
 - **Reports:** all items by type and folder, by folder, parts list, takeoff by page and quote summary; your own layouts from the **Report designer** (columns, grouping, sorting, filters, totals); print or export to Excel, CSV or HTML. **Estimating › Columns** picks the columns of the Takeoff Summary and the Excel/CSV export.
+- **Claude:** a Claude panel docked beside the drawing checks quantities, suggests parts, reads drawings and writes a BOQ (needs your own API key, Amazon Bedrock, Google Vertex AI or a company gateway).
+- **Use your Claude subscription:** no API key? Click **Use my Claude subscription** in the Claude panel, then **Install in Claude Desktop**. Claude Desktop (or Claude Code) then works on the job open in TakeoffDesk with your Claude plan: it reads items and quantities, looks at pages, creates items, adds parts, changes values and adds notes. Changes show at once and Undo reverses them. The connection works only on your computer and uses a secret key that TakeoffDesk makes.
 - **Plugins:** small scripts that add buttons, right-click menu items, report columns and drawings on the page, and react to changes, page switches, saves and exports.
 - **Tools:** rotate / flip takeoff, roof pitch calculator, triangulate, batch rename and batch rotate pages, close page, copy page to clipboard.
 - **Appearance:** follows your Mac or Windows light/dark setting and accent colour, with see-through sidebars on the Mac; Green, Green dark, Blue and Gray themes are also available.
@@ -158,7 +160,8 @@ What's new in the notice is the top section of `CHANGELOG.md` when that push cha
 ```
 src/index.html            the whole app (UI, takeoff engine, snapping, Excel writer)
 src/vendor/               pdf.js, UTIF, pako, copied by `npm run vendor` (not committed)
-src-tauri/                desktop shell (Tauri 2): window, Save dialog, file writing
+src/claude-plugin/         the TakeoffDesk extension for Claude Desktop / Claude Code (a small MCP server)
+src-tauri/                desktop shell (Tauri 2): window, Save dialog, file writing, local connection for Claude
 scripts/                  vendor copy + local web server
 .github/workflows/        installer builds and releases (release.yml)
 app-icon.png              source for all app icons (`npm run icons`)
