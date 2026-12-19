@@ -47,6 +47,9 @@ The layout is the familiar estimating-desk arrangement: a ribbon of tools across
 - **Revisions:** Comparative overlay — red = added, blue = deleted, grey = unchanged — and **Align overlay** with two matching points (move, scale and rotate).
 - **Copy Pro:** Click & Copy, Copy Offset, Mirror Copy (opposite hand), Rotate Copy and 2D Array.
 - **More markups:** box, rubber stamps (APPROVED, NOT IN SCOPE, VOID… or your own), sticky tabs, pictures and hyperlinks.
+- **Auto Takeoff (rooms):** reads the room names on a PDF plan and makes one area item per room (folder *Rooms*), with the perimeter for skirting.
+- **Grid tool** (suspended ceilings): full and cut tiles, main tees, cross tees, wall angle and hangers, drawn over the area. **Joist tool:** number, total and longest length of joists at a set spacing and direction, plus rim joists.
+- **Excel link:** type `[[Item name]]` or `[[Item name|Field]]` in the cells of your own BOQ workbook; TakeoffDesk fills them (and can refill the same file every time you save the job), keeping your formulas and totals.
 - **DXF drawings** open at true scale (lines, polylines with arcs, circles, arcs, blocks, text); BMP pictures too.
 - **Pre-bid QA checklist:** the 10-point sign-off with automatic checks (unscaled pages, unpriced or zero items, formula errors, automatic results to review) and a printable sign-off sheet.
 - **Plugins:** small scripts that add buttons, right-click menu items, report columns and drawings on the page, and react to changes, page switches, saves and exports.

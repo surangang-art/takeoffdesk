@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.10 — 2026-12-20
+- **Auto Takeoff (rooms)** (Home › Auto): reads room names (Bedroom, Kitchen, Majlis, Living…) on a vector PDF and fills each enclosed room as its own area item in the folder *Rooms*, with the perimeter for skirting. Rooms that spill through an open doorway are skipped and listed.
+- **Grid tool** (Tools › Layout): suspended-ceiling grid for the selected area — tile size, angle, main-tee direction, centred or from the page origin. Counts full and cut tiles, main tees, cross tees, wall angle and hangers, adds them as parts and draws the grid on the drawing.
+- **Joist tool** (Tools › Layout): joists at a set spacing and direction — number, total length, longest joist and rim joists — added as parts and drawn on the drawing.
+- **Excel link** (Home, next to Send Data): link your own BOQ workbook. Cells with `[[Item name]]` get the quantity; `[[Item name|Field]]` gets Qty, Takeoff, Area, Length, Perimeter, Volume, Count, WallArea, Rate, Cost, Price, Unit, Desc, any custom property or `Part:Part name`. Send data on demand or automatically every time the job is saved.
+
 ## 2.9 — 2026-12-20
 Automation and revisions, like PlanSwift's Takeoff BOOST — but everything runs on your computer, so confidential drawings never leave it.
 - **Auto Name:** reads each title block and renames pages *Sheet number - Sheet name* (A-101 - First Floor Plan), filing them into discipline folders. Skips pages you renamed; one Undo reverses the run.
