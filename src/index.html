@@ -461,6 +461,26 @@ body.cp main{grid-template-columns:var(--lw,300px) minmax(0,1fr) var(--rw,330px)
 .tn.dropon{outline:2px dashed var(--acc,#2f6fd6);outline-offset:-2px}
 .hkb{min-width:90px;padding:3px 10px;border:1px solid var(--line,#ccd);border-radius:6px;background:var(--panel,#fff);color:inherit;font:inherit;font-weight:600;cursor:pointer}.hkb.none{font-weight:400;opacity:.6}.hkb.wait{border-color:var(--acc,#2f6fd6);box-shadow:0 0 0 3px rgba(47,111,214,.2)}
 .svbox{border-top:1px solid var(--line,#e2e6ec);margin-top:10px;padding-top:8px}.pinfo td{padding:4px 8px}
+/* 2.8 custom properties, sub-parts, input form, template tabs */
+.vgrp{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute,#778);margin:10px 2px 2px}
+.vrow2{border:1px solid var(--line,#e2e6ec);border-radius:8px;padding:6px;margin:5px 0;display:grid;gap:4px}
+.vtop{display:flex;gap:4px;align-items:center}.vtop input{flex:1;min-width:0;font-weight:600}.vtype{font-style:normal;font-size:11px;min-width:18px;text-align:center;color:var(--mute,#778);border:1px solid var(--line,#dde);border-radius:4px;padding:0 3px}.vin{font-style:normal;color:#2f9e44;font-size:11px}
+.vval{display:flex;gap:6px;align-items:center}.vval>input,.vval>select,.vval>textarea{flex:1;min-width:0}.vval em{font-style:normal;color:var(--mute,#778);font-size:12px}.vval textarea{resize:vertical;font:inherit}
+.vchk{display:flex;align-items:center;gap:6px}.vsl{display:flex;gap:6px;flex:1}.vsl input[type=range]{flex:1}.vsl input[data-vk]{width:70px}.vhelp{font-size:11.5px;color:var(--mute,#778)}
+.kids{margin:6px 0 2px 14px;padding-left:8px;border-left:2px solid var(--line,#dfe3ea);display:grid;gap:6px}.kpart{display:grid;gap:4px}.kpart .pr1{display:flex;gap:4px}.kpart .pr1 input{flex:1}
+.kpart .pr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}.part .pr1 .x,.kpart .x{flex:none}
+.flib{border:1px solid var(--line,#ccd);background:var(--panel,#fff);color:var(--acc,#2f6fd6);border-radius:6px;font:italic 600 12px/1 Georgia,serif;padding:4px 6px;cursor:pointer;margin-left:4px}
+.part input.fx,.kpart input.fx{width:calc(100% - 40px);display:inline-block}
+.fdw{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fdl{display:grid;gap:4px;max-height:46vh;overflow:auto;margin-top:6px}.fdi{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--line,#dde);border-radius:7px;background:var(--panel,#fff);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.fdi span{margin-left:auto;color:var(--acc,#2f6fd6)}.fdi.on span{margin-left:0;flex:1}.fdi.on button{border:0;background:none;cursor:pointer;color:inherit;padding:0 4px}
+.ifw{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}.ifw .fld small{display:block;margin-top:2px}
+.tpltabs{display:flex;flex-wrap:wrap;gap:4px;padding:4px 4px 6px;border-bottom:1px solid var(--line,#e2e6ec);margin-bottom:4px}.tpltab{border:1px solid var(--line,#d6dbe3);background:var(--panel,#fff);color:inherit;border-radius:12px;padding:2px 9px;font-size:11.5px;cursor:pointer}.tpltab.on{background:var(--acc,#2f6fd6);color:#fff;border-color:transparent}
+.tplr .recgo{font-style:normal;color:#2fb34a;margin-left:6px;font-size:13px}
+.esttb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line,#e2e6ec)}.esttb input[type=search]{min-width:220px}.esttb select,.esttb input{padding:4px 6px}.esttb .grow{flex:1}
+.estbulk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 10px;background:var(--sel,#e8f0fd);border-bottom:1px solid var(--line,#d6dbe3)}.estbulk input{width:110px;padding:4px 6px}.estbulk input[type=color]{width:34px;padding:0}
+#estGrid tr.msel td{background:var(--sel,#e8f0fd)!important}#estGrid tr.dropon td{outline:2px dashed var(--acc,#2f6fd6);outline-offset:-2px}
+.logoprev{width:140px;height:56px;border:1px dashed var(--line,#ccd);border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}.logoprev img{max-width:100%;max-height:100%}
+.paper .replogo{max-height:46px;max-width:180px;margin-bottom:4px}.paper .rephdr{font-size:11px;color:#666;text-align:center;margin-bottom:6px}.paper .repftr{font-size:11px;color:#666;text-align:center;margin-top:10px}
 </style>
 </head>
 <body>
@@ -562,7 +582,7 @@ body.cp main{grid-template-columns:var(--lw,300px) minmax(0,1fr) var(--rw,330px)
 <script>window.UTIF||document.write('<script src="https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js"><\/script>')</script>
 <script>
 {
-const APP_VERSION='2.7.0',APP_BUILD='__BUILD__',REPO='surangang-art/takeoffdesk'; // stamped by scripts/stamp.mjs
+const APP_VERSION='2.8.0',APP_BUILD='__BUILD__',REPO='surangang-art/takeoffdesk'; // stamped by scripts/stamp.mjs
 /* ---------- basics ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -598,24 +618,54 @@ const num=v=>{const n=parseFloat(v);return Number.isFinite(n)?n:0};
 function fmtL(v){if(!u().fi||!Number.isFinite(v))return fmt(v)+' '+u().len;const neg=v<0;v=Math.abs(v);let ft=Math.floor(v),inch=Math.round((v-ft)*48)/4;if(inch>=12){ft++;inch-=12}return (neg?'−':'')+ft+"'-"+(Number.isInteger(inch)?inch:inch.toFixed(2).replace(/0$/,''))+'"'}
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 function normKey(n){let k=String(n||'').trim().replace(/^!/,'').toLowerCase().replace(/%/g,'pct').replace(/[^a-z0-9_]/g,'');if(/^\d/.test(k))k='_'+k;return k||'_'}
+function varVal(v,V,e){const ty=v.type||'number',t=String(v.value??'');
+ if(ty==='check')return /^(true|1|yes|on)$/i.test(t.trim())?1:0;
+ if(ty==='number'||ty==='slider')return evalNum(v.value,V,e,'v');
+ if(t.trim().startsWith('=')){try{return evalF(t,V)}catch(er){e.v=er.message;return ''}}const n=t.trim();return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(n)?parseFloat(n):t}
+function evalParts(list,V,built,depth){return list.map(pt=>{let q=NaN,err='';try{q=evalF(pt.formula,V);if(typeof q==='string'){err='result is text, not a number';q=NaN}else if(!Number.isFinite(q)&&String(pt.formula||'').trim())err='result is not a number'}catch(e){err=e.message}
+ const k=normKey(pt.name||'');if(pt.name&&k!=='_'&&!built.has(k)&&Number.isFinite(q))V[k]=q;
+ const node={pt,q,err,depth,cost:Number.isFinite(q)?q*(num(pt.mat)+num(pt.lab)):0};
+ if(Array.isArray(pt.kids)&&pt.kids.length){const pq=Number.isFinite(q)?q:0,PS=Object.assign({},V,{qty:pq,takeoff:pq,quantity:pq});const C=Object.assign({},V);C.qty=C.takeoff=C.parentqty=pq;C.__up=[PS,V,...(V.__up||[])];node.kids=evalParts(pt.kids,C,new Set([...built,'qty','takeoff','parentqty']),depth+1)}
+ return node})}
+function flatParts(nodes){const out=[];const go=l=>{for(const n of l){out.push(n);if(n.kids)go(n.kids)}};go(nodes);return out}
 function evalNum(x,V,errs,key){const t=String(x??'').trim();if(!t)return 0;if(/^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(t))return parseFloat(t);try{const v=evalF(t,V);if(!Number.isFinite(v))throw new Error('result is not a number');return v}catch(e){if(errs)errs[key]=e.message;return 0}}
 /* safe formula evaluator: numbers, names, + - * / ^ ( ) and a few functions; no eval */
-const FX={ceil:Math.ceil,floor:Math.floor,abs:Math.abs,sqrt:Math.sqrt,min:Math.min,max:Math.max,round:(x,d=0)=>{const f=10**d;return Math.round(x*f)/f},roundup:(x,st=1)=>Math.ceil(x/st-1e-9)*st,rounddown:(x,st=1)=>Math.floor(x/st+1e-9)*st,cos:Math.cos,sin:Math.sin,tan:Math.tan,acos:Math.acos,asin:Math.asin,atan:Math.atan,pi:()=>Math.PI,exp:Math.exp,ln:Math.log,log:(x,b=10)=>Math.log(x)/Math.log(b),log10:Math.log10,int:Math.trunc,trunc:Math.trunc,power:(a,b)=>a**b,pow:(a,b)=>a**b,mod:(a,b)=>a-b*Math.floor(a/b),sqr:x=>x*x,radians:x=>x*Math.PI/180,degrees:x=>x*180/Math.PI,avg:(...a)=>a.reduce((x,y)=>x+y,0)/(a.length||1),sign:Math.sign};
+const FX={ceil:Math.ceil,floor:Math.floor,abs:Math.abs,sqrt:Math.sqrt,min:Math.min,max:Math.max,round:(x,d=0)=>{const f=10**d;return Math.round(x*f)/f},roundup:(x,st=1)=>Math.ceil(x/st-1e-9)*st,rounddown:(x,st=1)=>Math.floor(x/st+1e-9)*st,cos:Math.cos,sin:Math.sin,tan:Math.tan,acos:Math.acos,asin:Math.asin,atan:Math.atan,pi:()=>Math.PI,exp:Math.exp,ln:Math.log,log:(x,b=10)=>Math.log(x)/Math.log(b),log10:Math.log10,int:Math.trunc,trunc:Math.trunc,power:(a,b)=>a**b,pow:(a,b)=>a**b,mod:(a,b)=>a-b*Math.floor(a/b),sqr:x=>x*x,radians:x=>x*Math.PI/180,degrees:x=>x*180/Math.PI,avg:(...a)=>a.reduce((x,y)=>x+y,0)/(a.length||1),sign:Math.sign,ceiling:(x,st=1)=>Math.ceil(x/st-1e-9)*st,iif:()=>0,len:()=>0,upper:()=>0,lower:()=>0,left:()=>0,right:()=>0,mid:()=>0,concat:()=>0,text:()=>0,value:()=>0,isblank:()=>0};
+const FXT={len:s=>String(s??'').length,upper:s=>String(s??'').toUpperCase(),lower:s=>String(s??'').toLowerCase(),left:(s,n)=>String(s??'').slice(0,Math.max(0,+n||0)),right:(s,n)=>{s=String(s??'');n=Math.max(0,+n||0);return n?s.slice(-n):''},mid:(s,a,n)=>String(s??'').substr(Math.max(0,(+a||1)-1),Math.max(0,+n||0)),concat:(...a)=>a.map(x=>String(x??'')).join(''),text:(x,d)=>typeof x==='number'?(d==null?String(+x.toFixed(6)):x.toFixed(Math.max(0,+d))):String(x??''),value:x=>{const v=parseFloat(String(x).replace(/[^0-9.eE+-]/g,''));return Number.isFinite(v)?v:0},isblank:x=>String(x??'').trim()===''?1:0};
 function evalF(src,V){
- let s=String(src??'').trim();if(!s)return NaN;s=s.replace(/\[([^\]]*)\]/g,(m,n)=>normKey(n));const T=[];const re=/\s*(\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+|[A-Za-z_][A-Za-z0-9_]*|[-+*\/^(),])/y;
+ let s=String(src??'').trim();if(!s)return NaN;if(s[0]==='=')s=s.slice(1).trim();
+ // [Name], [..\Name] (parent), [..\..\Name] (grandparent), [!System Name]
+ s=s.replace(/\[([^\]]*)\]/g,(m,n)=>{n=String(n).trim().replace(/^!/,'');let up=0;while(/^\.\.[\\\/]/.test(n)){up++;n=n.slice(3).trim()}const k=normKey(n);return up?'__up'+up+'__'+k:k});
+ const T=[];const re=/\s*(\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+|'(?:[^']|'')*'|"(?:[^"]|"")*"|[A-Za-z_][A-Za-z0-9_]*|<>|<=|>=|!=|==|&&|\|\||[-+*\/^(),<>=&!%])/y;
  while(re.lastIndex<s.length){const at=re.lastIndex,m=re.exec(s);if(!m){if(/^\s*$/.test(s.slice(at)))break;throw new Error('unexpected "'+s.slice(at).trim()[0]+'"')}T.push(m[1])}
- let p=0;const pk=()=>T[p],nx=()=>T[p++];
- const expr=()=>{let v=term();while(pk()==='+'||pk()==='-'){const o=nx(),w=term();v=o==='+'?v+w:v-w}return v};
- const term=()=>{let v=pw();while(pk()==='*'||pk()==='/'){const o=nx(),w=pw();v=o==='*'?v*w:v/w}return v};
- const pw=()=>{const b=un();if(pk()==='^'){nx();return b**pw()}return b};
- const un=()=>{if(pk()==='-'){nx();return -un()}if(pk()==='+'){nx();return un()}return pr()};
+ let p=0;const pk=()=>T[p],nx=()=>T[p++],kw=w=>typeof T[p]==='string'&&T[p].toLowerCase()===w;
+ const isStr=v=>typeof v==='string',N=v=>{if(isStr(v)){const t=v.trim();if(/^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(t))return parseFloat(t);if(/^(true|yes)$/i.test(t))return 1;if(/^(false|no|)$/i.test(t))return 0;throw new Error('“'+v+'” is text, not a number')}return typeof v==='boolean'?+v:v};
+ const truthy=v=>isStr(v)?!!v.trim()&&!/^(false|no|0)$/i.test(v.trim()):!!v&&!Number.isNaN(v);
+ const eq=(a,b)=>{if(isStr(a)||isStr(b)){const x=String(a).trim(),y=String(b).trim();const nx_=parseFloat(x),ny=parseFloat(y);if(x!==''&&y!==''&&!isNaN(nx_)&&!isNaN(ny)&&/^[-+\d.eE]+$/.test(x)&&/^[-+\d.eE]+$/.test(y))return nx_===ny;return x.toLowerCase()===y.toLowerCase()}return Math.abs(a-b)<1e-9*Math.max(1,Math.abs(a),Math.abs(b))};
+ const top=()=>{if(kw('if')){const p0=p;nx();if(pk()==='('){nx();const c=top();if(pk()===','){nx();const a=top();let b=0;if(pk()===','){nx();b=top()}if(nx()!==')')throw new Error('missing ) after IF');return truthy(c)?a:b}p=p0+1}
+   const c=orE();if(!kw('then'))throw new Error('IF needs THEN');nx();const a=top();let b=0;if(kw('else')){nx();b=top()}return truthy(c)?a:b}return orE()};
+ const orE=()=>{let v=andE();while(kw('or')||pk()==='||'){nx();const w=andE();v=(truthy(v)||truthy(w))?1:0}return v};
+ const andE=()=>{let v=notE();while(kw('and')||pk()==='&&'){nx();const w=notE();v=(truthy(v)&&truthy(w))?1:0}return v};
+ const notE=()=>{if(kw('not')||pk()==='!'){nx();return truthy(notE())?0:1}return cmp()};
+ const cmp=()=>{let v=cat();const o=pk();if(['=','==','<>','!=','<','>','<=','>='].includes(o)){nx();const w=cat();
+   if(o==='='||o==='==')return eq(v,w)?1:0;if(o==='<>'||o==='!=')return eq(v,w)?0:1;const a=isStr(v)&&isStr(w)?v.toLowerCase():N(v),b=isStr(v)&&isStr(w)?w.toLowerCase():N(w);return (o==='<'?a<b:o==='>'?a>b:o==='<='?a<=b:a>=b)?1:0}return v};
+ const cat=()=>{let v=expr();while(pk()==='&'){nx();v=String(v)+String(expr())}return v};
+ const expr=()=>{let v=term();while(pk()==='+'||pk()==='-'){const o=nx(),w=term();if(o==='+'&&(isStr(v)||isStr(w))){try{v=N(v)+N(w)}catch(e){v=String(v)+String(w)}}else v=o==='+'?N(v)+N(w):N(v)-N(w)}return v};
+ const term=()=>{let v=pw();while(pk()==='*'||pk()==='/'||pk()==='%'||kw('div')||kw('mod')){const o=nx().toLowerCase(),w=N(pw());v=N(v);v=o==='*'?v*w:o==='/'?v/w:o==='div'?Math.trunc(v/w):v-w*Math.floor(v/w)}return v};
+ const pw=()=>{const b=un();if(pk()==='^'){nx();return N(b)**N(pw())}return b};
+ const un=()=>{if(pk()==='-'){nx();return -N(un())}if(pk()==='+'){nx();return N(un())}return pr()};
+ const look=k=>{const m=/^__up(\d+)__(.*)$/.exec(k);if(m){const up=V&&V.__up||[];const sc=up[+m[1]-1]||up[up.length-1]||V;if(sc&&own(sc,m[2]))return sc[m[2]];if(own(V,m[2]))return V[m[2]];throw new Error('unknown name '+m[2])}
+   if(own(V,k))return V[k];if(k==='true'||k==='yes')return 1;if(k==='false'||k==='no')return 0;throw new Error('unknown name '+k)};
  const pr=()=>{const t=nx();if(t===undefined)throw new Error('formula ends too early');
   if(/^[\d.]/.test(t))return parseFloat(t);
-  if(t==='('){const v=expr();if(nx()!==')')throw new Error('missing )');return v}
-  if(/^[A-Za-z_]/.test(t)){const k=t.toLowerCase();if(pk()==='('){nx();if(!own(FX,k))throw new Error('unknown function '+t);const a=[];if(pk()!==')'){a.push(expr());while(pk()===','){nx();a.push(expr())}}if(nx()!==')')throw new Error('missing )');return FX[k](...a)}
-   if(own(V,k))return V[k];throw new Error('unknown name '+t)}
+  if(t[0]==="'"||t[0]==='"')return t.slice(1,-1).replace(t[0]==="'"?/''/g:/""/g,t[0]);
+  if(t==='('){const v=top();if(nx()!==')')throw new Error('missing )');return v}
+  if(/^[A-Za-z_]/.test(t)){const k=t.toLowerCase();if(pk()==='('){nx();if(k==='iif'||k==='if'){const c=top();if(nx()!==',')throw new Error('IF needs 3 parts');const a=top();if(nx()!==',')throw new Error('IF needs 3 parts');const b=top();if(nx()!==')')throw new Error('missing )');return truthy(c)?a:b}
+    if(!own(FX,k))throw new Error('unknown function '+t);const a=[];if(pk()!==')'){a.push(top());while(pk()===','){nx();a.push(top())}}if(nx()!==')')throw new Error('missing )');
+    if(own(FXT,k))return FXT[k](...a);return FX[k](...a.map(N))}
+   return look(k)}
   throw new Error('unexpected "'+t+'"')};
- const v=expr();if(p<T.length)throw new Error('unexpected "'+T[p]+'"');return v;
+ const v=top();if(p<T.length)throw new Error('unexpected "'+T[p]+'"');return isStr(v)?v:N(v);
 }
 const TYPE_LABEL={area:'Area takeoff',linear:'Linear takeoff',count:'Count takeoff'};
 const TOOLTYPE={area:'area',rect:'area',cut:'area',linear:'linear',count:'count'};
@@ -646,17 +696,18 @@ function qty(it,pgOnly){
  const FXo=p.fx&&typeof p.fx==='object'?p.fx:{};
  if(String(FXo.wa||'').trim()&&it.type==='linear'){r.area=evalNum(FXo.wa,V,errs,'fxwa');V.wallarea=r.area;r.vol=r.area*th;V.volume=r.vol}
  if(String(FXo.vol||'').trim()&&it.type!=='count'){r.vol=evalNum(FXo.vol,V,errs,'fxvol');V.volume=r.vol}
- r.vars=(it.vars||[]).map(v=>{const e={};const val=evalNum(v.value,V,e,'v');const k=normKey(v.name);if(v.name&&k!=='_')V[k]=val;return {v:val,err:e.v||''}});
+ V.takeoff=r.main;V.takeoffqty=r.main;
+ r.vars=(it.vars||[]).map(v=>{const e={};const k=normKey(v.name);const val=varVal(v,V,e);if(v.name&&k!=='_')V[k]=val;return {v:val,err:e.v||''}});
  const b=p.basis||'main';
  r.bq=b==='per'?r.per:b==='area'&&it.type==='linear'?r.area:b==='vol'?r.vol:r.main;
  r.bunit=b==='per'?u().len:b==='area'?u().area:b==='vol'?u().vol:r.unit;
  if(String(p.qtyF||'').trim()){r.ww=evalNum(p.qtyF,V,errs,'q');if(p.qtyUnit)r.bunit=String(p.qtyUnit)}else r.ww=r.bq*(1+wst/100);
  V.qty=r.ww;r.costEach=evalNum(p.cost,V,errs,'c');V.costeach=r.costEach;r.cost=String(FXo.costT||'').trim()?evalNum(FXo.costT,V,errs,'fxcostT'):r.ww*r.costEach;V.costtotal=r.cost;
- r.parts=(it.parts||[]).map(pt=>{let q=NaN,err='';try{q=evalF(pt.formula,V);if(!Number.isFinite(q)&&String(pt.formula||'').trim())err='result is not a number'}catch(e){err=e.message}return {pt,q,err,cost:Number.isFinite(q)?q*(num(pt.mat)+num(pt.lab)):0}});
- r.pcost=r.parts.reduce((s,x)=>s+x.cost,0);r.total=r.cost+r.pcost;V.partscost=r.pcost;r.markup=evalNum(p.markup,V,errs,'m');V.markuppct=V.markup=r.markup;
+ {const PV=Object.assign({},V);r.parts=evalParts(it.parts||[],PV,new Set(Object.keys(V)),0);r.allParts=flatParts(r.parts);}
+ r.pcost=r.allParts.reduce((s,x)=>s+x.cost,0);r.total=r.cost+r.pcost;V.partscost=r.pcost;r.markup=evalNum(p.markup,V,errs,'m');V.markuppct=V.markup=r.markup;
  let mk=r.total*r.markup/100;if(String(FXo.mkT||'').trim())mk=evalNum(FXo.mkT,V,errs,'fxmkT');V.markuptotal=mk;r.mk=mk;r.price=r.total+mk;
  if(String(FXo.pt||'').trim())r.price=evalNum(FXo.pt,V,errs,'fxpt');V.pricetotal=r.price;
- r.errs=errs;return r;
+ r.errs=errs;r.V=V;return r;
 }
 const fmtQ=q=>q.unit==='ea'?fmt(q.main,0)+' ea':q.unit===u().len?fmtL(q.main):fmt(q.main)+' '+q.unit;
 
@@ -849,8 +900,8 @@ function drawItems(c,pg,v,exp){
  c.lineJoin='round';c.lineCap='round';
  if(SET.hideTk&&!exp)return;for(const it of S.items){if(!it.vis)continue;const isSel=!exp&&it.id===S.sel;
   it.shapes.forEach((sh,i)=>{if(sh.pg!==pg.id)return;if(sh.cut&&SET.hideCuts&&!exp)return;const sSel=!exp&&S.selShape&&S.selShape.it===it.id&&S.selShape.i===i;
-   if(it.type==='area'){pathPts(c,sh.pts,v,true);if(sh.cut){c.fillStyle='rgba(255,255,255,.6)';c.fill();c.setLineDash([6,4])}else if(it.fill==='outline'){c.fillStyle=hexA(it.color,isSel?.08:.03);c.fill()}else if(it.fill==='hatch'){c.fillStyle=hexA(it.color,isSel?.14:.07);c.fill();c.fillStyle=hatchFill(c,it.color);c.fill()}else{c.fillStyle=hexA(it.color,isSel?.36:.25);c.fill()}c.strokeStyle=it.color;c.lineWidth=sSel?3.2:isSel?2.2:1.6;c.stroke();c.setLineDash([])}
-   else if(it.type==='linear'){pathPts(c,sh.pts,v,false);c.strokeStyle=hexA(it.color,.9);c.lineWidth=sSel?5.5:isSel?4:3;c.stroke()}
+   if(it.type==='area'){pathPts(c,sh.pts,v,true);if(sh.cut){c.fillStyle='rgba(255,255,255,.6)';c.fill();c.setLineDash([6,4])}else if(it.fill==='outline'){c.fillStyle=hexA(it.color,isSel?.08:.03);c.fill()}else if(it.fill==='hatch'){c.fillStyle=hexA(it.color,isSel?.14:.07);c.fill();c.fillStyle=hatchFill(c,it.color);c.fill()}else{const fa=clamp(num(SET.fillA)||.25,.05,.8);c.fillStyle=hexA(it.color,isSel?Math.min(.9,fa+.11):fa);c.fill()}c.strokeStyle=it.color;c.lineWidth=sSel?3.2:isSel?2.2:1.6;c.stroke();c.setLineDash([])}
+   else if(it.type==='linear'){pathPts(c,sh.pts,v,false);c.strokeStyle=hexA(it.color,.9);const lw=clamp(num(SET.lineW)||3,1,12);c.lineWidth=sSel?lw+2.5:isSel?lw+1:lw;c.stroke()}
    else drawCountSym(c,it,sh,v,sSel);
    if(sSel&&it.type!=='count')for(const p of sh.pts){const s=toS(p,v);c.fillStyle='#fff';c.strokeStyle=it.color;c.lineWidth=2;c.fillRect(s[0]-4.5,s[1]-4.5,9,9);c.strokeRect(s[0]-4.5,s[1]-4.5,9,9)}
   });
@@ -952,7 +1003,7 @@ function cvF(r){r=r||cv.getBoundingClientRect();return (cv.clientWidth&&r.width)
 function startPan(e){pan={x:e.clientX,y:e.clientY,ox:V.ox,oy:V.oy};cv.setPointerCapture(e.pointerId);setCursor()}
 cv.addEventListener('wheel',e=>{e.preventDefault();if(!S.cur)return;const r=cv.getBoundingClientRect(),f=cvF(r);const sx=(e.clientX-r.left)/f,sy=(e.clientY-r.top)/f;const k=e.deltaMode===1?16:e.deltaMode===2?400:1;
  if(S.wheel==='trackpad'&&!e.ctrlKey&&!e.metaKey){V.ox-=e.deltaX*k;V.oy-=e.deltaY*k;afterView()}
- else zoomAt(sx,sy,Math.exp(-e.deltaY*k*(e.ctrlKey?.01:.0016)*(num(SET.zoomSpeed)||1)));
+ else zoomAt(sx,sy,Math.exp((SET.zoomRev?1:-1)*e.deltaY*k*(e.ctrlKey?.01:.0016)*(num(SET.zoomSpeed)||1)));
  updMouse(e);draw()},{passive:false});
 function getSelShape(){const s=S.selShape;if(!s)return null;const it=S.items.find(i=>i.id===s.it);const sh=it&&it.shapes[s.i];return sh&&sh.pg===S.cur?.id?{it,sh}:null}
 function hitTest(b){
@@ -1299,7 +1350,7 @@ function exportRows(){
  for(const {it,q} of summaryRows()){const p=it.props,A=it.type==='area';const pages=[...new Set(it.shapes.map(s=>pageById(s.pg)?.name).filter(Boolean))].join('; ');
   rows.push([it.group||'General',it.name,it.type,r3(q.main),q.unit,A?r3(q.per):'',it.type==='linear'&&num(p.height)?r3(q.area):'',num(p.depth)||num(p.thick)?r3(q.vol):'',A?num(p.depth)||'':num(p.height)||'',num(p.thick)||'',A?num(p.slope)||'':'',num(p.waste)||'',q.bunit,r3(q.ww),num(p.cost)||'',num(p.cost)?r2(q.cost):'',q.pcost?r2(q.pcost):'',q.total?r2(q.total):'',num(p.markup)||'',q.price?r2(q.price):'',it.desc||'',it.shapes.length,pages]);
   tot+=q.total||0;ptot+=q.price||0;
-  for(const x of q.parts)parts.push([it.group||'General',it.name,x.pt.name||'',x.pt.formula||'',Number.isFinite(x.q)?r3(x.q):'',x.pt.unit||'',num(x.pt.mat)||'',num(x.pt.lab)||'',x.cost?r2(x.cost):'',x.err||'']);
+  for(const x of (q.allParts||q.parts))parts.push([it.group||'General',it.name,'    '.repeat(x.depth||0)+(x.pt.name||''),x.pt.formula||'',Number.isFinite(x.q)?r3(x.q):'',x.pt.unit||'',num(x.pt.mat)||'',num(x.pt.lab)||'',x.cost?r2(x.cost):'',x.err||'']);
  }
  if(tot||ptot){const tr=head.map(()=> '');tr[1]='Total';tr[17]=r2(tot);tr[19]=r2(ptot);rows.push(tr)}
  const det=[['Item','Shape','Page','Kind','Value','Unit','Points']];
@@ -1419,7 +1470,7 @@ function savedTpls(){try{const a=JSON.parse(localStorage.getItem('tkd:tpl')||'[]
 function saveTemplate(it){const list=savedTpls().filter(x=>x.name!==it.name);list.push({name:it.name,type:it.type,group:it.group,color:it.color,props:{...it.props},parts:JSON.parse(JSON.stringify(it.parts||[])),vars:JSON.parse(JSON.stringify(it.vars||[]))});
  try{localStorage.setItem('tkd:tpl',JSON.stringify(list));renderTplList();toast('Saved “'+it.name+'” to My templates')}catch(e){toast('Could not save the template here')}}
 function fromTemplate(t,saved){commit();const it=newItem(t.type,String(t.name));it.group=String(t.group||'General');if(saved&&okColor(t.color))it.color=t.color;Object.assign(it.props,t.props||{});
- it.parts=saved?JSON.parse(JSON.stringify(t.parts||[])):t.parts.map(([name,formula,unit])=>({name,formula,unit,mat:'',lab:''}));it.vars=JSON.parse(JSON.stringify(t.vars||[]));
+ it.parts=saved?JSON.parse(JSON.stringify(t.parts||[])):t.parts.map(p=>Array.isArray(p)?{name:p[0],formula:p[1],unit:p[2],mat:'',lab:''}:JSON.parse(JSON.stringify(p)));it.vars=JSON.parse(JSON.stringify(t.vars||[]));
  S.sel=it.id;S.selShape=null;setTool(t.type);renderAll();toast(it.name+' added — start drawing')}
 function openTemplates(){const saved=savedTpls();const card=(t,i,k)=>`<button class="tpl" data-m="${k}:${i}"><b>${esc(t.name)}</b><span>${TYPE_LABEL[t.type]} · ${(t.parts||[]).length} parts</span></button>`;
  const ov=modal(`<h3>Start from a template</h3><p>Adds an item with its parts and formulas ready to go. Factors are common rules of thumb in metres — check them against your specification and add your rates.</p><div class="tpls">${TPL.map((t,i)=>card(t,i,'b')).join('')}</div>${saved.length?`<h4>My templates</h4><div class="tpls">${saved.map((t,i)=>card(t,i,'s')).join('')}</div>`:'<p style="font-size:13px">Tip: set up any item with parts, then press “Save as template” to reuse it on other jobs.</p>'}`,null,'Close',
@@ -1582,7 +1633,7 @@ function renderEst(){
   if(closed)continue;
   for(const {it,q} of rs){const pq=q.ww,each=pq?q.price/pq:0;
    rows.push(`<tr class="${it.id===S.sel?'sel':''}" data-eid="${it.id}"><td style="padding-left:28px"><span class="nmc"><span class="ti" style="color:${it.color}">${TICON[it.type]}</span><input class="ce" data-ek="name" value="${esc(it.name)}" aria-label="Item name"></span></td><td><input class="ce" data-ek="desc" value="${esc(it.desc||'')}" aria-label="Description"></td><td class="n q">${q.unit==='ea'?fmt(pq,0):fmt(pq)}</td><td>${esc(q.bunit)}</td><td class="n"><input class="ce n" data-ek="cost" type="number" step="any" value="${esc(it.props.cost)}" placeholder="0.00" aria-label="Cost each"></td><td class="n"><input class="ce n" data-ek="markup" type="number" step="any" value="${esc(it.props.markup||'')}" placeholder="0" aria-label="Markup percent"></td><td class="n">${each?money(each):''}</td><td class="n">${q.price?money(q.price):''}</td><td><span class="swb" style="background:${it.color}"></span></td></tr>`);
-   q.parts.forEach((x,i)=>{const rate=num(x.pt.mat)+num(x.pt.lab);rows.push(`<tr class="pt" data-eid="${it.id}"><td><span class="ti">${svgI('part')}</span>${esc(x.pt.name||'Part '+(i+1))}</td><td>${esc(x.pt.formula||'')}</td><td class="n">${Number.isFinite(x.q)?fmt(x.q):'—'}</td><td>${esc(x.pt.unit||'')}</td><td class="n">${rate?money(rate):''}</td><td class="n">${q.markup?fmt(q.markup,1):''}</td><td></td><td class="n">${x.cost?money(x.cost*(1+q.markup/100)):''}</td><td></td></tr>`)});
+   (q.allParts||q.parts).forEach((x,i)=>{const rate=num(x.pt.mat)+num(x.pt.lab);rows.push(`<tr class="pt" data-eid="${it.id}"><td style="padding-left:${(x.depth||0)*16}px"><span class="ti">${svgI('part')}</span>${esc(x.pt.name||'Part '+(i+1))}</td><td>${esc(x.pt.formula||'')}</td><td class="n">${Number.isFinite(x.q)?fmt(x.q):'—'}</td><td>${esc(x.pt.unit||'')}</td><td class="n">${rate?money(rate):''}</td><td class="n">${q.markup?fmt(q.markup,1):''}</td><td></td><td class="n">${x.cost?money(x.cost*(1+q.markup/100)):''}</td><td></td></tr>`)});
   }}
  $('#estGrid').innerHTML=`<thead><tr><th style="width:30%;min-width:260px">Name</th><th style="width:22%;min-width:150px">Description</th><th class="n">Qty</th><th>Units</th><th class="n">Cost each</th><th class="n">Markup %</th><th class="n">Price each</th><th class="n">Price total</th><th>Colour</th></tr></thead><tbody>${rows.join('')||'<tr><td colspan="9" class="mute">No takeoff items yet. Use New Area, New Linear or New Count.</td></tr>'}</tbody><tfoot><tr><td>Estimate total</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="n">${money(gp)}</td><td></td></tr></tfoot>`;
  $('#estNote').textContent=S.items.length+' items · '+groups.length+' folders';
@@ -1628,7 +1679,7 @@ function reportHTML(kind){
  if(!rows.length)body='<p style="text-align:center;color:#777">No takeoff items yet.</p>';
  else if(kind==='type'){for(const ty of ['area','linear','count']){const rt=rows.filter(r=>r.it.type===ty);if(!rt.length)continue;body+=`<h2>Type: ${({area:'Area',linear:'Linear',count:'Count'})[ty]}</h2>`;for(const g of [...new Set(rt.map(r=>r.it.group||'General'))]){const rs=rt.filter(r=>(r.it.group||'General')===g);body+=`<h3>Folder: ${esc(g)}</h3><table>${th}${rs.map(tr).join('')}${sub(rs)}</table>`}}body+=grand}
  else if(kind==='folder'){for(const g of [...new Set(rows.map(r=>r.it.group||'General'))]){const rs=rows.filter(r=>(r.it.group||'General')===g);body+=`<h3>Folder: ${esc(g)}</h3><table>${th}${rs.map(tr).join('')}${sub(rs)}</table>`}body+=grand}
- else if(kind==='parts'){const withP=rows.filter(r=>r.q.parts.length);body=withP.length?withP.map(({it,q})=>`<h3>${esc(it.name)} — ${q.unit==='ea'?fmt(q.main,0):fmt(q.main)} ${esc(q.unit)}</h3><table><tr><th>Part</th><th>Formula</th><th class="n">Qty</th><th>Units</th><th class="n">Material</th><th class="n">Labour</th><th class="n">Cost</th></tr>${q.parts.map(x=>`<tr><td>${esc(x.pt.name||'')}</td><td>${esc(x.pt.formula||'')}</td><td class="n">${Number.isFinite(x.q)?fmt(x.q):'—'}</td><td>${esc(x.pt.unit||'')}</td><td class="n">${money(num(x.pt.mat))}</td><td class="n">${money(num(x.pt.lab))}</td><td class="n">${money(x.cost)}</td></tr>`).join('')}<tr class="sub"><td></td><td></td><td></td><td></td><td></td><td></td><td class="n">${money(q.pcost)}</td></tr></table>`).join(''):'<p style="text-align:center;color:#777">No items have parts yet. Add parts in the Templates, Parts, Inputs panel.</p>'}
+ else if(kind==='parts'){const withP=rows.filter(r=>r.q.parts.length);body=withP.length?withP.map(({it,q})=>`<h3>${esc(it.name)} — ${q.unit==='ea'?fmt(q.main,0):fmt(q.main)} ${esc(q.unit)}</h3><table><tr><th>Part</th><th>Formula</th><th class="n">Qty</th><th>Units</th><th class="n">Material</th><th class="n">Labour</th><th class="n">Cost</th></tr>${(q.allParts||q.parts).map(x=>`<tr><td style="padding-left:${(x.depth||0)*14}px">${esc(x.pt.name||'')}</td><td>${esc(x.pt.formula||'')}</td><td class="n">${Number.isFinite(x.q)?fmt(x.q):'—'}</td><td>${esc(x.pt.unit||'')}</td><td class="n">${money(num(x.pt.mat))}</td><td class="n">${money(num(x.pt.lab))}</td><td class="n">${money(x.cost)}</td></tr>`).join('')}<tr class="sub"><td></td><td></td><td></td><td></td><td></td><td></td><td class="n">${money(q.pcost)}</td></tr></table>`).join(''):'<p style="text-align:center;color:#777">No items have parts yet. Add parts in the Templates, Parts, Inputs panel.</p>'}
  else if(kind==='pages'){for(const pg of S.pages){const rs=S.items.map(it=>({it,q:qty(it,pg.id)})).filter(r=>r.q.n);if(!rs.length)continue;body+=`<h3>${esc(pg.name)} <span style="font-weight:500;color:#666">(${pg.scale?esc(pg.slabel):'not scaled'})</span></h3><table><tr><th>Name</th><th>Folder</th><th class="n">Quantity</th><th>Units</th><th class="n">Shapes</th></tr>${rs.map(({it,q})=>`<tr><td>${esc(it.name)}</td><td>${esc(it.group||'General')}</td><td class="n">${q.unit==='ea'?fmt(q.main,0):fmt(q.main)}</td><td>${esc(q.unit)}</td><td class="n">${q.n}</td></tr>`).join('')}</table>`}}
  else if(kind==='quote'){const gs=[...new Set(rows.map(r=>r.it.group||'General'))];body=`<table><tr><th>Section</th><th class="n">Items</th><th class="n">Cost</th><th class="n">Price</th></tr>${gs.map(g=>{const rs=rows.filter(r=>(r.it.group||'General')===g);return `<tr><td>${esc(g)}</td><td class="n">${rs.length}</td><td class="n">${money(rs.reduce((s,r)=>s+(r.q.total||0),0))}</td><td class="n">${money(rs.reduce((s,r)=>s+(r.q.price||0),0))}</td></tr>`}).join('')}</table>${grand}`}
  return head+body+`<div class="foot"><span>${esc(d)}</span><span>Generated by TakeoffDesk</span><span>${esc(u().len==='m'?'Metric':'Imperial')}</span></div>`;
@@ -1640,7 +1691,7 @@ $('#bRPrint').onclick=()=>printHTML(`<div class="paper">${reportHTML(S.rep)}</di
 $('#bRHtml').onclick=()=>{const css=[...document.styleSheets].flatMap(ss=>{try{return [...ss.cssRules].map(r=>r.cssText).filter(t=>t.startsWith('.paper'))}catch(e){return []}}).join('\n');
  saveFile(safeName()+' report.html',`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(Object.fromEntries(REPS)[S.rep])}</title><style>body{background:#eee;margin:0;padding:20px}${css}@media print{body{background:#fff;padding:0}.paper{box-shadow:none}}</style></head><body><div class="paper">${reportHTML(S.rep)}</div></body></html>`)};
 /* settings */
-const SETS=[['storage','Data Storage'],['general','General'],['company','Company'],['keys','Keyboard Hotkeys'],['interface','Interface'],['zoom','Zoom / Pan'],['annot','Annotations'],['graphics','Graphics'],['takeoff','Takeoff Tools'],['snapping','Snapping'],['notif','Notifications'],['pgroups','Property Groups'],['advanced','Advanced']];
+const SETS=[['storage','Data Storage'],['general','General'],['company','Company'],['keys','Keyboard Hotkeys'],['interface','Interface'],['zoom','Zoom / Pan'],['annot','Annotations'],['graphics','Graphics'],['takeoff','Takeoff Tools'],['snapping','Snapping'],['notif','Notifications'],['pgroups','Property Groups'],['digitizer','Digitizer Tablet'],['license','License Manager'],['analytics','Analytics'],['advanced','Advanced']];
 const KEYLIST=[['V','Select and edit'],['H or hold Space','Pan'],['A','Area'],['R','Rectangle area'],['L','Linear'],['C','Count'],['X','Cut-out'],['M','Measure'],['K','Calibrate scale (Dimension)'],['T','Text note'],['W','Arrow'],['B','Highlighter'],['U','Revision cloud'],['S','Snap on / off'],['O','Ortho on / off'],['G','Snap onto lines'],['F','Fit page'],['+ / −','Zoom in / out'],['Enter, double-click, right-click','Finish shape'],['N','New section: finish the current section and start another for the same item; when not drawing, continue the selected takeoff'],['C (while drawing)','Close the area or line (a line goes back to its first point)'],['A (while drawing)','Next click is an arc point between the last click and the following click'],['1 / 2 / 3 / 4','New Area / Linear / Segment / Count'],['Backspace','Remove last point / delete selected'],['Esc','Cancel'],['Shift (hold)','Straight lines while drawing'],['Ctrl/⌘+Z, Ctrl/⌘+Shift+Z','Undo / redo'],['Ctrl/⌘+C, V, D','Copy, paste, duplicate'],['Ctrl/⌘+S, Ctrl/⌘+O','Save / open'],['PageUp / PageDown','Previous / next page']];
 function renderSettings(){
  $('#setList').innerHTML=SETS.map(([k,l])=>`<div class="tn${S.setSec===k?' sel':''}" data-sec="${k}"><span class="ti">${svgI('gear')}</span><span class="nm">${l}</span></div>`).join('');
@@ -1663,6 +1714,12 @@ function renderSettings(){
  if(sec==='notif')h=`<h2>Notifications</h2><p>Pop-up messages at the bottom of the window.</p>${ck('toasts','Show pop-up notifications (errors always show)')}`;
  if(sec==='pgroups')h=`<h2>Property Groups</h2><p>Order of the groups in the Properties window.</p><div class="acts"><button class="ib" data-pgm="-1" title="Move up">${svgI('up')}</button><button class="ib" data-pgm="1" title="Move down">${svgI('down')}</button></div><div class="pglist" id="pgList">${(SET.pgOrder||SET_DEF.pgOrder).map((g,i)=>`<div data-pgi="${i}" class="${S.pgSel===i?'sel':''}">${esc(g)}</div>`).join('')}</div>`;
  if(sec==='advanced')h=`<h2>Advanced</h2><p>Data kept on this computer only.</p><div class="acts"><button class="b" id="sClrAuto">Clear autosaved takeoff</button><button class="b warn" id="sClrTpl">Delete my templates</button><button class="b" id="sReset2">Reset all settings</button></div>`;
+ if(sec==='license')h=`<h2>License Manager</h2><p>TakeoffDesk is free, open-source software under the MIT licence — there is no licence key, seat or sign-in to manage, and every feature is included on every computer.</p><table class="grid" style="max-width:560px"><tbody><tr><td class="mute">Version</td><td>${esc(APP_VERSION)}</td></tr><tr><td class="mute">Licence</td><td>MIT (free for commercial use)</td></tr><tr><td class="mute">Seats</td><td>Unlimited</td></tr><tr><td class="mute">Claude features</td><td>Your own Claude plan (Claude Desktop) or API key</td></tr></tbody></table>`;
+ if(sec==='analytics')h=`<h2>Analytics</h2><p>TakeoffDesk collects <b>no analytics, usage data or crash reports</b>. Drawings and jobs stay on this computer. The only network calls are: checking GitHub for updates (can be turned off in General), and Claude requests that you start yourself.</p>${ck('updCheck','Check for updates')}`;
+ if(sec==='digitizer')h=`<h2>Digitizer Tablet</h2><p>Pen tablets (Wacom, Huion, XP-Pen, iPad Sidecar) work as a mouse, so Digitizer Record, Freehand and every takeoff tool work with them directly.</p><p>Large-format paper digitizers (GTCO / CalComp pucks) need a vendor driver that maps the board to the screen; TakeoffDesk does not talk to them directly. Scan or photograph paper prints instead — scanned drawings get snapping too.</p>`;
+ if(sec==='zoom')h+=ck('zoomRev','Reverse the mouse wheel zoom direction (AutoCAD style)');
+ if(sec==='takeoff')h+=`<h3 style="margin-top:14px">Display</h3>${fi('fillA','Area fill opacity (0.05 – 0.8)','number','0.25')}${fi('lineW','Linear line thickness (screen pixels)','number','3')}`;
+ if(sec==='advanced')h+=`<h3 style="margin-top:14px">Backups</h3>${ck('autoBackup','Keep backup copies of each job (Documents › TakeoffDesk › Backups, newest 10 per job, at most one every 10 minutes)')}`;
  b.innerHTML=h;
  if(sec==='storage')Store.list().then(l=>{const c=$('#setJobCount');if(c)c.textContent=l.length}).catch(()=>{});
 }
@@ -1738,14 +1795,18 @@ function jobObject(){const t=makeThumb();if(t)S.job.thumb=t;
   pages:S.pages.map(p=>({id:p.id,fileId:p.fileId,index:p.index,name:p.name,scale:p.scale,dpi:p.dpi,slabel:p.slabel,rot:p.rot||0,kind:p.kind,ps:p.ps||null,origin:p.origin||null,overlay:p.overlay||null,legend:p.legend||null,mult:p.mult||null,lvl:p.lvl||null,x:p.x||null})),ext:S.ext||{},attach:S.attach||[],swift:S.swiftXml?'drawings/planswift-XMLData.xml':null,swiftIds:S.swiftXml?S.swiftIds||[]:[],
   files:Object.values(S.files).map(f=>({id:f.id,name:f.name,path:'drawings/'+f.id+extOf(f)})),
   views:S.views||{},stats:{pages:S.pages.length,items:S.items.length,total:S.items.reduce((s,it)=>s+(qty(it).price||0),0)},thumb:S.job.thumb||''}}
-let saving=false,saveAgain=false;
+let saving=false,saveAgain=false;const BKT={};
+async function backupJob(){try{if(!SET.autoBackup||!S.job||!window.__TAURI__||!window.__TAURI__.fs)return;const id=S.job.id;if(BKT[id]&&Date.now()-BKT[id]<600000)return;BKT[id]=Date.now();const P=window.__TAURI__.path,F=window.__TAURI__.fs;
+ const dir=await P.join(await P.documentDir(),'TakeoffDesk','Backups');try{await F.mkdir(dir,{recursive:true})}catch(e){}const o=jobObject();const ent=[['job.json',JSON.stringify(o)]];for(const f of Object.values(S.files))ent.push(['drawings/'+f.id+extOf(f),f.bytes]);if(S.swiftXml)ent.push(['drawings/planswift-XMLData.xml',new TextEncoder().encode(S.swiftXml)]);
+ const base=((S.job.number||'')+' '+(S.job.description||'job')).replace(/[^\w\- ]+/g,'').trim().slice(0,60)||'job',d=new Date(),ts=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0');
+ await F.writeFile(await P.join(dir,base+' '+ts+'.tdjob'),zip(ent));const list=(await F.readDir(dir)).map(x=>x.name).filter(n=>n.startsWith(base+' ')&&n.endsWith('.tdjob')).sort();for(const n of list.slice(0,Math.max(0,list.length-10)))try{await F.remove(await P.join(dir,n))}catch(e){}}catch(e){console.warn('backup',e)}}
 async function saveJob(quiet){
  if(!S.job)return false;if(saving){saveAgain=true;return true}saving=true;let ok=true;
  try{await Store.ready();if(Store.kind==='none')throw new Error('this browser blocks storage — use Zip Job to keep a copy');
   const id=S.job.id;S.job.saved=S.job.saved||new Set();
   for(const f of Object.values(S.files)){if(S.job.saved.has(f.id))continue;const path='drawings/'+f.id+extOf(f);if(!(await Store.hasFile(id,path)))await Store.putFile(id,path,f.bytes);S.job.saved.add(f.id)}
   if(S.swiftXml&&!S.job.swiftSaved){await Store.putFile(id,'drawings/planswift-XMLData.xml',new TextEncoder().encode(S.swiftXml));S.job.swiftSaved=true}
-  await Store.putJob(jobObject());try{localStorage.setItem('tkd:lastJob',id)}catch(e){}
+  await Store.putJob(jobObject());try{localStorage.setItem('tkd:lastJob',id)}catch(e){}backupJob();
   if(!quiet)toast('Job saved to '+(Store.kind==='fs'?'Documents › TakeoffDesk › Jobs':'Local jobs'));
  }catch(e){console.error(e);ok=false;toast('Could not save the job: '+(e.message||e))}
  saving=false;if(saveAgain){saveAgain=false;saveJob(true)}return ok;
@@ -1921,7 +1982,7 @@ function openProps(id){
   add('Takeoff Data',{key:'su',name:'Scale Units',ro:un.len,res:un.len,lock:1,adv:1});
   add('Work Breakdown Structure',{key:'group',name:'Folder',f:d.group||'General',ed:'text',res:d.group||'General',lock:1,inp:1});
   add('Work Breakdown Structure',{key:'fp',name:'Folder Path',ro:'[!Takeoff Path]',res:'Estimating\\'+(d.group||'General'),lock:1});
-  d.vars.forEach((v,i)=>{const rv=q.vars[i]||{v:0,err:''};add('Custom',{key:'v'+i,ci:i,name:v.name||'',f:v.value??'',ed:'f',nameEd:1,unitEd:1,inU:v.unit||'',outU:v.unit||'',res:rv.err?'error':fmt(rv.v,3),err:rv.err,inp:1})});
+  d.vars.forEach((v,i)=>{const rv=q.vars[i]||{v:0,err:''};add('Custom',{key:'v'+i,ci:i,name:v.name||'',f:v.value??'',ed:'f',nameEd:1,unitEd:1,inU:v.unit||'',outU:v.unit||'',res:rv.err?'error':typeof rv.v==='string'?rv.v:fmt(rv.v,3),err:rv.err,inp:1})});
   return R};
  const SYSK=new Set(['type','area','flat','per','len','cnt','segs','pts','secs','su','fp','pcost','pe']),FXK=new Set(['costT','mkT','pt','vol','wa']);
  const lockState=r=>{if(SYSK.has(r.key))return 'sys';if(r.ci!=null){const v=d.vars[r.ci];return v&&v.lock?'on':'off'}if(r.key in d.locks)return d.locks[r.key]?'on':'off';return FXK.has(r.key)?'on':'off'};
@@ -3689,6 +3750,304 @@ function hkTitles(){const T={area:'newArea',linear:'newLinear',segment:'newSegme
 document.addEventListener('change',e=>{if(e.target.id==='hkScheme')setTimeout(hkTitles,0)});
 document.addEventListener('click',e=>{if(e.target.id==='hkReset')setTimeout(hkTitles,0)});
 hkTitles();
+/* ================= 2.8: estimating engine like PlanSwift ================= */
+const PTYPES=[['number','Number / formula'],['text','Text'],['check','Check box (yes / no)'],['list','Dropdown list'],['memo','Memo (several lines)'],['color','Colour'],['slider','Slider']];
+const pgroupNames=()=>{const g=Array.isArray(SET.pgroupList)?SET.pgroupList:[];return [...new Set(['Dimensions','Costing','Specs','BOQ Ref',...g])]};
+const listById=id=>getLists().find(l=>l.id===id||l.name===id);
+/* ---------- custom properties (typed) in the item panel ---------- */
+function varEditor(v,i){const ty=v.type||'number',val=v.value??'';const a=`data-var="${i}" data-vk="value"`;
+ if(ty==='text')return `<input ${a} value="${esc(val)}" placeholder="Text (or =formula)">`;
+ if(ty==='memo')return `<textarea ${a} rows="3" placeholder="Notes, specification…">${esc(val)}</textarea>`;
+ if(ty==='list'){const l=listById(v.list);const vals=l?l.values||[]:[];return `<select ${a}><option value=""></option>${vals.map(x=>`<option${String(x)===String(val)?' selected':''}>${esc(x)}</option>`).join('')}${val&&!vals.includes(val)?`<option selected>${esc(val)}</option>`:''}</select>`}
+ if(ty==='check')return `<label class="vchk"><input type="checkbox" data-vchk="${i}"${/^(true|1|yes|on)$/i.test(String(val))?' checked':''}> ${/^(true|1|yes|on)$/i.test(String(val))?'Yes':'No'}</label>`;
+ if(ty==='color')return `<input type="color" ${a} value="${okColor(val)?val:'#888888'}">`;
+ if(ty==='slider'){const mn=num(v.min),mx=v.max===''||v.max==null?100:num(v.max),st=num(v.step)||1;return `<span class="vsl"><input type="range" data-vsl="${i}" min="${mn}" max="${mx}" step="${st}" value="${num(val)}"><input ${a} value="${esc(val)}" inputmode="decimal"></span>`}
+ return `<input ${a} value="${esc(val)}" inputmode="decimal" placeholder="Value or formula" spellcheck="false">`}
+function renderVars(it){const host=$('#props');const h3=[...host.querySelectorAll('.parts h3')].find(h=>/Variables|Custom properties/.test(h.textContent));if(!h3)return;
+ let n=h3.nextElementSibling;while(n&&n.classList.contains('vrow')){const x=n.nextElementSibling;n.remove();n=x}
+ h3.innerHTML='Custom properties <span>· your own inputs for formulas</span>';const vars=it.vars||[];
+ const groups=[...new Set(vars.map(v=>v.group||''))];let html='';const q=qty(it);
+ for(const g of groups){if(groups.length>1||g)html+=`<div class="vgrp">${esc(g||'Other')}</div>`;
+  vars.forEach((v,i)=>{if((v.group||'')!==g)return;const rv=q.vars[i]||{};const ty=v.type||'number';
+   html+=`<div class="vrow2"><div class="vtop"><input data-var="${i}" data-vk="name" value="${esc(v.name)}" placeholder="Name, e.g. Rebar Ratio" aria-label="Property name" spellcheck="false"><i class="vtype" title="${esc((PTYPES.find(t=>t[0]===ty)||[])[1]||'')}">${ty==='number'?'#':ty==='text'?'T':ty==='check'?'✓':ty==='list'?'▾':ty==='memo'?'¶':ty==='color'?'●':'⇔'}</i>${v.input?'<i class="vin" title="Shown on the input form">◉</i>':''}<button class="x" data-vset="${i}" title="Property settings: type, list, group, input form">⚙</button><button class="x" data-a="delvar" data-i="${i}" title="Remove property" aria-label="Remove property">×</button></div>
+    <div class="vval">${varEditor(v,i)}${v.unit?`<em>${esc(v.unit)}</em>`:''}</div>${ty==='number'&&String(v.value||'').trim()&&!/^[-+]?[\d.]+$/.test(String(v.value).trim())?`<div class="pq${rv.err?' err':''}">${rv.err?'Check: '+esc(rv.err):'= '+fmt(rv.v,3)}</div>`:rv.err?`<div class="pq err">Check: ${esc(rv.err)}</div>`:''}${v.help?`<div class="vhelp">${esc(v.help)}</div>`:''}</div>`})}
+ h3.insertAdjacentHTML('afterend',html);
+ const add=host.querySelector('[data-a=addvar]');if(add){add.textContent='+ Add property';if(!host.querySelector('[data-a=form]'))add.insertAdjacentHTML('afterend',' <button class="b" data-a="form" title="Choose what is asked when this item or template starts">Input form…</button>')}
+ const help=host.querySelector('.parts p.help');if(help&&!help.dataset.v28){help.dataset.v28=1;help.innerHTML+=` Use <code>[Name With Spaces]</code>, <code>[Takeoff]</code>, <code>[..\\Depth]</code> for the parent, <code>IF [Qty] &gt; 20 THEN 'Pump' ELSE 'Direct'</code>, <code>IF(a, b, c)</code>, <code>AND OR NOT</code>, <code>= &lt;&gt; &lt; &gt;</code>, and text in quotes. Parts can use the result of an earlier part by its name.`}}
+$('#props').addEventListener('change',e=>{const it=selItem();if(!it)return;const c=e.target.closest('[data-vchk]');if(c){e.stopImmediatePropagation();commit();it.vars[+c.dataset.vchk].value=c.checked?'true':'false';renderProps();renderSummary();autosave()}},true);
+$('#props').addEventListener('input',e=>{const it=selItem();if(!it)return;const r=e.target.closest('[data-vsl]');if(r){e.stopImmediatePropagation();const v=it.vars[+r.dataset.vsl];v.value=r.value;const t=r.parentNode.querySelector('[data-vk=value]');if(t)t.value=r.value;renderQ();renderSummary();autosave()}},true);
+$('#props').addEventListener('click',e=>{const b=e.target.closest('[data-vset]');const it=selItem();if(b&&it){e.stopPropagation();propSettings(it,+b.dataset.vset);return}
+ const f=e.target.closest('[data-a=form]');if(f&&it){e.stopPropagation();formDesigner(it)}},true);
+function propSettings(it,i){const v=it.vars[i];if(!v)return;const L=getLists();const ty=v.type||'number';
+ const ov=modal(`<h3>Property settings</h3><div class="grid2"><label class="fld"><span>Name</span><input id="psN" value="${esc(v.name||'')}"></label><label class="fld"><span>Type</span><select id="psT">${PTYPES.map(([k,l])=>`<option value="${k}"${k===ty?' selected':''}>${l}</option>`).join('')}</select></label></div>
+  <div class="grid2"><label class="fld"><span>Unit (shown after the value)</span><input id="psU" value="${esc(v.unit||'')}" placeholder="e.g. kg/m³"></label><label class="fld"><span>Group</span><input id="psG" list="psGL" value="${esc(v.group||'')}" placeholder="e.g. Dimensions"><datalist id="psGL">${pgroupNames().map(g=>`<option value="${esc(g)}">`).join('')}</datalist></label></div>
+  <div id="psListW" class="fld"${ty==='list'?'':' hidden'}><span>List (made on the Lists tab)</span><select id="psL"><option value="">Choose a list…</option>${L.map(l=>`<option value="${esc(l.id)}"${(v.list===l.id||v.list===l.name)?' selected':''}>${esc((l.folder?l.folder+' › ':'')+l.name)} (${(l.values||[]).length})</option>`).join('')}</select>${L.length?'':'<small class="mute">No lists yet — make one on the Lists tab.</small>'}</div>
+  <div id="psSlW" class="grid2"${ty==='slider'?'':' hidden'} style="grid-template-columns:repeat(3,1fr)"><label class="fld"><span>Min</span><input id="psMin" value="${esc(v.min??0)}"></label><label class="fld"><span>Max</span><input id="psMax" value="${esc(v.max??100)}"></label><label class="fld"><span>Step</span><input id="psSt" value="${esc(v.step??1)}"></label></div>
+  <label class="fld"><span>Help text (shown under the field)</span><input id="psH" value="${esc(v.help||'')}"></label>
+  <label class="chk"><input type="checkbox" id="psI"${v.input?' checked':''}> Show on the input form when this item or template starts</label>
+  <label class="chk"><input type="checkbox" id="psK"${v.lock?' checked':''}> Locked (others cannot change the value)</label>`,()=>{commit();v.name=$('#psN').value.trim();const nt=$('#psT').value;
+  if(nt!==ty){if(nt==='check')v.value=/^(true|1|yes)$/i.test(String(v.value))?'true':'false';if(nt==='color'&&!okColor(v.value))v.value='#888888'}v.type=nt==='number'?undefined:nt;if(!v.type)delete v.type;
+  v.unit=$('#psU').value.trim();v.group=$('#psG').value.trim();if(!v.group)delete v.group;v.help=$('#psH').value.trim();if(!v.help)delete v.help;v.input=$('#psI').checked||undefined;if(!v.input)delete v.input;v.lock=$('#psK').checked?1:0;
+  if(nt==='list')v.list=$('#psL').value;else delete v.list;if(nt==='slider'){v.min=$('#psMin').value;v.max=$('#psMax').value;v.step=$('#psSt').value}else{delete v.min;delete v.max;delete v.step}
+  if(v.group){SET.pgroupList=[...new Set([...(SET.pgroupList||[]),v.group])];saveSET()}changed()},'Save');
+ const sync=()=>{const t=ov.querySelector('#psT').value;ov.querySelector('#psListW').hidden=t!=='list';ov.querySelector('#psSlW').hidden=t!=='slider'};ov.querySelector('#psT').onchange=sync}
+/* ---------- Form Designer + input form ---------- */
+const BUILTIN_IN=it=>[['depth','Depth / thickness',it.type==='area'],['slope','Slope (roof pitch)',it.type==='area'],['height','Height',it.type==='linear'],['thick','Thickness',it.type==='linear'],['waste','Waste %',true],['cost','Item rate',true],['markup','Markup %',true],['group','Folder',true],['desc','Description',true],['color','Colour',true]].filter(x=>x[2]);
+function formFields(it){if(Array.isArray(it.form))return it.form.filter(f=>f.v!=null?(it.vars||[]).some(v=>v.name===f.v):BUILTIN_IN(it).some(b=>b[0]===f.k));return (it.vars||[]).filter(v=>v.input&&v.name).map(v=>({v:v.name}))}
+function formDesigner(it){const all=[...BUILTIN_IN(it).map(([k,l])=>({k,l})),...(it.vars||[]).filter(v=>v.name).map(v=>({v:v.name,l:v.name+(v.group?' ('+v.group+')':'')}))];
+ let cur=formFields(it).map(f=>({...f,l:(all.find(a=>f.v!=null?a.v===f.v:a.k===f.k)||{}).l||f.v||f.k}));
+ const ov=document.createElement('div');ov.className='ov';document.body.appendChild(ov);
+ const render=()=>{const off=all.filter(a=>!cur.some(c=>c.v!=null?c.v===a.v:c.k===a.k));ov.innerHTML=`<div class="dlg" style="width:min(640px,94vw)"><h3>Input form — ${esc(it.name)}</h3><p>Pick what TakeoffDesk asks when this item (or a template made from it) starts, like PlanSwift's Form Designer. Estimators then only fill in the approved inputs.</p>
+  <div class="fdw"><div><b>Available</b><div class="fdl">${off.map((a,i)=>`<button class="fdi" data-fa="${i}">${esc(a.l)} <span>＋</span></button>`).join('')||'<p class="mute">Everything is on the form</p>'}</div></div>
+  <div><b>On the form, in order</b><div class="fdl">${cur.map((c,i)=>`<div class="fdi on"><span>${esc(c.l)}</span><button data-fu="${i}" title="Up">↑</button><button data-fd="${i}" title="Down">↓</button><button data-fr="${i}" title="Remove">×</button></div>`).join('')||'<p class="mute">Nothing yet — the form is skipped</p>'}</div></div></div>
+  <div class="row"><button class="b" data-fx="test">Preview</button><span style="flex:1"></span><button class="b" data-fx="no">Cancel</button><button class="b pri" data-fx="ok">Save</button></div></div>`;ov._off=off};
+ render();ov.addEventListener('click',e=>{if(e.target===ov)return ov.remove();const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.fa!=null){cur.push(ov._off[+d.fa]);render()}else if(d.fu!=null){const i=+d.fu;if(i>0){[cur[i-1],cur[i]]=[cur[i],cur[i-1]]}render()}else if(d.fd!=null){const i=+d.fd;if(i<cur.length-1){[cur[i+1],cur[i]]=[cur[i],cur[i+1]]}render()}else if(d.fr!=null){cur.splice(+d.fr,1);render()}
+  else if(d.fx==='no')ov.remove();else if(d.fx==='ok'){commit();it.form=cur.map(c=>c.v!=null?{v:c.v}:{k:c.k});(it.vars||[]).forEach(v=>{if(cur.some(c=>c.v===v.name))v.input=true;else delete v.input});ov.remove();changed();toast(cur.length?'Input form saved ('+cur.length+' fields)':'Input form turned off')}
+  else if(d.fx==='test'){const keep=it.form;it.form=cur.map(c=>c.v!=null?{v:c.v}:{k:c.k});inputForm(it,()=>{},true);it.form=keep}})}
+function inputForm(it,done,preview){const F=formFields(it);if(!F.length){done&&done();return}const un=u();
+ const fld=f=>{if(f.v!=null){const i=(it.vars||[]).findIndex(v=>v.name===f.v);const v=it.vars[i];return `<div class="fld"><span>${esc(v.name)}${v.unit?' ('+esc(v.unit)+')':''}</span>${varEditor(v,i).replace(/data-var=/g,'data-ifv=').replace(/data-vchk=/g,'data-ifc=').replace(/data-vsl=/g,'data-ifs=')}${v.help?`<small class="mute">${esc(v.help)}</small>`:''}</div>`}
+  const k=f.k,lab=(BUILTIN_IN(it).find(b=>b[0]===k)||[])[1];if(k==='group')return `<label class="fld"><span>${lab}</span><input data-ifk="group" list="groups" value="${esc(it.group||'')}"></label>`;if(k==='desc')return `<label class="fld"><span>${lab}</span><input data-ifk="desc" value="${esc(it.desc||'')}"></label>`;
+  if(k==='color')return `<label class="fld"><span>${lab}</span><input type="color" data-ifk="color" value="${it.color}"></label>`;const unit=k==='depth'||k==='height'||k==='thick'?un.len:k==='slope'?'°':k==='waste'||k==='markup'?'%':'';
+  return `<label class="fld"><span>${lab}${unit?' ('+unit+')':''}</span><input data-ifk="${k}" inputmode="decimal" value="${esc(it.props[k]??'')}"></label>`};
+ const ov=modal(`<h3>${esc(it.name)}</h3><p>${preview?'Preview of the input form.':'Check the values for this takeoff, then click on the drawing.'}</p><div class="ifw">${F.map(fld).join('')}</div>`,()=>{if(preview)return;
+  commit();ov.querySelectorAll('[data-ifk]').forEach(x=>{const k=x.dataset.ifk;if(k==='group')it.group=x.value.trim()||'General';else if(k==='desc')it.desc=x.value;else if(k==='color'){if(okColor(x.value))it.color=x.value}else it.props[k]=x.value});
+  ov.querySelectorAll('[data-ifv]').forEach(x=>{if(x.dataset.vk==='value')it.vars[+x.dataset.ifv].value=x.value});ov.querySelectorAll('[data-ifc]').forEach(x=>{it.vars[+x.dataset.ifc].value=x.checked?'true':'false'});
+  changed();done&&done()},preview?'Close':'Start takeoff');
+ ov.addEventListener('input',e=>{const r=e.target.closest('[data-ifs]');if(r){const t=r.parentNode.querySelector('[data-vk=value]');if(t)t.value=r.value}})}
+/* ---------- templates keep the new settings; the input form shows when a template starts ---------- */
+{const _st=saveTemplate;saveTemplate=function(it){_st(it);try{const list=savedTpls();const t=list.find(x=>x.name===it.name);if(t){if(it.seg)t.seg=true;if(it.form)t.form=JSON.parse(JSON.stringify(it.form));if(it.fill)t.fill=it.fill;if(it.desc)t.desc=it.desc;t.tab=t.tab||SET.tplTab&&!['__sample','__parts'].includes(SET.tplTab)&&SET.tplTab||'My templates';if(it.props&&it.props.sym)t.props.sym=it.props.sym;localStorage.setItem('tkd:tpl',JSON.stringify(list));renderTplList()}}catch(e){}}}
+{const _ft=fromTemplate;fromTemplate=function(t,saved){_ft(t,saved);const it=selItem();if(!it)return;if(t.seg){it.seg=true;setTool('segment')}if(t.form)it.form=JSON.parse(JSON.stringify(t.form));if(t.fill)it.fill=t.fill;if(t.desc)it.desc=t.desc;if(Array.isArray(t.vars)&&!saved)it.vars=JSON.parse(JSON.stringify(t.vars));
+ if(t.parts&&t.parts.some(p=>!Array.isArray(p)&&p.kids))it.parts=JSON.parse(JSON.stringify(t.parts));renderAll();if(formFields(it).length)setTimeout(()=>inputForm(it,()=>toast(it.name+' — click on the drawing')),50)}}
+/* ---------- sub-parts and the formula library ---------- */
+const kAt=(it,path)=>{let list=it.parts,node=null;for(const i of path){node=list&&list[i];if(!node)return null;list=node.kids}return node};
+function renderSubParts(it){const host=$('#props');const q=qty(it);const byPath=new Map();const walk=(nodes,pre)=>nodes.forEach((n,i)=>{const p=[...pre,i];byPath.set(p.join('/'),n);if(n.kids)walk(n.kids,p)});walk(q.parts,[]);
+ host.querySelectorAll('.part').forEach((el,i)=>{const pr1=el.querySelector('.pr1');if(pr1&&!pr1.querySelector('[data-ksub]'))pr1.insertAdjacentHTML('beforeend',`<button class="x" data-ksub="${i}" title="Add a sub-part inside this part (its formula can use [..\\Qty] for this part's quantity)">⤷</button>`);
+  const fx=el.querySelector('input.fx');if(fx&&!el.querySelector('[data-flib]'))fx.insertAdjacentHTML('afterend',`<button class="flib" data-flib="p${i}" title="Formula library">ƒx</button>`);
+  const pt=it.parts[i];if(!pt||!pt.kids||!pt.kids.length)return;el.insertAdjacentHTML('beforeend',`<div class="kids">${kidsHTML(pt.kids,[i],byPath)}</div>`)})}
+function kidsHTML(kids,path,byPath){return kids.map((k,j)=>{const p=[...path,j],ps=p.join('/'),n=byPath.get(ps)||{};const whole=/^(nr|no|ea|each|set|sets|pcs?|bags?|sheets?)$/i.test(String(k.unit||'').trim());
+ return `<div class="kpart"><div class="pr1"><input data-kp="${ps}" data-kk="name" value="${esc(k.name||'')}" placeholder="Sub-part name"><button class="x" data-ksub="${ps}" title="Add a sub-part inside this one">⤷</button><button class="x" data-kdel="${ps}" title="Remove sub-part">×</button></div>
+ <input class="fx" data-kp="${ps}" data-kk="formula" value="${esc(k.formula||'')}" placeholder="Formula, e.g. [..\\Qty]*110" spellcheck="false" autocomplete="off"><button class="flib" data-flib="k${ps}" title="Formula library">ƒx</button>
+ <div class="pr3"><input data-kp="${ps}" data-kk="unit" value="${esc(k.unit||'')}" placeholder="Unit"><input data-kp="${ps}" data-kk="mat" type="number" step="any" value="${esc(k.mat||'')}" placeholder="Material rate"><input data-kp="${ps}" data-kk="lab" type="number" step="any" value="${esc(k.lab||'')}" placeholder="Labour rate"></div>
+ <div class="pq${n.err?' err':''}" data-kq="${ps}">${!String(k.formula||'').trim()?'Type a formula':n.err?'Check formula: '+esc(n.err):'= '+fmt(n.q,whole?0:2)+' '+esc(k.unit||'')+(n.cost?'   ·   cost '+fmt(n.cost):'')}</div>${k.kids&&k.kids.length?`<div class="kids">${kidsHTML(k.kids,p,byPath)}</div>`:''}</div>`}).join('')}
+$('#props').addEventListener('input',e=>{const it=selItem();const t=e.target.closest('[data-kp]');if(!it||!t)return;e.stopImmediatePropagation();const k=kAt(it,t.dataset.kp.split('/').map(Number));if(!k)return;k[t.dataset.kk]=t.value;
+ const q=qty(it);const n=flatParts(q.parts).find(x=>x.pt===k);const d=document.querySelector(`[data-kq="${t.dataset.kp}"]`);if(d&&n){d.className='pq'+(n.err?' err':'');d.textContent=!String(k.formula||'').trim()?'Type a formula':n.err?'Check formula: '+n.err:'= '+fmt(n.q,2)+' '+(k.unit||'')+(n.cost?'   ·   cost '+fmt(n.cost):'')}renderQ();renderSummary();autosave()},true);
+$('#props').addEventListener('focusin',e=>{if(e.target.closest('[data-kp]'))preEdit=snapshot()},true);
+$('#props').addEventListener('click',e=>{const it=selItem();if(!it)return;const s=e.target.closest('[data-ksub]'),d=e.target.closest('[data-kdel]'),f=e.target.closest('[data-flib]');
+ if(s){e.stopPropagation();commit();const node=kAt(it,String(s.dataset.ksub).split('/').map(Number));if(!node)return;(node.kids=node.kids||[]).push({name:'',formula:'[..\\Qty]',unit:'',mat:'',lab:''});renderProps();renderSummary();autosave();const ins=document.querySelectorAll('#props [data-kk=name]');if(ins.length)ins[ins.length-1].focus();return}
+ if(d){e.stopPropagation();commit();const p=d.dataset.kdel.split('/').map(Number),last=p.pop(),par=kAt(it,p);if(par&&par.kids){par.kids.splice(last,1);if(!par.kids.length)delete par.kids}renderProps();renderSummary();autosave();return}
+ if(f){e.stopPropagation();const inp=f.previousElementSibling;formulaLib(inp,f)}},true);
+const FLIB=[['Concrete slab volume (m³)','[Takeoff] * [Depth] * 1.05','Area 145.5 m² × 0.20 m × 1.05 → 30.56 m³'],['Sloped roof area from plan','[Takeoff] * SQRT(1 + POWER([Pitch]/12, 2))','4:12 pitch → × 1.054'],['Blockwork wall area (m²)','[Takeoff] * [Height]','42 m × 3.2 m → 134.40 m²'],
+ ['Hollow blocks (nr)','ROUNDUP([WallArea] * 12.5 * 1.05)','12.5 blocks/m² (400×200) + 5%'],['Blockwork mortar (m³)','[WallArea] * 0.024','≈0.024 m³ per m² of 200 mm wall'],['Plaster both faces (m²)','[WallArea] * 2','before opening deductions'],
+ ['Paint (litres)','([Area] * 2 * 1.08) / 11','2 coats, 11 m²/L'],['Floor tiles with waste (m²)','[Takeoff] * 1.05','1.05–1.08 straight, 1.12–1.15 diagonal'],['Tile adhesive (kg)','[Takeoff] * 5','≈5 kg/m²'],['Skirting net length (m)','[Perimeter] - ([Doors] * 0.9)','add a Doors property'],
+ ['Rebar weight (kg)','[Volume] * 110','110 kg/m³ — use / 1000 for tonnes'],['Mesh with laps (m²)','[Area] * 1.15','15% laps'],['Formwork to slab edge (m²)','[Perimeter] * [Depth]',''],['Excavation for strip footing (m³)','[Length] * ([Width] + 0.3) * ([Depth] + 0.1)','add Width and Depth'],
+ ['Cable with vertical drops (m)','[Takeoff] + ([Drops] * [Drop Height]) + [Allowance]','add Drops, Drop Height, Allowance'],['Sub-part: per unit of the parent part','[..\\Qty] * 110','e.g. rebar kg from parent concrete m³'],['Pump or direct pour (text)',"IF [Qty] > 20 THEN 'Pump Truck' ELSE 'Direct'",'conditional (Pascal style)'],
+ ['Conditional rate','IF([Qty] > 100, 0.9, 1) * [Takeoff]','discount above 100'],['Gypsum boards both sides (m²)','[WallArea] * 2 * 1.05',''],['Metal studs at 600 c/c (m)','ROUNDUP([Length] / 0.6 + 1) * [Height]','']];
+function formulaLib(inp,anchor){if(!inp)return;const r=anchor.getBoundingClientRect();showCtx(Math.max(8,r.left-260),r.bottom,FLIB.map(([n,f,d])=>({label:n+'  —  '+f,run:()=>{inp.value=f;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));inp.focus();if(d)toast(d)}})))}
+{const _rp=renderProps;renderProps=function(){_rp.apply(this,arguments);const it=selItem();if(!it)return;try{renderVars(it);renderSubParts(it)}catch(e){console.error(e)}}}
+/* ---------- built-in libraries: sample parts and more assemblies ---------- */
+const SAMPLE_PARTS=[['Concrete','Ready-mix concrete C30','Volume*1.05','m³'],['Concrete','Ready-mix concrete C40','Volume*1.05','m³'],['Concrete','Blinding concrete 50 mm','Area*0.05','m³'],['Concrete','Steel rebar (110 kg/m³)','Volume*110','kg'],['Concrete','Mesh A193 with laps','Area*1.15','m²'],['Concrete','Polythene DPM 1000g','Area*1.10','m²'],['Concrete','Edge formwork','Perimeter*Depth','m²'],['Concrete','Pour and trowel labour','Area*0.25','hr'],
+ ['Masonry','Hollow blocks 200 mm','roundup(WallArea*12.5*1.05)','nr'],['Masonry','Solid blocks 200 mm','roundup(WallArea*12.5*1.05)','nr'],['Masonry','Block mortar','WallArea*0.024','m³'],['Masonry','Wall ties','roundup(WallArea*2.5)','nr'],['Masonry','Mason labour','WallArea*0.6','hr'],
+ ['Finishes','Cement plaster one face','WallArea','m²'],['Finishes','Cement plaster both faces','WallArea*2','m²'],['Finishes','Primer + 2 coats emulsion','WallArea','m²'],['Finishes','Paint litres (2 coats, 11 m²/L)','(Area+WallArea)*2*1.08/11','L'],['Finishes','Porcelain tiles 600×600','Area*1.05','m²'],['Finishes','Tile adhesive','Area*5','kg'],['Finishes','Tile grout','Area*0.5','kg'],['Finishes','Skirting','Perimeter','m'],['Finishes','Screed 50 mm','Area*0.05','m³'],['Finishes','Waterproofing membrane','Area*1.15','m²'],
+ ['Drywall','Gypsum board 12.5 mm both sides','WallArea*2*1.05','m²'],['Drywall','Metal studs at 600 c/c','roundup(Length/0.6+1)*Height','m'],['Drywall','Floor and ceiling track','Length*2','m'],['Drywall','Insulation','WallArea','m²'],['Drywall','Board screws','roundup(WallArea*2*25)','nr'],['Drywall','Joint tape and filler','WallArea*2','m²'],
+ ['Earthworks','Excavation','Volume*1.25','m³'],['Earthworks','Backfill','Volume*0.8','m³'],['Earthworks','Disposal','Volume*1.25*1.3','m³'],
+ ['Counts','Supply item','Count','nr'],['Counts','Install labour (0.5 hr each)','Count*0.5','hr'],['Counts','Ironmongery set','Count','set']];
+const MORE_TPL=[
+ {name:'Slab C40 - 200mm',type:'area',group:'Concrete',color:'#13a8a8',props:{depth:'0.20',basis:'main'},vars:[{name:'Waste Factor',value:'1.05',group:'Dimensions',input:true},{name:'Rebar Ratio',value:'110',unit:'kg/m³',group:'Specs',input:true}],form:[{k:'depth'},{v:'Waste Factor'},{v:'Rebar Ratio'}],
+  parts:[{name:'Ready-Mix C40',formula:'[..\\Takeoff] * [..\\Depth] * [..\\Waste Factor]',unit:'m³',mat:'',lab:''},{name:'Steel Rebar',formula:'[..\\Takeoff] * [..\\Depth] * [..\\Rebar Ratio]',unit:'kg',mat:'',lab:''},{name:'Polythene Sheet',formula:'[..\\Takeoff] * 1.10',unit:'m²',mat:'',lab:''},{name:'Pour & Trowel Labour',formula:'[..\\Takeoff] * 0.25',unit:'hr',mat:'',lab:''}]},
+ {name:'Strip footing',type:'linear',group:'Concrete',color:'#8e6c3a',props:{basis:'main'},vars:[{name:'Width',value:'0.6',unit:'m',group:'Dimensions',input:true},{name:'Footing Depth',value:'0.3',unit:'m',group:'Dimensions',input:true}],form:[{v:'Width'},{v:'Footing Depth'}],
+  parts:[{name:'Excavation',formula:'[Length] * ([Width] + 0.3) * ([Footing Depth] + 0.1)',unit:'m³',mat:'',lab:''},{name:'Blinding',formula:'[Length] * [Width] * 0.05',unit:'m³',mat:'',lab:''},{name:'Concrete',formula:'[Length] * [Width] * [Footing Depth] * 1.05',unit:'m³',mat:'',lab:'',kids:[{name:'Rebar',formula:'[..\\Qty] * 80',unit:'kg',mat:'',lab:''}]}]},
+ {name:'Pad footing',type:'count',group:'Concrete',color:'#a0522d',props:{basis:'main'},vars:[{name:'Pad Length',value:'1.5',unit:'m',group:'Dimensions',input:true},{name:'Pad Width',value:'1.5',unit:'m',group:'Dimensions',input:true},{name:'Pad Depth',value:'0.5',unit:'m',group:'Dimensions',input:true}],form:[{v:'Pad Length'},{v:'Pad Width'},{v:'Pad Depth'}],
+  parts:[{name:'Concrete',formula:'[Count] * [Pad Length] * [Pad Width] * [Pad Depth] * 1.05',unit:'m³',mat:'',lab:'',kids:[{name:'Rebar',formula:'[..\\Qty] * 90',unit:'kg',mat:'',lab:''}]},{name:'Formwork',formula:'[Count] * 2 * ([Pad Length] + [Pad Width]) * [Pad Depth]',unit:'m²',mat:'',lab:''},{name:'Excavation',formula:'[Count] * ([Pad Length]+0.6) * ([Pad Width]+0.6) * ([Pad Depth]+0.1)',unit:'m³',mat:'',lab:''}]},
+ {name:'Gypsum partition',type:'linear',group:'Drywall',color:'#7f8c8d',props:{height:'3.0',basis:'area'},vars:[{name:'Board Type',type:'text',value:'Standard 12.5 mm',group:'Specs',input:true},{name:'Insulated',type:'check',value:'true',group:'Specs',input:true}],form:[{k:'height'},{v:'Board Type'},{v:'Insulated'}],
+  parts:[{name:'Gypsum board both sides',formula:'[WallArea] * 2 * 1.05',unit:'m²',mat:'',lab:''},{name:'Metal studs 600 c/c',formula:'ROUNDUP([Length]/0.6 + 1) * [Height]',unit:'m',mat:'',lab:''},{name:'Track',formula:'[Length] * 2',unit:'m',mat:'',lab:''},{name:'Insulation',formula:'IF [Insulated] THEN [WallArea] ELSE 0',unit:'m²',mat:'',lab:''},{name:'Screws',formula:'ROUNDUP([WallArea]*2*25)',unit:'nr',mat:'',lab:''}]},
+ {name:'Floor tiling 600x600',type:'area',group:'Finishes',color:'#c0a16b',props:{basis:'main'},vars:[{name:'Tile Waste',value:'1.05',group:'Specs',input:true,help:'1.05–1.08 straight, 1.12–1.15 diagonal'}],form:[{v:'Tile Waste'}],
+  parts:[{name:'Porcelain tiles',formula:'[Takeoff] * [Tile Waste]',unit:'m²',mat:'',lab:''},{name:'Adhesive',formula:'[Takeoff] * 5',unit:'kg',mat:'',lab:''},{name:'Grout',formula:'[Takeoff] * 0.5',unit:'kg',mat:'',lab:''},{name:'Skirting',formula:'[Perimeter]',unit:'m',mat:'',lab:''}]}];
+TPL.push(...MORE_TPL);
+/* ---------- template tabs in the right dock + Sample Parts (drag a part onto an item) ---------- */
+const tplTabs=()=>{const tabs=[...new Set([...savedTpls().map(t=>t.tab||'My templates'),...(SET.tplTabsX||[])])];return [['__sample','Sample Templates'],['__parts','Sample Parts'],...tabs.map(t=>[t,t])]};
+{const _rl=renderTplList;renderTplList=function(){const el=$('#tplList');if(!el)return;const tab=SET.tplTab||'__sample';const tabs=tplTabs();if(!tabs.some(t=>t[0]===tab))SET.tplTab='__sample';
+ const bar=`<div class="tpltabs">${tabs.map(([k,l])=>`<button class="tpltab${(SET.tplTab||'__sample')===k?' on':''}" data-ttab="${esc(k)}">${esc(l)}</button>`).join('')}<button class="tpltab add" data-ttab="__new" title="New template tab">＋</button></div>`;
+ const cur=SET.tplTab||'__sample';
+ if(cur==='__parts'){let g='';el.innerHTML=bar+'<p class="mute" style="font-size:11.5px;margin:4px 6px">Drag a part onto an item (or click to add it to the selected item).</p>'+SAMPLE_PARTS.map(([grp,n,f,un],i)=>{const h=grp!==g?`<div class="grp2">${esc(grp)}</div>`:'';g=grp;return h+`<button class="tplr" draggable="true" data-sp="${i}" title="${esc(f)}"><span class="ti" style="color:var(--mute)">${svgI('part')}</span><span>${esc(n)}</span><small>${esc(un)}</small></button>`}).join('');return}
+ const row=(t,k,i)=>`<button class="tplr" data-tk="${k}:${i}"><span class="ti" style="color:var(--mute)">${TICON[t.type]}</span><span>${esc(t.name)}</span><small>${(t.parts||[]).length} parts</small><i class="recgo" title="Start a takeoff with this template">●</i></button>`;
+ if(cur==='__sample'){el.innerHTML=bar+TPL.map((t,i)=>row(t,'b',i)).join('');return}
+ const saved=savedTpls();el.innerHTML=bar+saved.map((t,i)=>(t.tab||'My templates')===cur?row(t,'s',i):'').join('')||bar+'<p class="mute pad">No templates on this tab yet. Select an item and press “Save as template”.</p>'}}
+$('#tplList').addEventListener('click',e=>{const t=e.target.closest('[data-ttab]');if(t){e.stopImmediatePropagation();if(t.dataset.ttab==='__new'){modal('<h3>New template tab</h3><label class="fld"><span>Name</span><input id="ttN" placeholder="e.g. UAE Finishes"></label>',()=>{const n=$('#ttN').value.trim();if(!n)return false;SET.tplTab=n;SET.tplTabsX=[...new Set([...(SET.tplTabsX||[]),n])];saveSET();renderTplList();toast('Templates you save now go to “'+n+'”')},'Create');return}SET.tplTab=t.dataset.ttab;saveSET();renderTplList();return}
+ const sp=e.target.closest('[data-sp]');if(sp){e.stopImmediatePropagation();const it=selItem();if(!it)return toast('Select an item first, or drag the part onto an item');addSamplePart(it,+sp.dataset.sp)}},true);
+function addSamplePart(it,i){const p=SAMPLE_PARTS[i];if(!p)return;commit();(it.parts=it.parts||[]).push({name:p[1],formula:p[2],unit:p[3],mat:'',lab:''});S.sel=it.id;changed();toast('Added “'+p[1]+'” to '+it.name)}
+document.addEventListener('dragstart',e=>{const sp=e.target.closest&&e.target.closest('[data-sp]');if(!sp)return;e.dataTransfer.setData('text/tkd-part',sp.dataset.sp);e.dataTransfer.effectAllowed='copy'});
+document.addEventListener('dragover',e=>{if(!e.dataTransfer||![...e.dataTransfer.types].includes('text/tkd-part'))return;const t=e.target.closest&&e.target.closest('[data-id],#props,[data-eid]');if(!t)return;e.preventDefault();e.dataTransfer.dropEffect='copy'});
+document.addEventListener('drop',e=>{if(!e.dataTransfer||![...e.dataTransfer.types].includes('text/tkd-part'))return;const t=e.target.closest&&e.target.closest('[data-id],#props,[data-eid]');if(!t)return;e.preventDefault();const i=+e.dataTransfer.getData('text/tkd-part');
+ const it=t.id==='props'?selItem():S.items.find(x=>x.id===(t.dataset.id||t.dataset.eid));if(it)addSamplePart(it,i)});
+/* the green dot starts a takeoff (same as clicking the template) */
+renderTplList();
+Object.assign(window.__tkd||{},{inputForm,formDesigner,propSettings,formFields,SAMPLE_PARTS,FLIB});
+/* ---------- Estimating grid: multi-select + bulk edit, calculated columns, saved views, drag to folders ---------- */
+S.estSel=new Set();SET.estCols=Array.isArray(SET.estCols)?SET.estCols:[];SET.estViews=Array.isArray(SET.estViews)?SET.estViews:[];
+const EV={q:'',type:'all',hideParts:false,sort:''};
+{const vh=document.querySelector('section[data-view="est"] .vh');if(vh)vh.insertAdjacentHTML('afterend',`<div class="esttb"><input id="estQ" type="search" placeholder="Filter items, folders, descriptions"><select id="estT"><option value="all">All types</option><option value="area">Areas</option><option value="linear">Linear</option><option value="segment">Segments</option><option value="count">Counts</option><option value="norate">Without a rate</option></select>
+ <select id="estSort"><option value="">List order</option><option value="name">Name A–Z</option><option value="qty">Quantity (largest)</option><option value="price">Price (largest)</option></select><label class="chk"><input type="checkbox" id="estHP"> Hide parts</label><button class="b" id="estCols">Calculated columns…</button>
+ <select id="estView"><option value="">Views…</option></select><button class="b" id="estSaveV">Save view</button><span class="grow"></span><span class="mute" id="estSelN"></span></div>
+ <div class="estbulk" id="estBulk" hidden><b id="estBN"></b><input id="ebG" list="groups" placeholder="Move to folder"><input id="ebC" inputmode="decimal" placeholder="Cost each"><input id="ebM" inputmode="decimal" placeholder="Markup %"><input id="ebW" inputmode="decimal" placeholder="Waste %"><input id="ebCol" type="color" value="#2f6fd6" title="Colour"><label class="chk"><input type="checkbox" id="ebColOn"> colour</label><button class="b pri" id="ebApply">Apply to selected</button><button class="b warn" id="ebDel">Delete</button><button class="b" id="ebClr">Clear selection</button></div>`)}
+function estViewsUI(){const s=$('#estView');if(!s)return;s.innerHTML='<option value="">Views…</option>'+SET.estViews.map((v,i)=>`<option value="${i}">${esc(v.name)}</option>`).join('')+(SET.estViews.length?'<option value="__del">Delete a view…</option>':'')}
+function estCalc(col,q){try{const v=evalF(col.formula,q.V||{});return typeof v==='string'?v:Number.isFinite(v)?fmt(v,col.dec==null||col.dec===''?2:+col.dec):'—'}catch(e){return '⚠'}}
+{const _re=renderEst;renderEst=function(){_re.apply(this,arguments);const g=$('#estGrid');if(!g)return;const cols=SET.estCols;
+ // calculated columns
+ if(cols.length){const hr=g.querySelector('thead tr');const at=hr&&hr.children[7];if(at)at.insertAdjacentHTML('afterend',cols.map(c=>`<th class="n" title="${esc(c.formula)}">${esc(c.name)}</th>`).join(''));
+  g.querySelectorAll('tbody tr').forEach(tr=>{const cell=tr.children[7];if(!cell)return;let html='';if(tr.dataset.eid&&!tr.classList.contains('pt')){const it=S.items.find(i=>i.id===tr.dataset.eid);const q=it&&qty(it);html=cols.map(c=>`<td class="n">${q?esc(estCalc(c,q)):''}</td>`).join('')}else html=cols.map(()=>'<td></td>').join('');cell.insertAdjacentHTML('afterend',html)});
+  const fr=g.querySelector('tfoot tr');if(fr&&fr.children[7])fr.children[7].insertAdjacentHTML('afterend',cols.map(()=>'<td></td>').join(''))}
+ // filter + sort + hide parts
+ const q=EV.q.trim().toLowerCase();const rows=[...g.querySelectorAll('tbody tr')];let fold=null,fShown=0;const folds=[];
+ for(const tr of rows){if(tr.classList.contains('fold')){fold={tr,items:[]};folds.push(fold);continue}if(!tr.dataset.eid||!fold)continue;const it=S.items.find(i=>i.id===tr.dataset.eid);if(!it)continue;
+  if(!tr.classList.contains('pt'))fold.items.push({tr,it,parts:[]});else if(fold.items.length)fold.items[fold.items.length-1].parts.push(tr);
+  if(tr.classList.contains('pt')&&EV.hideParts)tr.hidden=true}
+ for(const f of folds){const fname=f.tr.textContent.toLowerCase();let shown=0;
+  for(const x of f.items){const it=x.it,t=it.seg?'segment':it.type;let ok=(!q||it.name.toLowerCase().includes(q)||(it.desc||'').toLowerCase().includes(q)||fname.includes(q))&&(EV.type==='all'||EV.type===t||(EV.type==='norate'&&!num(it.props.cost)&&!(it.parts||[]).some(p=>num(p.mat)||num(p.lab))));
+   x.tr.hidden=!ok;x.parts.forEach(p=>p.hidden=!ok||EV.hideParts);if(ok)shown++;x.tr.classList.toggle('msel',S.estSel.has(it.id));x.tr.draggable=true}
+  if((q||EV.type!=='all')&&!shown)f.tr.hidden=true;
+  if(EV.sort&&f.items.length>1){const key=x=>{const qq=qty(x.it);return EV.sort==='name'?x.it.name.toLowerCase():EV.sort==='qty'?-qq.ww:-(qq.price||0)};const sorted=f.items.slice().sort((a,b)=>{const A=key(a),B=key(b);return A<B?-1:A>B?1:0});
+   let after=f.tr;for(const x of sorted){after.after(x.tr);after=x.tr;for(const p of x.parts){after.after(p);after=p}}}}
+ estBulkUI()}}
+function estBulkUI(){const n=S.estSel.size,b=$('#estBulk');if(!b)return;b.hidden=n<2;$('#estBN').textContent=n+' items selected';$('#estSelN').textContent=n>1?'':'Ctrl/⌘-click or Shift-click rows to select several'}
+let estAnchor=null;
+$('#estGrid').addEventListener('click',e=>{const r=e.target.closest('tr[data-eid]:not(.pt)');if(!r||e.target.closest('input,button'))return;const id=r.dataset.eid;
+ if(e.shiftKey&&estAnchor){const vis=[...document.querySelectorAll('#estGrid tbody tr[data-eid]:not(.pt)')].filter(x=>!x.hidden).map(x=>x.dataset.eid);const a=vis.indexOf(estAnchor),z=vis.indexOf(id);if(a>=0&&z>=0){S.estSel=new Set(vis.slice(Math.min(a,z),Math.max(a,z)+1))}e.preventDefault()}
+ else if(e.ctrlKey||e.metaKey){if(!S.estSel.size&&S.sel)S.estSel.add(S.sel);S.estSel.has(id)?S.estSel.delete(id):S.estSel.add(id);estAnchor=id}
+ else{S.estSel=new Set([id]);estAnchor=id}
+ document.querySelectorAll('#estGrid tr[data-eid]:not(.pt)').forEach(x=>x.classList.toggle('msel',S.estSel.has(x.dataset.eid)));estBulkUI()},true);
+const estSelItems=()=>S.items.filter(i=>S.estSel.has(i.id));
+$('#ebApply')&&($('#ebApply').onclick=()=>{const its=estSelItems();if(!its.length)return;const G=$('#ebG').value.trim(),C=$('#ebC').value.trim(),Mk=$('#ebM').value.trim(),W=$('#ebW').value.trim(),col=$('#ebColOn').checked?$('#ebCol').value:'';
+ if(!G&&!C&&!Mk&&!W&&!col)return toast('Type a folder, rate, markup or waste to apply');commit();for(const it of its){if(G)it.group=G;if(C)it.props.cost=C;if(Mk)it.props.markup=Mk;if(W)it.props.waste=W;if(col&&okColor(col))it.color=col}
+ if(G&&!allGroups().includes(G))S.folders.push(G);['ebG','ebC','ebM','ebW'].forEach(i=>$('#'+i).value='');$('#ebColOn').checked=false;changed();refreshView();toast('Updated '+its.length+' items')});
+$('#ebDel')&&($('#ebDel').onclick=()=>{const its=estSelItems();if(!its.length)return;modal(`<h3>Delete ${its.length} items?</h3><p>${its.slice(0,8).map(i=>esc(i.name)).join(', ')}${its.length>8?'…':''}</p><p>Their shapes are removed too. You can undo this.</p>`,()=>{commit();S.items=S.items.filter(i=>!S.estSel.has(i.id));if(S.estSel.has(S.sel))S.sel=null;S.estSel.clear();changed();refreshView();toast('Deleted')},'Delete')});
+$('#ebClr')&&($('#ebClr').onclick=()=>{S.estSel.clear();renderEst()});
+$('#estQ').addEventListener('input',e=>{EV.q=e.target.value;renderEst()});$('#estT').onchange=e=>{EV.type=e.target.value;renderEst()};$('#estSort').onchange=e=>{EV.sort=e.target.value;renderEst()};$('#estHP').onchange=e=>{EV.hideParts=e.target.checked;renderEst()};
+$('#estCols').onclick=()=>calcColsDlg();
+function calcColsDlg(){let C=SET.estCols.map(c=>({...c}));const ov=document.createElement('div');ov.className='ov';document.body.appendChild(ov);
+ const render=()=>{ov.innerHTML=`<div class="dlg" style="width:min(720px,95vw)"><h3>Calculated columns</h3><p>Extra report-only columns worked out from each item, without changing the items (PlanSwift's Calculated Columns). They also appear in Excel/CSV exports.</p>
+ <table class="grid"><thead><tr><th>Column name</th><th>Formula</th><th style="width:70px">Decimals</th><th></th></tr></thead><tbody>${C.map((c,i)=>`<tr><td><input data-cc="${i}" data-ck="name" value="${esc(c.name)}"></td><td><input data-cc="${i}" data-ck="formula" value="${esc(c.formula)}" spellcheck="false" placeholder="e.g. [Price Total] * 1.05"></td><td><input data-cc="${i}" data-ck="dec" value="${esc(c.dec??2)}"></td><td><button class="x" data-ccx="${i}">×</button></td></tr>`).join('')||'<tr><td colspan="4" class="mute">No calculated columns yet</td></tr>'}</tbody></table>
+ <div class="acts"><button class="b" data-cca="add">+ Add column</button><button class="b" data-cca="ex1">Price incl. 5% VAT</button><button class="b" data-cca="ex2">Labour share %</button><button class="b" data-cca="ex3">Rate per m²</button></div>
+ <p class="help">Names: Qty, Takeoff, Area, Length, Count, Volume, WallArea, Perimeter, Depth, Height, CostEach, CostTotal, PartsCost, MarkupTotal, PriceTotal and the item's custom properties. IF … THEN … ELSE and text work too.</p>
+ <div class="row"><button class="b" data-cca="no">Cancel</button><button class="b pri" data-cca="ok">Save</button></div></div>`};render();
+ ov.addEventListener('input',e=>{const t=e.target.closest('[data-cc]');if(t)C[+t.dataset.cc][t.dataset.ck]=t.value});
+ ov.addEventListener('click',e=>{if(e.target===ov)return ov.remove();const x=e.target.closest('[data-ccx]');if(x){C.splice(+x.dataset.ccx,1);render();return}const a=e.target.closest('[data-cca]');if(!a)return;const k=a.dataset.cca;
+  if(k==='add'){C.push({name:'New column',formula:'',dec:2});render()}else if(k==='ex1'){C.push({name:'Price incl. VAT',formula:'[PriceTotal] * 1.05',dec:2});render()}else if(k==='ex2'){C.push({name:'Parts share %',formula:'IF [CostTotal] + [PartsCost] > 0 THEN [PartsCost] / ([CostTotal] + [PartsCost]) * 100 ELSE 0',dec:1});render()}else if(k==='ex3'){C.push({name:'Price per unit',formula:'IF [Qty] > 0 THEN [PriceTotal] / [Qty] ELSE 0',dec:2});render()}
+  else if(k==='no')ov.remove();else if(k==='ok'){SET.estCols=C.filter(c=>c.name.trim()&&c.formula.trim());saveSET();if(typeof syncCalcCols==='function')syncCalcCols();ov.remove();renderEst();renderSummary();toast('Columns saved')}})}
+$('#estSaveV').onclick=()=>modal('<h3>Save view</h3><p>Keeps the filter, type, sort, hide-parts choice and calculated columns.</p><label class="fld"><span>View name</span><input id="evN" placeholder="e.g. Concrete only, priced"></label>',()=>{const n=$('#evN').value.trim();if(!n)return false;
+ SET.estViews=SET.estViews.filter(v=>v.name!==n);SET.estViews.push({name:n,...EV,cols:JSON.parse(JSON.stringify(SET.estCols))});saveSET();estViewsUI();toast('View saved')},'Save');
+$('#estView').onchange=e=>{const v=e.target.value;e.target.value='';if(v==='')return;if(v==='__del'){showCtx(e.target.getBoundingClientRect().left,e.target.getBoundingClientRect().bottom,SET.estViews.map((x,i)=>({label:'Delete “'+x.name+'”',run:()=>{SET.estViews.splice(i,1);saveSET();estViewsUI()}})));return}
+ const x=SET.estViews[+v];if(!x)return;Object.assign(EV,{q:x.q||'',type:x.type||'all',hideParts:!!x.hideParts,sort:x.sort||''});if(Array.isArray(x.cols)){SET.estCols=JSON.parse(JSON.stringify(x.cols));if(typeof syncCalcCols==='function')syncCalcCols()}$('#estQ').value=EV.q;$('#estT').value=EV.type;$('#estSort').value=EV.sort;$('#estHP').checked=EV.hideParts;renderEst();toast('View: '+x.name)};
+estViewsUI();
+/* drag item rows onto a folder row */
+let estDrag=null;
+$('#estGrid').addEventListener('dragstart',e=>{const r=e.target.closest('tr[data-eid]:not(.pt)');if(!r)return;estDrag=S.estSel.has(r.dataset.eid)&&S.estSel.size>1?[...S.estSel]:[r.dataset.eid];e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','items')}catch(er){}});
+$('#estGrid').addEventListener('dragover',e=>{if(!estDrag)return;const f=e.target.closest('tr.fold');if(!f)return;e.preventDefault();document.querySelectorAll('#estGrid .dropon').forEach(x=>x.classList.remove('dropon'));f.classList.add('dropon')});
+$('#estGrid').addEventListener('dragend',()=>{estDrag=null;document.querySelectorAll('#estGrid .dropon').forEach(x=>x.classList.remove('dropon'))});
+$('#estGrid').addEventListener('drop',e=>{if(!estDrag)return;const f=e.target.closest('tr.fold');const ids=estDrag;estDrag=null;if(!f)return;e.preventDefault();const g=f.querySelector('[data-fx]').dataset.fx;commit();S.items.filter(i=>ids.includes(i.id)).forEach(i=>i.group=g);changed();refreshView();toast('Moved '+ids.length+' item'+(ids.length>1?'s':'')+' to '+g)});
+/* calculated columns in Excel / CSV exports */
+{const _er=exportRows;exportRows=function(){const r=_er.apply(this,arguments);const C=SET.estCols;if(!C.length||!r||!r.head)return r;try{const ni=r.head.findIndex(h=>/^item$/i.test(h)),gi=r.head.findIndex(h=>/^(group|folder)$/i.test(h));const C2=C.filter(c=>!r.head.includes(c.name));if(!C2.length)return r;r.head=[...r.head,...C2.map(c=>c.name)];
+ r.rows=r.rows.map(row=>{const it=S.items.find(i=>i.name===row[ni]&&(gi<0||(i.group||'General')===row[gi]));const q=it&&qty(it);return [...row,...C2.map(c=>{if(!q)return '';try{const v=evalF(c.formula,q.V||{});return typeof v==='number'?+v.toFixed(c.dec==null||c.dec===''?2:+c.dec):v}catch(e){return ''}})]})}catch(e){console.warn(e)}return r}}
+/* ---------- calculated columns are available in every column picker (summary, exports, report designer) ---------- */
+function syncCalcCols(){for(let i=COLDEF.length-1;i>=0;i--)if(String(COLDEF[i][0]).startsWith('calc:'))COLDEF.splice(i,1);
+ for(const c of SET.estCols||[])COLDEF.push(['calc:'+c.name,c.name,(it,q)=>{try{const v=evalF(c.formula,q.V||{});return typeof v==='number'?(Number.isFinite(v)?+v.toFixed(c.dec==null||c.dec===''?2:+c.dec):''):v}catch(e){return ''}},1])}
+syncCalcCols();
+/* ---------- company logo (Settings › Company) and page setup ---------- */
+SET.page=Object.assign({size:'A4',orient:'portrait',margin:12,header:'',footer:'',logo:true,pnum:true},SET.page||{});
+{const _rs=renderSettings;renderSettings=function(){_rs.apply(this,arguments);if(S.setSec!=='company')return;const host=document.querySelector('section[data-view="set"] .vbody,section[data-view="set"] .vmain,#setBody')||document.querySelector('section[data-view="set"]');if(!host||host.querySelector('#logoBox'))return;
+ const h2=[...host.querySelectorAll('h2')].find(h=>/Company/.test(h.textContent));if(!h2)return;const box=document.createElement('div');box.id='logoBox';box.className='fld';box.style.maxWidth='560px';
+ box.innerHTML=`<span>Company logo (printed on reports and PDF exports)</span><div style="display:flex;gap:10px;align-items:center"><div class="logoprev">${SET.logo?`<img src="${SET.logo}" alt="Logo">`:'<span class="mute">No logo</span>'}</div><button class="b" id="logoPick">Choose picture…</button>${SET.logo?'<button class="b" id="logoDel">Remove</button>':''}</div><input type="file" id="logoFi" accept="image/png,image/jpeg" hidden>`;
+ let last=h2.parentNode.lastElementChild;h2.parentNode.appendChild(box);
+ box.querySelector('#logoPick').onclick=()=>box.querySelector('#logoFi').click();const del=box.querySelector('#logoDel');if(del)del.onclick=()=>{delete SET.logo;saveSET();renderSettings();toast('Logo removed')};
+ box.querySelector('#logoFi').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,480/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);
+  SET.logo=c.toDataURL(f.type==='image/jpeg'?'image/jpeg':'image/png',.9);URL.revokeObjectURL(url);saveSET();renderSettings();toast('Logo saved')};img.onerror=()=>toast('That picture could not be read');img.src=url}}}
+const withLogo=html=>{let h=String(html);const P=SET.page||{};if(SET.logo&&P.logo!==false){if(h.includes('<div class="meta"><span>'))h=h.replace('<div class="meta"><span>',`<div class="meta"><span><img class="replogo" src="${SET.logo}" alt=""><br>`);else h=`<div class="meta"><span><img class="replogo" src="${SET.logo}" alt=""></span><span></span></div>`+h}
+ if(P.header)h=`<div class="rephdr">${esc(P.header)}</div>`+h;if(P.footer)h+=`<div class="repftr">${esc(P.footer)}</div>`;return h};
+{const _rh=reportHTML;reportHTML=function(){return withLogo(_rh.apply(this,arguments))}}
+if(typeof customReportHTML==='function'){const _ch=customReportHTML;customReportHTML=function(){return withLogo(_ch.apply(this,arguments))}}
+const PAPER={A4:[210,297],A3:[297,420],A5:[148,210],Letter:[215.9,279.4],Legal:[215.9,355.6]};
+function pageSetup(after){const P=SET.page;modal(`<h3>Page setup</h3><div class="grid2"><label class="fld"><span>Paper</span><select id="psz">${Object.keys(PAPER).map(k=>`<option${P.size===k?' selected':''}>${k}</option>`).join('')}</select></label><label class="fld"><span>Orientation</span><select id="por"><option value="portrait"${P.orient==='portrait'?' selected':''}>Portrait</option><option value="landscape"${P.orient==='landscape'?' selected':''}>Landscape</option></select></label></div>
+ <div class="grid2"><label class="fld"><span>Margins (mm)</span><input id="pmg" type="number" min="0" max="40" value="${P.margin}"></label><div class="fld"><span>&nbsp;</span><label class="chk"><input type="checkbox" id="ppn"${P.pnum?' checked':''}> Page numbers (PDF)</label></div></div>
+ <label class="fld"><span>Header text</span><input id="phd" value="${esc(P.header||'')}" placeholder="e.g. Tender No. 2026/114 — Commercial in confidence"></label><label class="fld"><span>Footer text</span><input id="pft" value="${esc(P.footer||'')}" placeholder="e.g. Prepared by the QS department"></label>
+ <label class="chk"><input type="checkbox" id="plg"${P.logo!==false?' checked':''}${SET.logo?'':' disabled'}> Show the company logo${SET.logo?'':' (add one in Settings › Company)'}</label>`,()=>{Object.assign(P,{size:$('#psz').value,orient:$('#por').value,margin:clamp(num($('#pmg').value),0,40),header:$('#phd').value.trim(),footer:$('#pft').value.trim(),logo:$('#plg').checked,pnum:$('#ppn').checked});saveSET();renderReport();toast('Page setup saved');after&&after()},'Save')}
+$('#bRPrint').onclick=()=>{renderReport();const P=SET.page;printHTML(`<style>@page{size:${P.size} ${P.orient};margin:${P.margin}mm}</style><div class="paper">${$('#repPaper').innerHTML}</div>`)};
+/* ---------- real PDF export of the report ---------- */
+async function reportPDF(){if(!window.PDFLib)return toast('PDF writer is not available');renderReport();const root=$('#repPaper');if(!root)return;const {PDFDocument,StandardFonts,rgb}=PDFLib;const P=SET.page;
+ const doc=await PDFDocument.create(),F=await doc.embedFont(StandardFonts.Helvetica),FB=await doc.embedFont(StandardFonts.HelveticaBold);let [pw,ph]=(PAPER[P.size]||PAPER.A4).map(v=>v*72/25.4);if(P.orient==='landscape')[pw,ph]=[ph,pw];
+ const M=Math.max(18,P.margin*72/25.4),W=pw-2*M;const ok=new Map();const safe=(f,t)=>{t=String(t??'').replace(/\s+/g,' ');let o='';for(const ch of t){let v=ok.get(ch);if(v==null){try{f.encodeText(ch);v=true}catch(e){v=false}ok.set(ch,v)}o+=v?ch:(ch==='≈'?'~':ch==='≤'?'<=':ch==='≥'?'>=':ch==='√'?'sqrt':'?')}return o};
+ const tw=(t,f,s)=>f.widthOfTextAtSize(safe(f,t),s);
+ let logo=null;if(SET.logo&&P.logo!==false){try{const b=Uint8Array.from(atob(SET.logo.split(',')[1]),c=>c.charCodeAt(0));logo=SET.logo.startsWith('data:image/jpeg')?await doc.embedJpg(b):await doc.embedPng(b)}catch(e){}}
+ let pg=null,y=0;const pages=[];const newPage=()=>{pg=doc.addPage([pw,ph]);pages.push(pg);y=ph-M;if(P.header){pg.drawText(safe(F,P.header),{x:M,y:y-8,size:8,font:F,color:rgb(.4,.4,.4)});y-=16}};
+ const need=h=>{if(!pg||y-h<M+18)newPage()};
+ const wrap=(t,f,s,w)=>{const words=safe(f,t).split(' ');const out=[];let line='';for(const wd of words){const tt=line?line+' '+wd:wd;if(f.widthOfTextAtSize(tt,s)<=w||!line)line=tt;else{out.push(line);line=wd}}if(line)out.push(line);
+  return out.flatMap(l=>{if(f.widthOfTextAtSize(l,s)<=w)return [l];const r=[];let cur='';for(const ch of l){if(f.widthOfTextAtSize(cur+ch,s)>w&&cur){r.push(cur);cur=ch}else cur+=ch}if(cur)r.push(cur);return r})};
+ const text=(t,s,f,opt={})=>{const lines=wrap(t,f,s,W);for(const l of lines){need(s*1.35);pg.drawText(l,{x:opt.right?M+W-f.widthOfTextAtSize(l,s):M,y:y-s,size:s,font:f,color:opt.c||rgb(0,0,0)});y-=s*1.35}};
+ const table=el=>{const rows=[...el.querySelectorAll('tr')].filter(r=>!r.closest('table')||r.closest('table')===el);if(!rows.length)return;const nc=Math.max(...rows.map(r=>[...r.children].reduce((s,c)=>s+(+c.colSpan||1),0)));const fs=nc>8?7:8,pad=3;
+  const cells=r=>[...r.children].map(c=>({t:c.textContent.trim(),n:c.classList.contains('n'),b:c.tagName==='TH'||r.classList.contains('sub')||!!r.closest('tfoot'),span:+c.colSpan||1,ind:parseFloat(c.style.paddingLeft)||0}));
+  const nat=new Array(nc).fill(24);for(const r of rows){let i=0;for(const c of cells(r)){if(c.span===1)nat[i]=Math.max(nat[i],Math.min(220,tw(c.t,c.b?FB:F,fs)+2*pad+c.ind*.6));i+=c.span}}
+  let tot=nat.reduce((a,b)=>a+b,0);const wid=nat.slice();if(tot<W&&nc>2){const txt=nat.map((v,i)=>!rows.some(r=>{const cs=cells(r);let k=0;for(const c of cs){if(k===i)return c.n;k+=c.span}return false}));const ts=nat.reduce((s,v,i)=>s+(txt[i]?v:0),0)||1;const extra=W-tot;for(let i=0;i<nc;i++)if(txt[i])wid[i]=nat[i]+extra*nat[i]/ts;tot=wid.reduce((a,b)=>a+b,0)}if(tot>W){const fixed=nat.map((v,i)=>rows.some(r=>{const cs=cells(r);let k=0;for(const c of cs){if(k===i)return c.n;k+=c.span}return false})?v:0);const fx=fixed.reduce((a,b)=>a+b,0);const flex=tot-fx,room=Math.max(W-fx,W*.3);for(let i=0;i<nc;i++)if(!fixed[i])wid[i]=nat[i]*room/flex;tot=wid.reduce((a,b)=>a+b,0);if(tot>W)for(let i=0;i<nc;i++)wid[i]*=W/tot}
+  const head=rows.find(r=>r.querySelector('th'));const drawRow=(r,isHead)=>{const cs=cells(r);let x=M,i=0;const lines=cs.map(c=>{let w=0;for(let k=0;k<c.span;k++)w+=wid[i+k]||0;i+=c.span;return {c,w,l:wrap(c.t,c.b?FB:F,fs,Math.max(8,w-2*pad-c.ind*.6))}});
+   const h=Math.max(...lines.map(o=>o.l.length))*fs*1.25+2*pad;need(h);if(isHead||r.classList.contains('sub')||r.closest('tfoot'))pg.drawRectangle({x:M,y:y-h,width:Math.min(W,tot),height:h,color:isHead?rgb(.93,.94,.96):rgb(.97,.97,.97)});
+   for(const o of lines){const f=o.c.b?FB:F;o.l.forEach((l,k)=>{const lw=f.widthOfTextAtSize(l,fs);pg.drawText(l,{x:o.c.n?x+o.w-pad-lw:x+pad+o.c.ind*.6,y:y-pad-fs*(k+1)*1.25+fs*.25,size:fs,font:f,color:rgb(.1,.1,.1)})});x+=o.w}
+   pg.drawLine({start:{x:M,y:y-h},end:{x:M+Math.min(W,tot),y:y-h},thickness:.4,color:rgb(.82,.84,.87)});y-=h};
+  for(const r of rows){if(pg&&y-24<M+18&&head&&r!==head){newPage();drawRow(head,true)}drawRow(r,r===head)}y-=8};
+ const walk=el=>{for(const n of el.children){const tg=n.tagName,cl=n.classList;if(cl.contains('foot'))continue;
+  if(cl.contains('meta')){const sp=n.querySelectorAll(':scope>span');need(logo?60:40);let top=y;if(logo&&n.querySelector('.replogo')){const k=Math.min(110/logo.width,40/logo.height);pg.drawImage(logo,{x:M,y:y-logo.height*k,width:logo.width*k,height:logo.height*k});y-=logo.height*k+4}
+   const L=sp[0]?sp[0].innerText.split('\n').filter(Boolean):[],R=sp[1]?sp[1].innerText.split('\n').filter(Boolean):[];let yl=y,yr=top;L.forEach((t,i)=>{pg.drawText(safe(i?F:FB,t),{x:M,y:yl-9,size:i?8:9.5,font:i?F:FB});yl-=12});R.forEach(t=>{const s=safe(F,t);pg.drawText(s,{x:M+W-F.widthOfTextAtSize(s,9),y:yr-9,size:9,font:F});yr-=12});y=Math.min(yl,yr)-8;continue}
+  if(cl.contains('rephdr')||cl.contains('repftr'))continue;
+  if(tg==='H1'){y-=4;text(n.textContent,16,FB);y-=4;continue}if(tg==='H2'){y-=4;text(n.textContent,12.5,FB);continue}if(tg==='H3'||tg==='H4'){y-=2;text(n.textContent,10.5,FB);continue}
+  if(tg==='TABLE'){table(n);continue}if(cl.contains('grand')){y-=4;text(n.textContent,11,FB,{right:true});continue}
+  if(tg==='P'){text(n.textContent,9,F);continue}if(tg==='IMG')continue;if(n.children.length)walk(n);else if(n.textContent.trim())text(n.textContent,9,F)}};
+ newPage();walk(root);
+ const d=new Date().toLocaleDateString();pages.forEach((p,i)=>{const t=[P.footer,d,P.pnum?'Page '+(i+1)+' of '+pages.length:''].filter(Boolean).join('   ·   ');const s=safe(F,t);p.drawText(s,{x:M+W/2-F.widthOfTextAtSize(s,7.5)/2,y:M-6,size:7.5,font:F,color:rgb(.45,.45,.45)})});
+ const bytes=await doc.save();const nm=(document.querySelector('#repList .sel .nm')||{}).textContent||'report';await saveFile(safeName()+' '+nm.replace(/[^\w\- ]+/g,'').trim()+'.pdf',bytes);return bytes}
+/* ---------- Export to Excel Template (<begin data> … <end data>) ---------- */
+function colLetters(n){let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+function colIndex(L){let n=0;for(const ch of L)n=n*26+ch.charCodeAt(0)-64;return n-1}
+async function excelTemplate(bytes,data){const files=await unzip(bytes);const dec=new TextDecoder(),enc=new TextEncoder();const get=n=>files.has(n)?dec.decode(files.get(n)):null;
+ const wb=get('xl/workbook.xml'),rels=get('xl/_rels/workbook.xml.rels');if(!wb)throw new Error('this is not an Excel .xlsx file');
+ const sst=get('xl/sharedStrings.xml');const strs=[];if(sst){const d=new DOMParser().parseFromString(sst,'application/xml');for(const si of d.getElementsByTagName('si'))strs.push([...si.getElementsByTagName('t')].map(t=>t.textContent).join(''))}
+ const sheets=[...files.keys()].filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a,b)=>parseInt(a.match(/\d+/)[0])-parseInt(b.match(/\d+/)[0]));
+ const txtOf=c=>{const t=c.getAttribute('t');if(t==='s'){const v=c.getElementsByTagName('v')[0];return v?strs[+v.textContent]||'':''}if(t==='inlineStr'){return [...c.getElementsByTagName('t')].map(x=>x.textContent).join('')}const v=c.getElementsByTagName('v')[0];return v?v.textContent:''};
+ let target=null,doc=null,B=null,E=null,bc=null;
+ for(const sn of sheets){const d=new DOMParser().parseFromString(get(sn),'application/xml');for(const c of d.getElementsByTagName('c')){const t=txtOf(c).trim().toLowerCase();const m=(c.getAttribute('r')||'').match(/^([A-Z]+)(\d+)$/);if(!m)continue;if(t==='<begin data>'&&B==null){B=+m[2];bc=colIndex(m[1]);target=sn;doc=d}else if(t==='<end data>'&&target===sn&&E==null)E=+m[2]}if(target)break}
+ if(!target)throw new Error('put <begin data> in a cell where the rows should start (and <end data> where they should stop)');
+ const NS=doc.documentElement.namespaceURI;const sd=doc.getElementsByTagName('sheetData')[0];const rowEl=r=>[...sd.getElementsByTagName('row')].find(x=>+x.getAttribute('r')===r);
+ const n=data.length;if(E==null||E<=B)E=B+1;const room=E-B;const d=Math.max(0,n-room);
+ const shiftRef=(ref,at,by)=>ref.replace(/(\$?)([A-Z]{1,3})(\$?)(\d+)/g,(m,a,c,b,r)=>a+c+b+((+r>=at)?(+r+by):+r));
+ if(d>0){for(const row of [...sd.getElementsByTagName('row')].reverse()){const r=+row.getAttribute('r');if(r<E)continue;row.setAttribute('r',r+d);for(const c of row.getElementsByTagName('c')){const m=c.getAttribute('r').match(/^([A-Z]+)(\d+)$/);c.setAttribute('r',m[1]+(+m[2]+d))}}
+  for(const f of doc.getElementsByTagName('f')){f.textContent=f.textContent.replace(/(^|[^A-Za-z_!'\]])(\$?[A-Z]{1,3}\$?\d+)(?![\d(])/g,(m,pre,ref)=>pre+shiftRef(ref,E,d));if(f.getAttribute('ref'))f.setAttribute('ref',shiftRef(f.getAttribute('ref'),E,d))}
+  for(const tag of ['mergeCell','conditionalFormatting','dataValidation','hyperlink']){for(const el of doc.getElementsByTagName(tag)){for(const at of ['ref','sqref'])if(el.getAttribute(at))el.setAttribute(at,shiftRef(el.getAttribute(at),E,d))}}
+  const dim=doc.getElementsByTagName('dimension')[0];if(dim&&dim.getAttribute('ref'))dim.setAttribute('ref',shiftRef(dim.getAttribute('ref'),E,d))}
+ const tplRow=rowEl(B);const styleAt=ci=>{const c=tplRow&&[...tplRow.getElementsByTagName('c')].find(x=>colIndex(x.getAttribute('r').match(/^[A-Z]+/)[0])===ci);return c&&c.getAttribute('s')};
+ const mk=(tag,at)=>{const e=doc.createElementNS(NS,tag);for(const k in at)if(at[k]!=null)e.setAttribute(k,at[k]);return e};
+ for(let i=0;i<Math.max(n,room);i++){const r=B+i;let row=rowEl(r);if(!row){row=mk('row',{r});const next=[...sd.getElementsByTagName('row')].find(x=>+x.getAttribute('r')>r);sd.insertBefore(row,next||null)}
+  else if(tplRow&&row!==tplRow&&tplRow.getAttribute('ht')&&!row.getAttribute('ht')){row.setAttribute('ht',tplRow.getAttribute('ht'));if(tplRow.getAttribute('customHeight'))row.setAttribute('customHeight','1')}
+  const vals=i<n?data[i]:[];for(let k=0;k<Math.max(vals.length,1);k++){const ci=bc+k,ref=colLetters(ci)+r;let c=[...row.getElementsByTagName('c')].find(x=>x.getAttribute('r')===ref);
+   if(i>=n){if(c&&/^<(begin|end) data>$/i.test(txtOf(c).trim()))row.removeChild(c);continue}
+   const v=vals[k];const s=(c&&c.getAttribute('s'))||styleAt(ci);const nc=mk('c',{r:ref,s});if(typeof v==='number'&&Number.isFinite(v)){const ve=mk('v',{});ve.textContent=String(v);nc.appendChild(ve)}else if(v!==''&&v!=null){nc.setAttribute('t','inlineStr');const is=mk('is',{}),t=mk('t',{});t.textContent=String(v);if(/^\s|\s$/.test(String(v)))t.setAttribute('xml:space','preserve');is.appendChild(t);nc.appendChild(is)}
+   if(c)row.replaceChild(nc,c);else{const after=[...row.getElementsByTagName('c')].find(x=>colIndex(x.getAttribute('r').match(/^[A-Z]+/)[0])>ci);row.insertBefore(nc,after||null)}}}
+ // remove the <end data> marker if the data did not reach it
+ const endRow=rowEl(E+d);if(endRow)for(const c of [...endRow.getElementsByTagName('c')])if(/^<end data>$/i.test(txtOf(c).trim()))endRow.removeChild(c);
+ files.set(target,enc.encode(new XMLSerializer().serializeToString(doc)));
+ // make Excel recalculate the totals
+ if(files.has('xl/calcChain.xml')){files.delete('xl/calcChain.xml');if(rels)files.set('xl/_rels/workbook.xml.rels',enc.encode(rels.replace(/<Relationship[^>]*calcChain[^>]*\/>/g,'')));const ct=get('[Content_Types].xml');if(ct)files.set('[Content_Types].xml',enc.encode(ct.replace(/<Override[^>]*calcChain[^>]*\/>/g,'')))}
+ let w2=wb;if(/<calcPr\b/.test(w2))w2=w2.replace(/<calcPr\b([^>]*?)(\/?)>/,(m,a,sl)=>'<calcPr'+a.replace(/\sfullCalcOnLoad="[^"]*"/,'')+' fullCalcOnLoad="1"'+sl+'>');else w2=w2.replace('</workbook>','<calcPr fullCalcOnLoad="1"/></workbook>');files.set('xl/workbook.xml',enc.encode(w2));
+ return {bytes:zip([...files.entries()]),rows:n,inserted:d,sheet:target}}
+function excelTemplateDlg(){if(!S.items.length)return toast('No takeoff to export yet');const fi=document.createElement('input');fi.type='file';fi.accept='.xlsx,.xltx';
+ fi.onchange=async()=>{const f=fi.files[0];if(!f)return;const bytes=new Uint8Array(await f.arrayBuffer());
+  modal(`<h3>Export to Excel template</h3><p>${esc(f.name)}</p><label class="fld"><span>Rows to export</span><select id="etS"><option value="sum">Takeoff summary — one row per item (your Summary columns)</option><option value="parts">Parts list — one row per part</option><option value="est">Estimating view — visible items as filtered</option></select></label><label class="chk"><input type="checkbox" id="etH"> Include a header row</label><p class="mute" style="font-size:12px">TakeoffDesk fills the rows from the cell with <b>&lt;begin data&gt;</b> down to <b>&lt;end data&gt;</b>, adding rows if needed so your totals (=SUM) stay below the data. Your template is not changed — the result is saved as a new file.</p>`,async()=>{
+   try{const src=$('#etS').value,r=exportRows();let head=r.head,rows=r.rows;if(src==='parts'){head=r.parts[0];rows=r.parts.slice(1)}else if(src==='est'){const vis=new Set([...document.querySelectorAll('#estGrid tbody tr[data-eid]:not(.pt)')].filter(x=>!x.hidden).map(x=>x.dataset.eid));if(vis.size){const ni=head.findIndex(h=>/^item$/i.test(h));rows=rows.filter(row=>S.items.some(i=>vis.has(i.id)&&i.name===row[ni]))}}
+    const data=($('#etH').checked?[head]:[]).concat(rows);const out=await excelTemplate(bytes,data);await saveFile(f.name.replace(/\.(xlsx|xltx)$/i,'')+' - '+safeName()+'.xlsx',out.bytes);toast(out.rows+' rows exported'+(out.inserted?' ('+out.inserted+' rows added)':''))}catch(e){console.error(e);toast('Could not use that template: '+(e.message||e))}},'Export')};fi.click()}
+/* ---------- ribbon buttons ---------- */
+Object.assign(RIC,{pagesetup:'<rect x="7" y="4" width="18" height="24" rx="2" fill="#fff" stroke="#5b6b80" stroke-width="2"/><path d="M11 10h10M11 14h10M11 18h6" stroke="#8a97a8" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="23" r="5" fill="#2f6fd6"/><path d="M22 20.5v5M19.5 23h5" stroke="#fff" stroke-width="1.6"/>',
+ pdf:'<path d="M8 3h11l6 6v20H8z" fill="#fff" stroke="#c0392b" stroke-width="2"/><path d="M19 3v6h6" fill="none" stroke="#c0392b" stroke-width="2"/><rect x="5" y="15" width="16" height="8" rx="1.5" fill="#d0312d"/><text x="13" y="21.4" font-size="6.4" font-family="Arial" font-weight="700" fill="#fff" text-anchor="middle">PDF</text>',
+ xltpl:'<rect x="4" y="5" width="24" height="22" rx="2" fill="#fff" stroke="#1d7044" stroke-width="2"/><path d="M4 11h24M12 5v22" stroke="#1d7044" stroke-width="1.6"/><path d="M15 16h9M15 20h9M15 24h6" stroke="#2fa35a" stroke-width="2" stroke-linecap="round"/>'});
+addRb('#bRPrint','<button class="rbtn" id="bRSetup" data-ic="pagesetup" title="Page setup: paper, orientation, margins, header, footer and logo"><span>Page<br>Setup</span></button>');
+addRb('#bRHtml','<button class="rbtn" id="bRPdf" data-ic="pdf" title="Save the report as a PDF file"><span>Export<br>to PDF</span></button><button class="rbtn" id="bRXTpl" data-ic="xltpl" title="Fill your own Excel BOQ template between &lt;begin data&gt; and &lt;end data&gt;"><span>Excel<br>Template</span></button>');
+onB('bRSetup',()=>pageSetup());onB('bRPdf',()=>reportPDF());onB('bRXTpl',excelTemplateDlg);
+{const t=document.querySelector('[data-panel="est"] .grp:last-child .btns');if(t&&!$('#bEXTpl')){t.insertAdjacentHTML('beforeend','<button class="rbtn" id="bEXTpl" data-ic="xltpl" title="Export to your Excel BOQ template (&lt;begin data&gt;)"><span>Excel<br>Template</span></button>');const b=$('#bEXTpl');b.insertAdjacentHTML('afterbegin',svgI('xltpl'));b.onclick=excelTemplateDlg}}
+Object.assign(window.__tkd||{},{reportPDF,excelTemplate,pageSetup,syncCalcCols});
 /* ribbon: arrows and mouse wheel when the tools are wider than the window */
 function ribbonArrows(){document.querySelectorAll('.ribbon').forEach(r=>{if(!r.querySelector(':scope>.rba')){const mk=(c,t,d)=>{const b=document.createElement('button');b.className='rba '+c;b.textContent=t;b.title='More tools';b.setAttribute('aria-label','Scroll the toolbar '+(c==='l'?'left':'right'));b.onclick=()=>rbScroll(r,d*Math.max(200,r.clientWidth*.6));return b};r.prepend(mk('l','‹',-1));r.append(mk('r','›',1));
   r.addEventListener('scroll',()=>rbUpd(r),{passive:true});r.addEventListener('wheel',e=>{if(r.scrollWidth>r.clientWidth+2&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){r.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})}rbUpd(r)})}

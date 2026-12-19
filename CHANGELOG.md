@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.8 — 2026-12-20
+Estimating engine like PlanSwift.
+- **Formulas:** `[Takeoff]`, `[Names With Spaces]`, `[..\Parent]`, Pascal-style `IF [Qty] > 20 THEN 'Pump Truck' ELSE 'Direct'`, `IF(a, b, c)`, `AND`, `OR`, `NOT`, `= <> < > <= >=`, `mod`, `div`, text in quotes and `&`, and text functions (`LEN`, `UPPER`, `LEFT`, `RIGHT`, `MID`, `TEXT`, `VALUE`). Parts can use the result of an earlier part by its name.
+- **Formula library (ƒx)** next to every part formula, with the metric QS formulas from the PlanSwift guide (slab m³, sloped roof, blocks, mortar, plaster, paint litres, tiles, rebar, cable drops…).
+- **Custom properties** (was "Variables") now have types: number/formula, text, check box, dropdown list linked to the Lists tab, memo, colour and slider — with unit, group, help text and lock.
+- **Form Designer** and **input form:** choose which inputs are asked when an item or template starts; the form pops up before you draw.
+- **Sub-parts:** add parts inside parts (⤷). In a sub-part `[..\Qty]` is the parent part's quantity.
+- **Template tabs** in the Templates panel: Sample Templates, **Sample Parts** (drag a part onto an item, or click to add it), and your own tabs. New assemblies: Slab C40 - 200mm (the guide's worked example), Strip footing, Pad footing, Gypsum partition, Floor tiling 600×600.
+- **Estimating grid:** multi-select (Ctrl/⌘-click, Shift-click) with bulk change of folder, rate, markup, waste and colour, and bulk delete; **calculated columns**; filter, type, sort and hide-parts; **saved views**; drag items onto a folder. Calculated columns are also in Excel/CSV exports and the column pickers.
+- **Reports:** **Page Setup** (A3/A4/A5/Letter/Legal, orientation, margins, header and footer text, logo, page numbers), a **company logo** in Settings › Company, **Export to PDF**, and **Export to Excel Template** (`<begin data>` … `<end data>`, rows added as needed, your totals and formulas below the data keep working).
+- **Settings:** Digitizer Tablet, License Manager and Analytics pages; reverse mouse-wheel zoom; area fill opacity and line thickness; automatic job backups (Documents › TakeoffDesk › Backups).
+
 ## 2.7 — 2026-12-20
 Works like PlanSwift when drawing.
 - **PlanSwift keys by default:** 1–4 new Area/Linear/Segment/Count, R Record, N New Section, A arc and C close while drawing, O rotate count symbol, F3 Snap, F6 Verify Points, F8 Ortho, F7 Fit, F10 Zoom box, F12 drawing ↔ Estimating, M Magnifier, E/D/S/F pan, = note, B bookmark, Space quick search, Page Up/Down, Alt+drag move, Ctrl/⌘+arrows array copy, right-drag pan.

@@ -22,7 +22,11 @@ The layout is the familiar estimating-desk arrangement: a ribbon of tools across
 - **Recording options (like PlanSwift):** Snap, Ortho (90° or 45°), Freehand tracing, Verify Points (type the exact length and angle after each click), Point-to-Point or Box mode remembered for each tool, and a Magnifier loupe.
 - **Snapping:** endpoints, midpoints and crossing lines on vector PDFs, read from the drawing's line work; on scanned PDFs, TIFs and pictures TakeoffDesk finds line ends, corners and crossings in the picture itself. The cursor stays on a point instead of jumping between neighbours. Short hatch lines and text outlines are filtered out, and you set the threshold. Optional snap anywhere along a line. Hold Shift to draw straight horizontal or vertical lines.
 - **Items:** group, colour, depth / height / thickness, waste %, unit rate. Rates can apply to area, perimeter, length, wall area or volume.
+- **Formulas like PlanSwift:** `[Names With Spaces]`, `[Takeoff]`, `[..\Parent]` references, `IF … THEN … ELSE` (Pascal style) and `IF(a, b, c)`, `AND OR NOT`, comparisons, text in quotes, and parts that use earlier parts by name. Built-in formula library (ƒx) with the common metric QS formulas.
+- **Custom properties:** number/formula, text, check box, dropdown list (from the Lists tab), memo, colour and slider, in groups, with help text — plus a **Form Designer** and an **input form** that pops up when a template starts.
+- **Sub-parts:** parts inside parts, where `[..\Qty]` is the parent part's quantity (e.g. rebar kg from concrete m³).
 - **Assemblies (parts):** give any item parts such as concrete, mesh, blocks or plaster. Each part's quantity comes from a formula (`Area*Depth*1.05`, `roundup(WallArea*12.5)`), and each part can carry a material rate and a labour rate. Add your own variables to use in formulas.
+- **Template tabs:** Sample Templates (incl. Slab C40, strip and pad footings, gypsum partition, floor tiling), **Sample Parts** you drag onto any item, and your own company tabs.
 - **Templates:** concrete slab, blockwork wall, plaster and paint, floor tiling, roof sheeting and doors are built in. Save any item as your own template.
 - **Slope:** set a roof pitch on area items to get the sloped area.
 - **Markups:** text notes, arrows with callout text, highlights, freehand highlighter, revision clouds and dimension lines that show the real length.
@@ -33,6 +37,8 @@ The layout is the familiar estimating-desk arrangement: a ribbon of tools across
 - **Print** a page fitted to the paper or at exact scale.
 - **Pages:** rotate pages 90°, level a crooked scan by any angle, flip a page, open a page in a second window; summary for all pages or just the current page.
 - **Themes:** Auto, Light, Dark, Blue and Gray.
+- **Estimating grid:** Ctrl/⌘-click or Shift-click to select several items and change folder, rate, markup, waste or colour at once; calculated columns; filter, sort, hide parts and saved views; drag items onto folders.
+- **Reports:** Page Setup (paper, orientation, margins, header, footer, company logo), real **PDF export**, and **Export to Excel Template** — fills your own BOQ workbook between `<begin data>` and `<end data>` and keeps your `=SUM` totals.
 - **Estimating:** an estimate grid by folder with cost each, markup %, price each and price total, edited in place.
 - **Reports:** all items by type and folder, by folder, parts list, takeoff by page and quote summary; your own layouts from the **Report designer** (columns, grouping, sorting, filters, totals); print or export to Excel, CSV or HTML. **Estimating › Columns** picks the columns of the Takeoff Summary and the Excel/CSV export.
 - **Claude:** a Claude panel docked beside the drawing checks quantities, suggests parts, reads drawings and writes a BOQ (needs your own API key, Amazon Bedrock, Google Vertex AI or a company gateway).
