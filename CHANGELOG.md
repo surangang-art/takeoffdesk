@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.9 — 2026-12-20
+Automation and revisions, like PlanSwift's Takeoff BOOST — but everything runs on your computer, so confidential drawings never leave it.
+- **Auto Name:** reads each title block and renames pages *Sheet number - Sheet name* (A-101 - First Floor Plan), filing them into discipline folders. Skips pages you renamed; one Undo reverses the run.
+- **Auto Scale:** finds printed scale notes (1:100, 1:20, 1/4" = 1'-0", 1" = 20') and scales the pages; your own scales are never changed.
+- **Auto Bookmark:** turns callouts that name another sheet (SEE A-501, 3/A-501) into clickable hyperlinks and adds bookmarks for detail and section titles.
+- **Auto Count:** drag a box around one symbol; TakeoffDesk finds the others on this page or all pages (including turned symbols), shows green boxes to review, then adds them to a count item.
+- **Comparative overlay:** red = added, blue = deleted, grey = unchanged. **Align overlay** lines the sheets up from two matching points (move, scale and rotate).
+- **Hyperlinks:** draw a link box on any callout to jump to a page or open a web address; right-click to delete.
+- **Copy Pro** (Tools tab): Click & Copy, Copy Offset, Mirror Copy, Rotate Copy, 2D Array.
+- **Markups:** Box, Rubber Stamp, Sticky Tab and Insert Image (Home tab); double-click a stamp or tab to edit it.
+- **DXF import** at true scale ($INSUNITS) — lines, polylines with bulges, circles, arcs, blocks and text, with snapping. **BMP** pictures open too.
+- **QA Checklist** (Reports tab): the guide's 10-point pre-submission check with automatic checks and a printable sign-off sheet, saved with the job.
+
 ## 2.8 — 2026-12-20
 Estimating engine like PlanSwift.
 - **Formulas:** `[Takeoff]`, `[Names With Spaces]`, `[..\Parent]`, Pascal-style `IF [Qty] > 20 THEN 'Pump Truck' ELSE 'Direct'`, `IF(a, b, c)`, `AND`, `OR`, `NOT`, `= <> < > <= >=`, `mod`, `div`, text in quotes and `&`, and text functions (`LEN`, `UPPER`, `LEFT`, `RIGHT`, `MID`, `TEXT`, `VALUE`). Parts can use the result of an earlier part by its name.

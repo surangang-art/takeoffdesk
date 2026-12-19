@@ -15,7 +15,7 @@ The layout is the familiar estimating-desk arrangement: a ribbon of tools across
 ## Features
 
 - **PlanSwift files:** open and save `.SwiftJob` jobs without losing PlanSwift data (see below).
-- **Drawings:** PDF (multi-page, vector), TIF/TIFF (multi-page, LZW and CCITT G4, reads the scan DPI), PNG, JPG.
+- **Drawings:** PDF (multi-page, vector), DXF (true scale), TIF/TIFF (multi-page, LZW and CCITT G4, reads the scan DPI), PNG, JPG, BMP.
 - **Scale:** metric presets (1:1 to 1:2500), imperial presets (decimal feet or feet-and-inches) (1/16" = 1'-0" to 1" = 100'), or **calibrate** from any known dimension (`6000` mm, `12'6"`). Apply to one page or the whole file.
 - **Takeoff tools:** Area, Rectangle, Linear, Segment, Count, Cut-out (deducts from an area), Single Click (fills a closed room; can close door openings up to a width you set), Measure, and **Arc** for curved walls and edges.
 - **Typical pages and items:** multiply everything on a page (a typical floor used 5 times) or give one item a multiplier.
@@ -43,6 +43,12 @@ The layout is the familiar estimating-desk arrangement: a ribbon of tools across
 - **Reports:** all items by type and folder, by folder, parts list, takeoff by page and quote summary; your own layouts from the **Report designer** (columns, grouping, sorting, filters, totals); print or export to Excel, CSV or HTML. **Estimating › Columns** picks the columns of the Takeoff Summary and the Excel/CSV export.
 - **Claude:** a Claude panel docked beside the drawing checks quantities, suggests parts, reads drawings and writes a BOQ (needs your own API key, Amazon Bedrock, Google Vertex AI or a company gateway).
 - **Use your Claude subscription:** no API key? Click **Use my Claude subscription** in the Claude panel, then **Install in Claude Desktop**. Claude Desktop (or Claude Code) then works on the job open in TakeoffDesk with your Claude plan: it reads items and quantities, looks at pages, creates items, adds parts, changes values and adds notes. Changes show at once and Undo reverses them. The connection works only on your computer and uses a secret key that TakeoffDesk makes.
+- **Auto tools (run on your computer, nothing uploaded):** Auto Name (reads title blocks → *A-101 - First Floor Plan*, filed into discipline folders), Auto Scale (reads 1:100 or 1/4" = 1'-0" notes; never overwrites your own scales), Auto Bookmark (sheet hyperlinks from callouts like *SEE A-501*, bookmarks for detail titles) and **Auto Count** (box one symbol, review the green matches, accept — finds rotated symbols too).
+- **Revisions:** Comparative overlay — red = added, blue = deleted, grey = unchanged — and **Align overlay** with two matching points (move, scale and rotate).
+- **Copy Pro:** Click & Copy, Copy Offset, Mirror Copy (opposite hand), Rotate Copy and 2D Array.
+- **More markups:** box, rubber stamps (APPROVED, NOT IN SCOPE, VOID… or your own), sticky tabs, pictures and hyperlinks.
+- **DXF drawings** open at true scale (lines, polylines with arcs, circles, arcs, blocks, text); BMP pictures too.
+- **Pre-bid QA checklist:** the 10-point sign-off with automatic checks (unscaled pages, unpriced or zero items, formula errors, automatic results to review) and a printable sign-off sheet.
 - **Plugins:** small scripts that add buttons, right-click menu items, report columns and drawings on the page, and react to changes, page switches, saves and exports.
 - **Tools:** rotate / flip takeoff, roof pitch calculator, triangulate, batch rename and batch rotate pages, close page, copy page to clipboard.
 - **Appearance:** follows your Mac or Windows light/dark setting and accent colour, with see-through sidebars on the Mac; Green, Green dark, Blue and Gray themes are also available.
