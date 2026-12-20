@@ -7,6 +7,7 @@ use std::sync::Mutex;
 use tauri::{Emitter, Manager};
 
 mod claude_bridge;
+mod excel_link;
 
 const OPENABLE: &[&str] = &[
     "tdjob", "swiftjob", "pdf", "tif", "tiff", "png", "jpg", "jpeg", "webp",
@@ -189,7 +190,10 @@ pub fn run() {
             ai_key_set,
             ai_key_delete,
             claude_bridge::claude_bridge_reply,
-            claude_bridge::claude_bridge_info
+            claude_bridge::claude_bridge_info,
+            excel_link::excel_start,
+            excel_link::excel_trust,
+            excel_link::excel_install
         ])
         .setup(|app| {
             claude_bridge::start(app.handle().clone());

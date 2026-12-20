@@ -1,0 +1,17 @@
+# Compile check for the desktop shell on Mac and Windows (branch "dev" only; no release).
+name: Rust check
+on:
+  push:
+    branches: [dev]
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: cargo check
+        run: cargo check --manifest-path src-tauri/Cargo.toml

@@ -22,7 +22,7 @@ fn waiting() -> &'static Mutex<HashMap<u64, Sender<String>>> {
     WAITING.get_or_init(|| Mutex::new(HashMap::new()))
 }
 
-fn home() -> Option<PathBuf> {
+pub fn home() -> Option<PathBuf> {
     std::env::var_os("HOME")
         .or_else(|| std::env::var_os("USERPROFILE"))
         .map(PathBuf::from)
@@ -121,6 +121,12 @@ fn handle(mut stream: TcpStream, app: &AppHandle, key: &str) -> std::io::Result<
         return reply(&mut stream, 403, r#"{"error":"not allowed"}"#);
     }
     let request: serde_json::Value = serde_json::from_slice(&body).unwrap_or(serde_json::Value::Null);
+    let answer = dispatch(app, &request);
+    reply(&mut stream, 200, &answer)
+}
+
+/// Hand one tool request to the TakeoffDesk window and wait for its answer.
+pub fn dispatch(app: &AppHandle, request: &serde_json::Value) -> String {
     let id = NEXT_ID.fetch_add(1, Ordering::SeqCst);
     let (tx, rx) = channel();
     waiting().lock().unwrap().insert(id, tx);
@@ -132,7 +138,7 @@ fn handle(mut stream: TcpStream, app: &AppHandle, key: &str) -> std::io::Result<
         .recv_timeout(Duration::from_secs(120))
         .unwrap_or_else(|_| r#"{"error":"TakeoffDesk did not answer in time"}"#.to_string());
     waiting().lock().unwrap().remove(&id);
-    reply(&mut stream, 200, &answer)
+    answer
 }
 
 fn reply(stream: &mut TcpStream, code: u16, body: &str) -> std::io::Result<()> {

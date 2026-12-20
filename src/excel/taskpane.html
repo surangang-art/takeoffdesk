@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TakeoffDesk</title>
+<link rel="stylesheet" href="taskpane.css">
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<script>window.TKD_TOKEN='{{TOKEN}}';window.TKD_VERSION='{{VERSION}}';</script>
+<script src="taskpane.js" defer></script>
+</head>
+<body>
+<header>
+  <img src="icon-32.png" alt="" width="24" height="24">
+  <div class="ttl"><b>TakeoffDesk</b><span id="job">Connecting…</span></div>
+  <span id="dot" class="dot" title="Connection to TakeoffDesk"></span>
+</header>
+<section class="bar">
+  <button id="refresh" class="pri" title="Refresh every linked cell from TakeoffDesk">Refresh links</button>
+  <label class="tg" title="Keep linked cells up to date while TakeoffDesk changes"><input type="checkbox" id="auto" checked> Live</label>
+  <span id="nlinks" class="mute"></span>
+</section>
+<section id="cell" class="cell"><span class="mute">Select a cell in the sheet.</span></section>
+<section class="ins">
+  <div class="row"><label>Put into the selected cell</label><select id="field">
+    <option value="qty">Quantity (with waste)</option><option value="takeoff">Takeoff quantity</option><option value="area">Area</option><option value="length">Length</option><option value="perimeter">Perimeter</option><option value="volume">Volume</option><option value="count">Count</option><option value="wallarea">Wall area</option><option value="unit">Unit</option><option value="rate">Rate</option><option value="cost">Cost total</option><option value="price">Price total</option><option value="name">Item name</option><option value="desc">Description</option><option value="folder">Folder</option>
+  </select></div>
+  <div class="row two"><button id="row" title="Name, description, quantity, unit, rate and amount across the row from the selected cell">Insert BOQ row</button><button id="all" title="A table of every item from the selected cell down">Insert all items</button></div>
+  <div class="row two"><button id="newto" title="Start a takeoff in TakeoffDesk named from the selected cell; its quantity goes into the cell on the right">New takeoff from cell</button><select id="ntype"><option value="area">Area</option><option value="linear">Linear</option><option value="segment">Segment</option><option value="count">Count</option></select></div>
+</section>
+<input id="q" type="search" placeholder="Search items">
+<main id="list"><p class="mute pad">Loading items…</p></main>
+<footer class="mute">Click an item to link it to the selected cell. TakeoffDesk must be open. <span id="ver"></span></footer>
+</body>
+</html>

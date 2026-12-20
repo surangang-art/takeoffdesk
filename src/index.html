@@ -484,6 +484,10 @@ body.cp main{grid-template-columns:var(--lw,300px) minmax(0,1fr) var(--rw,330px)
 #acbar{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:8;display:flex;gap:8px;align-items:center;background:var(--panel,#fff);border:1px solid var(--line,#d0d5dd);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.2);padding:8px 12px;font-size:13px}
 .qa td{vertical-align:top;padding:6px 8px}.qa .qas{white-space:nowrap;font-size:12px}
 .gres{margin-top:8px;padding:8px 10px;background:var(--hov,#f3f6fa);border-radius:8px;font-size:13px}
+:root.tiles .rbtn svg.tile{width:30px;height:30px;filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.22));transition:transform .12s ease}
+:root.tiles .rbtn:hover svg.tile{transform:translateY(-1px) scale(1.04)}:root.tiles .rbtn:active svg.tile{transform:scale(.94)}
+:root.tiles .rbtn.dis svg.tile,:root.tiles .rbtn:disabled svg.tile{filter:grayscale(1) opacity(.45)}
+.xlsteps{padding-left:20px;display:grid;gap:8px}.xlsteps button{margin-top:4px}.xlbox{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line,#d6dbe3);border-radius:10px;background:var(--hov,#f3f6fa);margin:8px 0}.xlbox span{font-size:12.5px;color:var(--mute,#667)}.xlbox button{justify-self:start;margin-top:4px}
 </style>
 </head>
 <body>
@@ -4418,6 +4422,126 @@ Object.assign(RIC,{gridtool:'<rect x="4" y="4" width="24" height="24" fill="#e8f
 document.querySelectorAll('[data-ic]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svgI(b.dataset.ic))});
 onB('bAutoRooms',autoTakeoffRooms);onB('bGridT',gridTool);onB('bJoistT',joistTool);onB('bXlLink',xlLinkDlg);
 Object.assign(window.__tkd||{},{gridCalc,gridTool,joistTool,autoTakeoffRooms,xlFill,xlValue,xlLinkDlg,clipLine,clipRect});
+/* ================= 2.11: Excel Live Link add-in (Excel for Mac and Windows) ================= */
+const XL_PORT=47113,XL_BASE='https://localhost:'+XL_PORT;
+function excelManifest(){const u=p=>XL_BASE+'/excel/'+p;return `<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
+  <Id>6f3c1d2e-8a4b-4c5d-9e7f-1a2b3c4d5e6f</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>TakeoffDesk</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="TakeoffDesk"/>
+  <Description DefaultValue="Live link between Excel and the job open in TakeoffDesk on this computer."/>
+  <IconUrl DefaultValue="${u('icon-32.png')}"/>
+  <HighResolutionIconUrl DefaultValue="${u('icon-64.png')}"/>
+  <SupportUrl DefaultValue="https://github.com/surangang-art/takeoffdesk"/>
+  <AppDomains><AppDomain>${XL_BASE}</AppDomain></AppDomains>
+  <Hosts><Host Name="Workbook"/></Hosts>
+  <DefaultSettings><SourceLocation DefaultValue="${u('taskpane.html')}"/></DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="TKD.GS.Title"/>
+            <Description resid="TKD.GS.Desc"/>
+            <LearnMoreUrl resid="TKD.Help.Url"/>
+          </GetStarted>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="TKD.Group">
+                <Label resid="TKD.Group.Label"/>
+                <Icon><bt:Image size="16" resid="TKD.Icon16"/><bt:Image size="32" resid="TKD.Icon32"/><bt:Image size="80" resid="TKD.Icon80"/></Icon>
+                <Control xsi:type="Button" id="TKD.Open">
+                  <Label resid="TKD.Button.Label"/>
+                  <Supertip><Title resid="TKD.Button.Label"/><Description resid="TKD.Button.Tip"/></Supertip>
+                  <Icon><bt:Image size="16" resid="TKD.Icon16"/><bt:Image size="32" resid="TKD.Icon32"/><bt:Image size="80" resid="TKD.Icon80"/></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>TakeoffDeskPane</TaskpaneId><SourceLocation resid="TKD.Pane.Url"/></Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="TKD.Icon16" DefaultValue="${u('icon-16.png')}"/>
+        <bt:Image id="TKD.Icon32" DefaultValue="${u('icon-32.png')}"/>
+        <bt:Image id="TKD.Icon80" DefaultValue="${u('icon-80.png')}"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="TKD.Pane.Url" DefaultValue="${u('taskpane.html')}"/>
+        <bt:Url id="TKD.Help.Url" DefaultValue="https://github.com/surangang-art/takeoffdesk"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="TKD.Group.Label" DefaultValue="TakeoffDesk"/>
+        <bt:String id="TKD.Button.Label" DefaultValue="TakeoffDesk"/>
+        <bt:String id="TKD.GS.Title" DefaultValue="TakeoffDesk live link is ready"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="TKD.Button.Tip" DefaultValue="Link cells to the takeoff open in TakeoffDesk and keep them up to date."/>
+        <bt:String id="TKD.GS.Desc" DefaultValue="Click TakeoffDesk on the Home tab. TakeoffDesk must be open on this computer."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
+`}
+/* requests from the Excel add-in (they arrive through the same channel as Claude Desktop's) */
+function xlFields(it){const q=qty(it);const n=v=>typeof v==='number'&&Number.isFinite(v)?+v.toFixed(4):0;
+ return {qty:n(q.ww),takeoff:n(q.main),area:n(q.area||q.flat),length:n(q.len),perimeter:n(q.per),volume:n(q.vol),count:n(q.cnt),wallarea:n(q.area),unit:q.bunit||'',rate:n(num(it.props.cost)),cost:n(q.total),price:n(q.price),name:it.name,desc:it.desc||'',folder:it.group||'General'}}
+const XL_SEEN={at:0};
+{const _bt=bridgeTool;bridgeTool=async function(name,a){a=a||{};XL_SEEN.at=Date.now();
+ if(name==='xl_items')return {json:{job:S.name||'',units:u().len,items:S.items.map(it=>({id:it.id,name:it.name,folder:it.group||'General',type:it.seg?'segment':it.type,color:it.color,fields:xlFields(it)}))}};
+ if(name==='xl_values')return {json:{values:(a.links||[]).map(l=>{const it=S.items.find(i=>i.id===l.id)||S.items.find(i=>i.name===l.name);if(!it)return {err:'not in TakeoffDesk'};const f=xlFields(it);return l.field in f?{v:f[l.field]}:{err:'unknown field'}})}};
+ if(name==='xl_focus'){const it=S.items.find(i=>i.id===a.id);if(!it)return {error:'That item is not in the open job'};S.sel=it.id;renderAll();try{gotoItem(it.name)}catch(e){}await xlFocusWin();return {json:{ok:true}}}
+ if(name==='xl_create'){const t=['area','linear','segment','count'].includes(a.type)?a.type:'area';commit();const it=newItem(t==='segment'?'linear':t,String(a.name||'New item').slice(0,80));if(t==='segment')it.seg=true;S.sel=it.id;changed();renderAll();setTool(t==='segment'?'segment':t);await xlFocusWin();toast('From Excel: draw “'+it.name+'”');return {json:{id:it.id}}}
+ return _bt(name,a)}}
+async function xlFocusWin(){try{const w=window.__TAURI__&&window.__TAURI__.window&&window.__TAURI__.window.getCurrentWindow();if(w){try{await w.unminimize()}catch(e){}try{await w.show()}catch(e){}await w.setFocus()}}catch(e){}}
+async function xlStart(){if(!IS_TAURI)return {running:false,error:'Open the TakeoffDesk app on Mac or Windows'};try{const r=await tInvoke('excel_start');if(r&&r.running)try{localStorage.setItem('tkd:excelOn','1')}catch(e){}return r}catch(e){return {running:false,error:String(e)}}}
+if(IS_TAURI){try{if(localStorage.getItem('tkd:excelOn')==='1')setTimeout(()=>xlStart(),1500)}catch(e){}}
+async function excelAddinDlg(){const ov=modal(`<h3>Excel add-in — two-way live link</h3><p>Works in <b>Excel for Mac and Excel for Windows</b> (Microsoft 365 or Excel 2019 and later). Link cells to takeoff items, keep them up to date while you measure, jump from a cell to the drawing, and start a takeoff from an Excel row.</p>
+ <ol class="xlsteps"><li><b>Start the link</b> <span id="xlS1" class="mute">…</span></li><li><b>Approve the local certificate</b> — once. It only works for this computer (localhost), so Excel can open the add-in securely. <span id="xlS2" class="mute"></span><br><button class="b" data-x="trust">Approve certificate…</button></li><li><b>Add TakeoffDesk to Excel</b> <span id="xlS3" class="mute"></span><br><button class="b" data-x="inst">Install in Excel</button></li><li>Open (or restart) Excel, then: <b>Mac:</b> Insert › My Add-ins › Developer Add-ins › TakeoffDesk. <b>Windows:</b> Home › Add-ins (or Insert › My Add-ins) › Developer Add-ins › TakeoffDesk. A <b>TakeoffDesk</b> button appears on Excel's Home tab.</li></ol>
+ <p class="mute" style="font-size:12px">In the add-in: select a cell and click an item to link it; <b>Insert BOQ row</b> or <b>Insert all items</b> builds a linked bill; <b>New takeoff from cell</b> starts measuring the item named in that cell. Links are saved in the workbook and refresh live while TakeoffDesk is open. Nothing leaves this computer.</p>`,null,'Close');const no=ov.querySelector('[data-m=no]');if(no)no.remove();
+ const st=async()=>{const r=await xlStart();ov.querySelector('#xlS1').innerHTML=r.running?'<span style="color:var(--okfg,#2f9e44)">● running on this computer</span>':'<span style="color:#c0392b">'+esc(r.error||'not running')+'</span>';ov.querySelector('#xlS2').innerHTML=r.trusted?'<span style="color:var(--okfg,#2f9e44)">✓ approved</span>':'';return r};await st();
+ ov.addEventListener('click',async e=>{const x=e.target.closest('[data-x]');if(!x)return;
+  if(x.dataset.x==='trust'){x.disabled=true;toast(IS_MAC?'Enter your Mac password to approve the certificate':'Click Yes in the Windows security message');const r=await tInvoke('excel_trust').catch(er=>({ok:false,message:String(er)}));x.disabled=false;ov.querySelector('#xlS2').innerHTML=r.ok?'<span style="color:var(--okfg,#2f9e44)">✓ approved</span>':'<span style="color:#c0392b">Not approved'+(r.message?' — '+esc(String(r.message).slice(0,120)):'')+'</span>'}
+  if(x.dataset.x==='inst'){const r=await tInvoke('excel_install',{manifest:excelManifest()}).catch(er=>({ok:false,message:String(er)}));ov.querySelector('#xlS3').innerHTML=r.ok?'<span style="color:var(--okfg,#2f9e44)">✓ added — restart Excel if it is open</span>':'<span style="color:#c0392b">'+esc(r.message||'could not install')+'</span>'}})}
+/* the Excel Link dialog gets a second route: the live add-in */
+{const _xd=xlLinkDlg;xlLinkDlg=async function(){await _xd.apply(this,arguments);const ov=[...document.querySelectorAll('.ov')].pop();if(!ov)return;const p=ov.querySelector('p');if(p)p.insertAdjacentHTML('beforebegin','<div class="xlbox"><b>Two-way live link inside Excel</b><span>Excel for Mac and Windows — links refresh while you measure, jump from a cell to the drawing, start takeoffs from Excel rows.</span><button class="b pri" data-x="addin">Set up the Excel add-in…</button></div><p class="mute" style="font-size:12px;margin:8px 0 4px">Or fill a workbook file (one way):</p>');
+ ov.addEventListener('click',e=>{if(e.target.closest('[data-x=addin]')){ov.remove();excelAddinDlg()}})}}
+Object.assign(window.__tkd||{},{excelManifest,excelAddinDlg,xlFields});
+/* ================= 2.11: iOS-style ribbon icons (rounded-square tiles) ================= */
+const TILE_PATH='M16 .8C5.1.8.8 5.1.8 16S5.1 31.2 16 31.2 31.2 26.9 31.2 16 26.9.8 16 .8z';
+const hexRGB=h=>{h=String(h).trim().toLowerCase();if(h==='white')h='#fff';if(h==='black')h='#000';const m=h.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/);if(!m)return null;let x=m[1];if(x.length===3)x=x.split('').map(c=>c+c).join('');return [parseInt(x.slice(0,2),16),parseInt(x.slice(2,4),16),parseInt(x.slice(4,6),16)]};
+const rgbHSL=([r,g,b])=>{r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,s,l]};
+const hsl=(h,s,l)=>`hsl(${Math.round(h)} ${Math.round(s*100)}% ${Math.round(l*100)}%)`;
+const lumOf=c=>{const v=c.map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+const ICON_HUE={claude:[22,.62,.52],cltop:[22,.62,.52]};
+function tileColor(k,markup){if(ICON_HUE[k])return ICON_HUE[k];const cnt=new Map();for(const m of markup.matchAll(/(?:fill|stroke|stop-color)="(#[0-9a-fA-F]{3,6})"/g)){const c=hexRGB(m[1]);if(!c)continue;const [h,s,l]=rgbHSL(c);if(s<.3||l<.18||l>.8)continue;const key=Math.round(h/12);const w=(cnt.get(key)||{w:0,h:0,s:0,l:0,n:0});w.w+=1+s;w.h+=h;w.s+=s;w.l+=l;w.n++;cnt.set(key,w)}
+ let best=null;for(const v of cnt.values())if(!best||v.w>best.w)best=v;if(!best)return [215,.08,.52];return [best.h/best.n,Math.min(.85,Math.max(.45,best.s/best.n)),Math.min(.56,Math.max(.4,best.l/best.n))]}
+let tileSeq=0;const TILES=new Map();
+function tileSVG(k){if(TILES.has(k))return TILES.get(k);const src=RIC[k];if(!src)return '';const [h,s,l]=tileColor(k,src);const base=hsl(h,s,l);
+ const doc=new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${src}</svg>`,'image/svg+xml');let sawDark=false;
+ const walk=el=>{for(const n of [...el.children]){if(n.tagName==='defs'||n.tagName==='linearGradient'||n.tagName==='radialGradient'){continue}
+   for(const at of ['fill','stroke']){let v=n.getAttribute(at);if(v==null||v==='none'||v==='transparent')continue;const c=hexRGB(v);
+    if(!c){n.setAttribute(at,'#fff');continue}const L=lumOf(c),pure=c[0]>245&&c[1]>245&&c[2]>245;
+    if(pure&&sawDark){n.setAttribute(at,base)}else if(L>.7){n.setAttribute(at,'#fff');n.setAttribute(at+'-opacity',pure?'.32':'.38')}else{n.setAttribute(at,'#fff');if(at==='fill'&&L<.5)sawDark=true}}
+   if(n.tagName==='text'&&!n.getAttribute('fill'))n.setAttribute('fill','#fff');walk(n)}};
+ walk(doc.documentElement);const glyph=[...doc.documentElement.childNodes].map(n=>new XMLSerializer().serializeToString(n)).join('').replace(/ xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g,'');
+ const id='tg'+(tileSeq++);const out=`<svg class="tile" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hsl(h,Math.min(1,s+.04),Math.min(.72,l+.12))}"/><stop offset="1" stop-color="${hsl(h,s,Math.max(.3,l-.05))}"/></linearGradient></defs><path d="${TILE_PATH}" fill="url(#${id})"/><path d="${TILE_PATH}" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".6"/><g transform="translate(16 16.2) scale(.64) translate(-16 -16)">${glyph}</g></svg>`;
+ TILES.set(k,out);return out}
+const iconKey=svg=>{const b=svg.closest('[data-ic]');return b&&b.dataset.ic};
+function tileRibbon(root){if((SET.iconStyle||'tile')!=='tile')return;(root||document).querySelectorAll('.ribbon .rbtn svg:not(.tile),#ribbon .rbtn svg:not(.tile),.rbtn>svg:not(.tile)').forEach(svg=>{const k=iconKey(svg)||svg.dataset.ic;if(!k||!RIC[k])return;const t=tileSVG(k);if(!t)return;const w=document.createElement('span');w.innerHTML=t;const n=w.firstElementChild;svg.replaceWith(n)})}
+function untileRibbon(){document.querySelectorAll('.rbtn svg.tile').forEach(svg=>{const k=iconKey(svg);if(!k)return;const w=document.createElement('span');w.innerHTML=svgI(k);svg.replaceWith(w.firstElementChild)})}
+document.documentElement.classList.toggle('tiles',(SET.iconStyle||'tile')==='tile');
+tileRibbon();
+new MutationObserver(ms=>{if((SET.iconStyle||'tile')!=='tile')return;for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.matches&&n.matches('.rbtn,.rbtn *,svg')||n.querySelector&&n.querySelector('.rbtn svg')){tileRibbon(n.closest?n.closest('.grp,.ribbon')||n:n);return}}}).observe(document.querySelector('#ribbon')||document.body,{childList:true,subtree:true});
+function setIconStyle(v){SET.iconStyle=v;saveSET();document.documentElement.classList.toggle('tiles',v==='tile');if(v==='tile')tileRibbon();else untileRibbon()}
+{const _rs=renderSettings;renderSettings=function(){_rs.apply(this,arguments);if(S.setSec!=='interface')return;const host=document.querySelector('section[data-view="set"]');if(!host||host.querySelector('#icoStyle'))return;const h2=[...host.querySelectorAll('h2')].find(h=>/Interface/.test(h.textContent));if(!h2)return;
+ const d=document.createElement('label');d.className='fld';d.style.maxWidth='420px';d.innerHTML=`<span>Ribbon icon style</span><select id="icoStyle"><option value="tile"${(SET.iconStyle||'tile')==='tile'?' selected':''}>Rounded tiles (like iPhone and Mac apps)</option><option value="classic"${SET.iconStyle==='classic'?' selected':''}>Classic (version 2.10 and earlier)</option></select>`;h2.parentNode.appendChild(d);d.querySelector('select').onchange=e=>{setIconStyle(e.target.value);toast(e.target.value==='tile'?'Rounded tile icons':'Classic icons')}}}
+Object.assign(window.__tkd||{},{tileSVG,tileRibbon,setIconStyle});
 /* ribbon: arrows and mouse wheel when the tools are wider than the window */
 function ribbonArrows(){document.querySelectorAll('.ribbon').forEach(r=>{if(!r.querySelector(':scope>.rba')){const mk=(c,t,d)=>{const b=document.createElement('button');b.className='rba '+c;b.textContent=t;b.title='More tools';b.setAttribute('aria-label','Scroll the toolbar '+(c==='l'?'left':'right'));b.onclick=()=>rbScroll(r,d*Math.max(200,r.clientWidth*.6));return b};r.prepend(mk('l','‹',-1));r.append(mk('r','›',1));
   r.addEventListener('scroll',()=>rbUpd(r),{passive:true});r.addEventListener('wheel',e=>{if(r.scrollWidth>r.clientWidth+2&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){r.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})}rbUpd(r)})}
