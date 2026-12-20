@@ -9,6 +9,7 @@ use tauri::{Emitter, Manager};
 mod claude_bridge;
 mod excel_link;
 mod shared;
+mod native_pdf;
 
 const OPENABLE: &[&str] = &[
     "tdjob", "swiftjob", "pdf", "tif", "tiff", "png", "jpg", "jpeg", "webp",
@@ -201,7 +202,10 @@ pub fn run() {
             shared::shared_read,
             shared::shared_write,
             shared::shared_lock,
-            shared::shared_unlock
+            shared::shared_unlock,
+            native_pdf::pdf_native_open,
+            native_pdf::pdf_native_render,
+            native_pdf::pdf_native_close
         ])
         .setup(|app| {
             claude_bridge::start(app.handle().clone());
