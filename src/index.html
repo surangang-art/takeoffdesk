@@ -495,6 +495,12 @@ body.cp main{grid-template-columns:var(--lw,300px) minmax(0,1fr) var(--rw,330px)
 .sced{display:grid;grid-template-columns:180px 1fr;gap:10px;min-height:52vh}.scside{display:flex;flex-direction:column;gap:6px}.scl{display:flex;flex-direction:column;gap:2px;flex:1;overflow:auto;max-height:44vh}.scit{text-align:left;padding:6px 8px;border-radius:8px;border:0;background:transparent;cursor:pointer;font-size:12.5px}.scit.on{background:var(--hov,#e8f0fd);font-weight:600}.scmain{display:flex;flex-direction:column;gap:6px;min-width:0}#scC{flex:1;min-height:240px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border-radius:10px;border:1px solid var(--line,#d6dbe3);background:#1d2127;color:#e6edf3;tab-size:2;resize:vertical}.scbar{display:flex;gap:6px;align-items:center}.scout{max-height:140px;min-height:48px;overflow:auto;margin:0;padding:8px 10px;border-radius:8px;background:var(--hov,#f3f6fa);font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}.scout.err{color:#c0392b}
 .ov table.zebra tr:nth-child(even) td{background:#f7f9fb}
 .lwrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px}.lwrow .inu{display:flex;align-items:center;gap:4px}.lwrow .inu input{flex:1;min-width:0}.lwrow .inu em{font-style:normal;font-size:12px;color:var(--mute,#778)}
+#pvpanel{position:absolute;right:12px;top:12px;width:340px;max-height:calc(100% - 24px);display:flex;flex-direction:column;background:var(--bg2,#fff);border:1px solid var(--line,#d6dbe3);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:30;overflow:hidden}
+#pvpanel .pvh{padding:10px 12px 4px;display:flex;flex-direction:column;gap:2px}#pvpanel .pvh span{font-size:12px}#pvpanel .pvn{margin:0 12px 6px;font-size:12px;color:var(--mute,#667)}
+#pvpanel .pvl{overflow:auto;padding:0 8px;display:flex;flex-direction:column;gap:2px}#pvpanel .pvr{display:grid;grid-template-columns:auto 12px 1fr auto;gap:8px;align-items:center;padding:6px;border-radius:8px;cursor:pointer}#pvpanel .pvr:hover{background:var(--hov,#f1f4f8)}
+#pvpanel .pvr i{width:12px;height:12px;border-radius:3px}#pvpanel .pvr span{display:flex;flex-direction:column;min-width:0}#pvpanel .pvr b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pvpanel .pvr small{font-size:11.5px;color:var(--mute,#667)}
+#pvpanel .pvf{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line,#e3e7ee);align-items:center}#pvpanel .b.sm{padding:2px 7px;font-size:12px}
+.wtl{display:flex;flex-direction:column;gap:4px;max-height:34vh;overflow:auto;margin:6px 0 10px;padding:6px;border:1px solid var(--line,#d6dbe3);border-radius:10px}.wtr{display:grid!important;grid-template-columns:auto 12px 1fr;gap:8px;align-items:center}.wtr i{width:12px;height:12px;border-radius:3px}.wtr span{display:flex;flex-direction:column}.wtr small{font-size:11.5px;color:var(--mute,#667)}
 </style>
 </head>
 <body>
@@ -4601,10 +4607,24 @@ async function autoWallsDlg(){const pg=S.cur;if(!pg)return toast('Open a drawing
  <p class="mute" style="font-size:12px">Each wall thickness becomes its own linear item (Wall 200 mm…), each door width its own count (Door 900…), in the folder <b>Auto Takeoff</b>. Every result is normal takeoff — check it, delete strays, or draw what was missed. Hatching, furniture and dimension lines can add strays; walls drawn as single lines are not found.</p>`,async()=>{
   const g=id=>ov.querySelector(id);const o={tmin:fromU(g('#awT1').value),tmax:fromU(g('#awT2').value),lmin:fromU(g('#awL').value),dmin:0.5,dmax:1.3,box:g('#awBox').checked?vb:null};const wantW=g('#awW').checked,wantD=g('#awD').checked,wantT=g('#awTg').checked,dbl=g('#awDD').checked,H=g('#awH').value.trim();
   if(!(o.tmax>o.tmin)||!(o.lmin>0))return toast('Check the wall sizes');await autoWalls(pg,o,{wantW,wantD,wantT,dbl,H})},'Take off')}
+/* door swings drawn as chains of short straight lines (how AutoCAD often exports arcs) */
+async function polyArcs(pg,k,o){const G=await pageGeom(pg);if(!G)return [];const maxSeg=Math.max(0.35,o.dmax*0.45)/k,q=v=>Math.round(v*20)/20,key=(x,y)=>q(x)+','+q(y);
+ const ends=new Map();const short=[];for(let s=0;s<G.n;s++){const l=Math.hypot(G.x2[s]-G.x1[s],G.y2[s]-G.y1[s]);if(l<1e-4||l>maxSeg)continue;short.push(s);for(const [x,y] of [[G.x1[s],G.y1[s]],[G.x2[s],G.y2[s]]]){const kk=key(x,y);if(!ends.has(kk))ends.set(kk,[]);ends.get(kk).push(s)}}
+ const used=new Set(),out=[];const other=(s,kk)=>{const a=key(G.x1[s],G.y1[s]);return a===kk?[G.x2[s],G.y2[s]]:[G.x1[s],G.y1[s]]};
+ for(const s0 of short){if(used.has(s0))continue;used.add(s0);let pts=[[G.x1[s0],G.y1[s0]],[G.x2[s0],G.y2[s0]]];
+  for(const dir of [1,0]){for(let guard=0;guard<200;guard++){const tip=dir?pts[pts.length-1]:pts[0];const kk=key(tip[0],tip[1]);const nx=(ends.get(kk)||[]).filter(s=>!used.has(s));if(nx.length!==1||(ends.get(kk)||[]).length>2)break;used.add(nx[0]);const p=other(nx[0],kk);if(dir)pts.push(p);else pts.unshift(p)}}
+  if(pts.length<4)continue;
+  /* circle through first, middle and last point, every point on it */
+  const A=pts[0],B=pts[pts.length>>1],C=pts[pts.length-1];const d=2*(A[0]*(B[1]-C[1])+B[0]*(C[1]-A[1])+C[0]*(A[1]-B[1]));if(Math.abs(d)<1e-9)continue;
+  const ux=((A[0]**2+A[1]**2)*(B[1]-C[1])+(B[0]**2+B[1]**2)*(C[1]-A[1])+(C[0]**2+C[1]**2)*(A[1]-B[1]))/d,uy=((A[0]**2+A[1]**2)*(C[0]-B[0])+(B[0]**2+B[1]**2)*(A[0]-C[0])+(C[0]**2+C[1]**2)*(B[0]-A[0]))/d;
+  const r=Math.hypot(A[0]-ux,A[1]-uy),rm=r*k;if(rm<o.dmin||rm>o.dmax)continue;if(pts.some(p=>Math.abs(Math.hypot(p[0]-ux,p[1]-uy)-r)>Math.max(r*0.04,0.3)))continue;
+  let sw=0;for(let i=1;i<pts.length;i++){let a=Math.atan2(pts[i][1]-uy,pts[i][0]-ux)-Math.atan2(pts[i-1][1]-uy,pts[i-1][0]-ux);while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;sw+=a}
+  const deg=Math.abs(sw)*180/Math.PI;if(deg<75||deg>105)continue;out.push({c:[ux,uy],s:A,e:C,r,w:rm})}
+ return out}
 async function autoWalls(pg,o,w){const k=pg.scale;await buildSnaps(pg);const inB=p=>!o.box||(p[0]>=o.box[0]&&p[0]<=o.box[2]&&p[1]>=o.box[1]&&p[1]<=o.box[3]);commit();const res={walls:0,len:0,doors:0,tags:0,items:[]};const nm=v=>S.units==='metric'?Math.round(v*1000)+' mm':(v*3.280839895*12).toFixed(0)+'"';
  const getItem=(type,name,setup)=>{let it=S.items.find(i=>i.name===name&&i.group==='Auto Takeoff'&&i.type===type);if(!it){it=newItem(type,name);it.group='Auto Takeoff';it.autoTakeoff=true;if(setup)setup(it);res.items.push(it)}return it};
  if(w.wantW){const walls=findWalls(pg.rawSegs||[],k,o);for(const c of walls){const t=Math.round(c.t/0.025)*0.025||c.t;const it=getItem('linear','Wall '+nm(t),it=>{it.seg=true;it.props.thick=String(+t.toFixed(3));if(w.H)it.props.height=w.H;it.props.basis='area'});it.shapes.push({pg:pg.id,pts:[c.a,c.b]});res.walls++;res.len+=dist(c.a,c.b)*k}}
- if(w.wantD){let arcs=(findDoorArcs(await pageCurves(pg),k,o)).filter(a=>inB(a.c));const pairs=[];
+ if(w.wantD){let arcs=findDoorArcs(await pageCurves(pg),k,o);for(const p of await polyArcs(pg,k,o))if(!arcs.some(b=>Math.hypot(b.c[0]-p.c[0],b.c[1]-p.c[1])<p.r*0.1&&Math.abs(b.r-p.r)<p.r*0.1))arcs.push(p);arcs=arcs.filter(a=>inB(a.c));const pairs=[];
   if(w.dbl){const left=new Set(arcs);for(const a of arcs){if(!left.has(a))continue;const ends=[a.s,a.e];const b=[...left].find(b=>b!==a&&Math.abs(b.w-a.w)<0.25&&[b.s,b.e].some(p=>ends.some(q=>dist(p,q)*k<0.06))&&dist(a.c,b.c)*k>a.w*1.4);if(b){left.delete(a);left.delete(b);pairs.push([a,b])}}arcs=[...left]}
   for(const a of arcs){const wd=Math.round(a.w/0.05)*0.05;getItem('count','Door '+nm(wd)).shapes.push({pg:pg.id,pts:[a.c]});res.doors++}
   for(const [a,b] of pairs){const wd=Math.round((a.w+b.w)/0.05)*0.05;getItem('count','Double door '+nm(wd)).shapes.push({pg:pg.id,pts:[[(a.c[0]+b.c[0])/2,(a.c[1]+b.c[1])/2]]});res.doors++}}
@@ -5004,6 +5024,275 @@ function drawLinear(c,it,sh,v,pg,isSel,sSel){const L=lineSpec(it),k=pg.scale,lw0
  box.querySelector('#lwV').addEventListener('change',()=>{changed();renderSummary();autosave()});
  box.querySelector('#lwS').addEventListener('change',e=>{it.props.lside=e.target.value;changed();draw();autosave()});}}
 Object.assign(window.__tkd||{},{pdfRenderTo,nativeRender,litePage,lineSpec,offsetLine,drawLinear,NPDF});
+/* ================= 3.2: layer-smart Auto Takeoff — geometry with CAD layers and colours, legend reader ================= */
+const hexOf=a=>{if(typeof a[0]==='string')return a[0].toLowerCase();const h=v=>Math.max(0,Math.min(255,Math.round(+v||0))).toString(16).padStart(2,'0');return '#'+h(a[0])+h(a[1])+h(a[2])};
+const baseLayer=n=>String(n||'').split('|').pop().trim();
+/* every line of a PDF page with its layer, colour and line weight (pictures skipped) */
+async function pageGeom(pg){if(pg.geom)return pg.geom;if(pg.kind!=='pdf'||!pdfjs)return null;
+ const lp=await litePage(pg);const f=S.files[pg.fileId];let oc=null;try{const d=await f.liteP;oc=d&&d.getOptionalContentConfig?await d.getOptionalContentConfig():null}catch(e){}
+ const ol=await lp.getOperatorList();const O=pdfjs.OPS,vt=pg.vp.transform;
+ let cap=1<<16,n=0;let X1=new Float32Array(cap),Y1=new Float32Array(cap),X2=new Float32Array(cap),Y2=new Float32Array(cap),LW=new Float32Array(cap),LA=new Uint16Array(cap),CO=new Uint32Array(cap),FL=new Uint8Array(cap),CU=new Uint8Array(cap),PA=new Uint32Array(cap);
+ const grow=()=>{cap*=2;const g=(A,T)=>{const b=new T(cap);b.set(A);return b};X1=g(X1,Float32Array);Y1=g(Y1,Float32Array);X2=g(X2,Float32Array);Y2=g(Y2,Float32Array);LW=g(LW,Float32Array);LA=g(LA,Uint16Array);CO=g(CO,Uint32Array);FL=g(FL,Uint8Array);CU=g(CU,Uint8Array);PA=g(PA,Uint32Array)};
+ const layers=['(none)'],lidx=new Map([['(none)',0]]);const lay=name=>{if(!lidx.has(name)){lidx.set(name,layers.length);layers.push(name)}return lidx.get(name)};
+ const cols=[],cidx=new Map();const col=h=>{if(!cidx.has(h)){cidx.set(h,cols.length);cols.push(h)}return cidx.get(h)};
+ const fills=[];let m=[1,0,0,1,0,0];const st=[];const mk=[];let sc='#000000',fc='#000000',lw=0,pid=0,hasOC=false;
+ const P=(x,y)=>apT(apT([x,y],m),vt);const curL=()=>{for(let i=mk.length-1;i>=0;i--)if(mk[i]!=null)return mk[i];return 0};
+ const ocName=p=>{if(!p)return null;const id=p.id||(p.ids&&p.ids[0])||p;try{const g=oc&&oc.getGroup&&oc.getGroup(id);if(g&&g.name)return g.name}catch(e){}return typeof id==='string'?id:null};
+ const PAINT=new Set([O.stroke,O.closeStroke,O.fill,O.eoFill,O.fillStroke,O.eoFillStroke,O.closeFillStroke,O.closeEOFillStroke,O.endPath]);
+ for(let i=0;i<ol.fnArray.length;i++){const fn=ol.fnArray[i],a=ol.argsArray[i];
+  if(fn===O.save)st.push([m,sc,fc,lw]);else if(fn===O.restore){const s=st.pop();if(s)[m,sc,fc,lw]=s}else if(fn===O.transform)m=mulT(m,a);
+  else if(fn===O.paintFormXObjectBegin){st.push([m,sc,fc,lw]);if(a&&Array.isArray(a[0])&&a[0].length===6)m=mulT(m,a[0])}else if(fn===O.paintFormXObjectEnd){const s=st.pop();if(s)[m,sc,fc,lw]=s}
+  else if(fn===O.beginMarkedContentProps){if(a&&a[0]==='OC'){hasOC=true;const nm=ocName(a[1]);mk.push(nm?lay(nm):null)}else mk.push(null)}
+  else if(fn===O.beginMarkedContent)mk.push(null);else if(fn===O.endMarkedContent)mk.pop();
+  else if(fn===O.setStrokeRGBColor)sc=hexOf(a);else if(fn===O.setFillRGBColor)fc=hexOf(a);
+  else if(fn===O.setStrokeGray)sc=hexOf([a[0]*255,a[0]*255,a[0]*255]);else if(fn===O.setFillGray)fc=hexOf([a[0]*255,a[0]*255,a[0]*255]);
+  else if(fn===O.setLineWidth)lw=+a[0]||0;
+  else if(fn===O.constructPath){const paint=typeof a[0]==='number'?a[0]:ol.fnArray[i+1];if(!PAINT.has(paint)||paint===O.endPath)continue;
+   const stroke=paint===O.stroke||paint===O.closeStroke||paint===O.fillStroke||paint===O.eoFillStroke||paint===O.closeFillStroke||paint===O.closeEOFillStroke;const fill=!stroke||paint===O.fillStroke||paint===O.eoFillStroke||paint===O.closeFillStroke||paint===O.closeEOFillStroke;
+   const L=curL(),C=col(stroke?sc:fc),k=Math.sqrt(Math.abs((m[0]*m[3]-m[1]*m[2])*(vt[0]*vt[3]-vt[1]*vt[2]))),W=lw*k;pid++;
+   let cur=null,start=null,poly=fill?[]:null;const add=(p,q,cv)=>{if(n>=cap)grow();X1[n]=p[0];Y1[n]=p[1];X2[n]=q[0];Y2[n]=q[1];LW[n]=W;LA[n]=L;CO[n]=C;FL[n]=stroke?0:1;CU[n]=cv?1:0;PA[n]=pid;n++};
+   for(const q of pathOps(a,O)){const t=q[0];
+    if(t==='M'){cur=P(q[1],q[2]);start=cur;if(poly&&poly.length>2){fills.push({pts:poly,lay:L,col:col(fc)});}if(poly)poly=[cur]}
+    else if(t==='L'){const p=P(q[1],q[2]);if(cur)add(cur,p);cur=p;if(poly)poly.push(p)}
+    else if(t==='C'){const p0=cur,c1=P(q[1],q[2]),c2=P(q[3],q[4]),p=P(q[5],q[6]);if(p0){let prev=p0;for(let s=1;s<=4;s++){const u=s/4,v=1-u;const pt=[v*v*v*p0[0]+3*v*v*u*c1[0]+3*v*u*u*c2[0]+u*u*u*p[0],v*v*v*p0[1]+3*v*v*u*c1[1]+3*v*u*u*c2[1]+u*u*u*p[1]];add(prev,pt,1);prev=pt;if(poly)poly.push(pt)}}cur=p}
+    else if(t==='Z'){if(cur&&start&&(cur[0]!==start[0]||cur[1]!==start[1]))add(cur,start);cur=start}
+    else if(t==='R'){const x=q[1],y=q[2],w=q[3],h=q[4];const r=[P(x,y),P(x+w,y),P(x+w,y+h),P(x,y+h)];for(let j=0;j<4;j++)add(r[j],r[(j+1)%4]);if(fill)fills.push({pts:r,lay:L,col:col(fc)});cur=start=r[0]}}
+   if(poly&&poly.length>2)fills.push({pts:poly,lay:L,col:col(fc)})}}
+ const sl=(A)=>A.slice(0,n);
+ pg.geom={n,x1:sl(X1),y1:sl(Y1),x2:sl(X2),y2:sl(Y2),lw:sl(LW),lay:sl(LA),col:sl(CO),fill:sl(FL),curve:sl(CU),path:sl(PA),layers,cols,fills,hasOC};return pg.geom}
+/* ---------- legend reader: rows of "swatch | label" under a LEGEND heading ---------- */
+function textLines(T){const t=T.slice().sort((a,b)=>(a.y+a.h/2)-(b.y+b.h/2)||a.x-b.x);const rows=[];
+ for(const x of t){const cy=x.y+x.h/2;const r=rows.find(r=>Math.abs(r.cy-cy)<Math.max(r.h,x.h)*0.5&&x.x<r.x1+x.h*3&&x.x+x.w>r.x0-x.h*3);if(r){r.items.push(x);r.x0=Math.min(r.x0,x.x);r.x1=Math.max(r.x1,x.x+x.w);r.h=Math.max(r.h,x.h)}else rows.push({cy,h:x.h,x0:x.x,x1:x.x+x.w,items:[x]})}
+ return rows.map(r=>({...r,s:r.items.sort((a,b)=>a.x-b.x).map(i=>i.s).join(' ').replace(/\s+/g,' ').trim()}))}
+function parseLegendLabel(s){const L=String(s);let t=null;const mm=L.match(/(\d{2,3}(?:\.\d+)?)\s*mm\b/i);if(mm)t=+mm[1]/1000;else{const cm=L.match(/(\d{1,2}(?:\.\d+)?)\s*cm\b/i);if(cm)t=+cm[1]/100;else{const inch=L.match(/(\d{1,2}(?:\.\d+)?)\s*(?:"|in\b|inch)/i);if(inch)t=+inch[1]*0.0254}}
+ const kind=/\bdoor/i.test(L)?'door':/\b(wall|block|blk|partition|masonry|brick|drywall|gypsum|aac|cmu)\b/i.test(L)&&!/hatch|paint|mark|pavement|kerb/i.test(L)?'wall':/window|glaz/i.test(L)?'window':'other';return {t,kind}}
+async function readLegend(pg){const G=await pageGeom(pg);const T=await pageText(pg);if(!G||!T.length)return null;const lines=textLines(T);
+ const heads=lines.filter(l=>/^\s*(?:wall\s+)?legends?\s*:?\s*$/i.test(l.s)||/^\s*(?:key|legend)\s*:\s*$/i.test(l.s));if(!heads.length)return null;const out=[];
+ for(const hd of heads){const colX0=hd.x0-hd.h*40,colX1=hd.x0+hd.h*80;let rows=lines.filter(l=>l!==hd&&l.cy>hd.cy&&l.cy<hd.cy+hd.h*90&&l.x0>colX0&&l.x0<colX1&&l.s.length>2&&!/^\s*legend/i.test(l.s)).sort((a,b)=>a.cy-b.cy);
+  /* the labels of one legend start at the same x: keep that column only (title block text sits beside it) */
+  if(rows.length){const tol=hd.h*1.5;let best=null,bc=0;for(const c of rows){const k=rows.filter(o=>Math.abs(o.x0-c.x0)<tol).length;if(k>bc||(k===bc&&best&&Math.abs(c.x0-hd.x0)<Math.abs(best.x0-hd.x0))){bc=k;best=c}}rows=rows.filter(o=>Math.abs(o.x0-best.x0)<tol)}
+  /* stop at a long gap */const kept=[];for(const r of rows){if(kept.length&&r.cy-kept[kept.length-1].cy>Math.max(r.h,hd.h)*9)break;kept.push(r)}rows=kept;if(!rows.length)continue;
+  const lx=Math.min(...rows.map(r=>r.x0));
+  rows.forEach((r,i)=>{const top=i?(rows[i-1].cy+r.cy)/2:r.cy-r.h*2.2,bot=i<rows.length-1?(r.cy+rows[i+1].cy)/2:r.cy+r.h*2.2;const x0=lx-Math.max(r.h*22,90),x1=lx-r.h*0.3;
+   const cnt=new Map();let segs=0;for(let s=0;s<G.n;s++){const ax=G.x1[s],ay=G.y1[s],bx=G.x2[s],by=G.y2[s];if(ax<x0||bx<x0||ax>x1||bx>x1||ay<top||by<top||ay>bot||by>bot)continue;const len=Math.hypot(bx-ax,by-ay);if(len>(x1-x0)*0.92)continue;
+    const key=baseLayer(G.layers[G.lay[s]])+'\u0001'+G.cols[G.col[s]];cnt.set(key,(cnt.get(key)||0)+len);segs++}
+   const tot=[...cnt.values()].reduce((a,b)=>a+b,0);const sig=[...cnt.entries()].sort((a,b)=>b[1]-a[1]).filter(([k,v])=>v>=tot*0.12).map(([k])=>{const [l,c]=k.split('\u0001');return {layer:l,col:c}});
+   /* black and grey lines are usually the swatch frame: keep them only if nothing coloured is there */
+   const colored=sig.filter(x=>!/^#(000000|333333|666666|999999|808080|cccccc|ffffff)$/.test(x.col));
+   out.push({label:r.s,...parseLegendLabel(r.s),sig:colored.length?colored:sig,box:[x0,top,lx+(r.x1-r.x0)+r.h*4,bot],segs})})}
+ if(!out.length)return null;const bx=[Math.min(...out.map(r=>r.box[0])),Math.min(...out.map(r=>r.box[1])),Math.max(...out.map(r=>r.box[2])),Math.max(...out.map(r=>r.box[3]))];return {rows:out,box:bx,hasOC:G.hasOC}}
+Object.assign(window.__tkd||{},{pageGeom,readLegend,textLines,parseLegendLabel,baseLayer});
+/* ---------- walls by type: mask → closing → skeleton (worker), then exact thickness and ends from the vector lines ---------- */
+const WT_WORKER=`
+function edt1(f,n,d,v,z){let k=0;v[0]=0;z[0]=-1e20;z[1]=1e20;for(let q=1;q<n;q++){let s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k]);while(s<=z[k]){k--;s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k])}k++;v[k]=q;z[k]=s;z[k+1]=1e20}k=0;for(let q=0;q<n;q++){while(z[k+1]<q)k++;d[q]=(q-v[k])*(q-v[k])+f[v[k]]}}
+/* squared distance from every pixel to the nearest pixel where M[i]==want */
+function edt(M,W,H,want){const INF=1e12,D=new Float32Array(W*H);for(let i=0;i<W*H;i++)D[i]=M[i]===want?0:INF;const N=Math.max(W,H),f=new Float64Array(N),d=new Float64Array(N),v=new Int32Array(N),z=new Float64Array(N+1);
+ for(let x=0;x<W;x++){for(let y=0;y<H;y++)f[y]=D[y*W+x];edt1(f,H,d,v,z);for(let y=0;y<H;y++)D[y*W+x]=d[y]}
+ for(let y=0;y<H;y++){for(let x=0;x<W;x++)f[x]=D[y*W+x];edt1(f,W,d,v,z);for(let x=0;x<W;x++)D[y*W+x]=d[x]}return D}
+self.onmessage=e=>{const {segs,fills,box,ppx,close,minPx,spur}=e.data;const W=Math.ceil((box[2]-box[0])/ppx)+1,H=Math.ceil((box[3]-box[1])/ppx)+1;const M=new Uint8Array(W*H);
+ const X=x=>(x-box[0])/ppx,Y=y=>(y-box[1])/ppx;
+ const dot=(x,y,r)=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const xx=x+i,yy=y+j;if(xx>=0&&yy>=0&&xx<W&&yy<H)M[yy*W+xx]=1}};
+ for(let s=0;s<segs.length;s+=5){let x0=X(segs[s]),y0=Y(segs[s+1]),x1=X(segs[s+2]),y1=Y(segs[s+3]);const r=Math.max(0,Math.round(segs[s+4]/ppx/2));const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)*2));for(let k=0;k<=n;k++){const t=k/n;dot(Math.round(x0+(x1-x0)*t),Math.round(y0+(y1-y0)*t),r)}}
+ for(const P of fills){const n=P.length/2;if(n<3)continue;let ymin=1e9,ymax=-1e9;for(let i=0;i<n;i++){const y=Y(P[i*2+1]);ymin=Math.min(ymin,y);ymax=Math.max(ymax,y)}
+  for(let y=Math.max(0,Math.floor(ymin));y<=Math.min(H-1,Math.ceil(ymax));y++){const xs=[];const yc=y+0.5;for(let i=0;i<n;i++){const ax=X(P[i*2]),ay=Y(P[i*2+1]),bx=X(P[((i+1)%n)*2]),by=Y(P[((i+1)%n)*2+1]);if((ay<=yc)!==(by<=yc))xs.push(ax+(yc-ay)/(by-ay)*(bx-ax))}xs.sort((a,b)=>a-b);for(let k=0;k+1<xs.length;k+=2)for(let x=Math.max(0,Math.round(xs[k]));x<=Math.min(W-1,Math.round(xs[k+1]));x++)M[y*W+x]=1}}
+ postMessage({p:.25});
+ /* closing: fill the gaps between hatch lines without joining separate walls */
+ if(close>0){const c2=close*close;let D=edt(M,W,H,1);for(let i=0;i<W*H;i++)if(D[i]<=c2)M[i]=1;D=edt(M,W,H,0);for(let i=0;i<W*H;i++)if(M[i]&&D[i]<=c2)M[i]=0;D=null}
+ postMessage({p:.5});if(e.data.debug)postMessage({dbgClosed:M.slice(),W,H});
+ /* drop small bits (text, ticks) */
+ {const lab=new Int32Array(W*H);let id=0;const q=new Int32Array(W*H);for(let i=0;i<W*H;i++){if(!M[i]||lab[i])continue;id++;let h=0,t=0;q[t++]=i;lab[i]=id;const mem=[];while(h<t){const p=q[h++];mem.push(p);const x=p%W,y=(p/W)|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;const k=yy*W+xx;if(M[k]&&!lab[k]){lab[k]=id;q[t++]=k}}}if(mem.length<minPx)for(const p of mem)M[p]=0}}
+ /* Zhang-Suen thinning */
+ let list=[];for(let i=0;i<W*H;i++)if(M[i])list.push(i);const area=list.length;
+ const nb=(p)=>{const x=p%W,y=(p/W)|0;const g=(dx,dy)=>{const xx=x+dx,yy=y+dy;return xx>=0&&yy>=0&&xx<W&&yy<H&&M[yy*W+xx]?1:0};return [g(0,-1),g(1,-1),g(1,0),g(1,1),g(0,1),g(-1,1),g(-1,0),g(-1,-1)]};
+ let changed=true,it=0;while(changed&&it<200){changed=false;it++;for(let step=0;step<2;step++){const del=[];for(const p of list){if(!M[p])continue;const n=nb(p);const B=n.reduce((a,b)=>a+b,0);if(B<2||B>6)continue;let A=0;for(let k=0;k<8;k++)if(!n[k]&&n[(k+1)%8])A++;if(A!==1)continue;
+   if(step===0){if(n[0]*n[2]*n[4])continue;if(n[2]*n[4]*n[6])continue}else{if(n[0]*n[2]*n[6])continue;if(n[0]*n[4]*n[6])continue}del.push(p)}if(del.length){changed=true;for(const p of del)M[p]=0}}list=list.filter(p=>M[p])}
+ /* make the skeleton one pixel thin on diagonals too (remove staircase corners that keep it connected without them) */
+ {const OF=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];const ADJ=OF.map(a=>OF.map(b=>Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]))===1));
+  for(let pass=0;pass<2;pass++)for(const p of list){if(!M[p])continue;const n=nb(p);const on=[];for(let k=0;k<8;k++)if(n[k])on.push(k);if(on.length<2)continue;const seen=new Set([on[0]]),st=[on[0]];while(st.length){const a=st.pop();for(const b of on)if(!seen.has(b)&&ADJ[a][b]){seen.add(b);st.push(b)}}if(seen.size===on.length)M[p]=0}
+  list=list.filter(p=>M[p])}
+ postMessage({p:.75});
+ /* trace the skeleton into polylines between ends and junctions */
+ const deg=p=>{let c=0;const x=p%W,y=(p/W)|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<W&&yy<H&&M[yy*W+xx])c++}return c};
+ const nbrs=p=>{const o=[];const x=p%W,y=(p/W)|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<W&&yy<H&&M[yy*W+xx])o.push(yy*W+xx)}return o};
+ const node=new Set(list.filter(p=>deg(p)!==2));const used=new Set();const edges=[];const ekey=(a,b)=>a<b?a+','+b:b+','+a;
+ for(const s of node)for(const n0 of nbrs(s)){if(used.has(ekey(s,n0)))continue;const path=[s];let prev=s,cur=n0;used.add(ekey(s,n0));while(true){path.push(cur);if(node.has(cur))break;const nx=nbrs(cur).filter(q=>q!==prev&&!used.has(ekey(cur,q)));if(!nx.length)break;const q=nx[0];used.add(ekey(cur,q));prev=cur;cur=q}edges.push(path)}
+ /* loops without any node */const inEdge=new Set();for(const e of edges)for(const p of e)inEdge.add(p);for(const p of list){if(inEdge.has(p))continue;const path=[p];inEdge.add(p);let prev=-1,cur=p;while(true){const nx=nbrs(cur).filter(q=>q!==prev&&!inEdge.has(q));if(!nx.length)break;prev=cur;cur=nx[0];inEdge.add(cur);path.push(cur)}path.push(p);edges.push(path)}
+ /* prune short spurs (corner whiskers) */
+ let E=edges.map(p=>({p,len:p.length}));for(let pass=0;pass<3;pass++){const dg=new Map();for(const e of E){const a=e.p[0],b=e.p[e.p.length-1];dg.set(a,(dg.get(a)||0)+1);dg.set(b,(dg.get(b)||0)+1)}E=E.filter(e=>{const a=e.p[0],b=e.p[e.p.length-1];const fa=dg.get(a)===1,fb=dg.get(b)===1;return !((fa!==fb)&&e.len<spur)})}
+ /* join edges through nodes left with two edges */
+ for(let guard=0;guard<5000;guard++){const dg=new Map();for(const e of E){for(const k of [e.p[0],e.p[e.p.length-1]]){if(!dg.has(k))dg.set(k,[]);dg.get(k).push(e)}}let j=null;for(const [k,v] of dg)if(v.length===2&&v[0]!==v[1]){j=[k,v];break}if(!j)break;const [k,[a,b]]=j;let pa=a.p[a.p.length-1]===k?a.p:a.p.slice().reverse();let pb=b.p[0]===k?b.p:b.p.slice().reverse();E=E.filter(e=>e!==a&&e!==b);E.push({p:pa.concat(pb.slice(1)),len:pa.length+pb.length})}
+ const dg=new Map();for(const e of E)for(const k of [e.p[0],e.p[e.p.length-1]])dg.set(k,(dg.get(k)||0)+1);
+ const rdp=(P,eps)=>{if(P.length<3)return P;const a=P[0],b=P[P.length-1];let i0=-1,dm=-1;const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;for(let i=1;i<P.length-1;i++){const d=Math.abs((b[0]-a[0])*(a[1]-P[i][1])-(a[0]-P[i][0])*(b[1]-a[1]))/L;if(d>dm){dm=d;i0=i}}return dm>eps?rdp(P.slice(0,i0+1),eps).slice(0,-1).concat(rdp(P.slice(i0),eps)):[a,b]};
+ const out=E.map(e=>{const P=e.p.map(p=>[box[0]+((p%W)+0.5)*ppx,box[1]+(((p/W)|0)+0.5)*ppx]);return {pts:rdp(P,ppx*1.2),fa:dg.get(e.p[0])===1,fb:dg.get(e.p[e.p.length-1])===1,na:e.p[0],nb:e.p[e.p.length-1]}}).filter(e=>e.pts.length>1);
+ postMessage({done:true,lines:out,area,W,H})}`;
+let WTW=null;const wtWorker=()=>WTW||(WTW=new Worker(URL.createObjectURL(new Blob([WT_WORKER],{type:'text/javascript'}))));
+function runWT(msg,onp){return new Promise((ok,bad)=>{const w=wtWorker();w.onmessage=e=>{if(e.data.done)ok(e.data);else if(e.data.dbgClosed){window.__dbg=e.data}else if(onp)onp(e.data.p)};w.onerror=er=>{WTW=null;bad(er)};w.postMessage(msg)})}
+/* grid index of segments for fast lookups */
+function segGrid(G,idx,cell){const g=new Map();const key=(i,j)=>i*73856093^j*19349663;for(const s of idx){const x0=Math.min(G.x1[s],G.x2[s]),x1=Math.max(G.x1[s],G.x2[s]),y0=Math.min(G.y1[s],G.y2[s]),y1=Math.max(G.y1[s],G.y2[s]);for(let i=Math.floor(x0/cell);i<=Math.floor(x1/cell);i++)for(let j=Math.floor(y0/cell);j<=Math.floor(y1/cell);j++){const k=key(i,j);let a=g.get(k);if(!a)g.set(k,a=[]);a.push(s)}}
+ return {near(x0,y0,x1,y1){const o=new Set();for(let i=Math.floor(Math.min(x0,x1)/cell);i<=Math.floor(Math.max(x0,x1)/cell);i++)for(let j=Math.floor(Math.min(y0,y1)/cell);j<=Math.floor(Math.max(y0,y1)/cell);j++){const a=g.get(key(i,j));if(a)for(const s of a)o.add(s)}return o}}}
+/* thickness across a wall run: how far the type's own lines reach on each side of the centreline (any hatch direction),
+   keeping only the band that contains the centreline so a neighbouring wall is not added in */
+function measureAcross(G,grid,P,N,smax,win){win=win||smax*0.5;const u=[N[1],-N[0]];const ivs=[];
+ for(const s of grid.near(P[0]-smax-win,P[1]-smax-win,P[0]+smax+win,P[1]+smax+win)){const ax=G.x1[s]-P[0],ay=G.y1[s]-P[1],bx=G.x2[s]-P[0],by=G.y2[s]-P[1];
+  const a0=ax*u[0]+ay*u[1],a1=bx*u[0]+by*u[1],n0=ax*N[0]+ay*N[1],n1=bx*N[0]+by*N[1];let t0=0,t1=1;const da=a1-a0;
+  if(Math.abs(da)<1e-9){if(Math.abs(a0)>win)continue}else{let p=(-win-a0)/da,q=(win-a0)/da;if(p>q)[p,q]=[q,p];t0=Math.max(0,p);t1=Math.min(1,q);if(t0>t1)continue}
+  let m0=n0+(n1-n0)*t0,m1=n0+(n1-n0)*t1;if(m0>m1)[m0,m1]=[m1,m0];if(m1<-smax||m0>smax)continue;ivs.push([Math.max(-smax,m0),Math.min(smax,m1)])}
+ if(!ivs.length)return null;ivs.sort((a,b)=>a[0]-b[0]);const gap=smax*0.12;const merged=[];for(const v of ivs){const L=merged[merged.length-1];if(L&&v[0]<=L[1]+gap)L[1]=Math.max(L[1],v[1]);else merged.push(v.slice())}
+ let best=null,bd=Infinity;for(const m of merged){const d=m[0]<=0&&m[1]>=0?0:Math.min(Math.abs(m[0]),Math.abs(m[1]));if(d<bd){bd=d;best=m}}if(!best||bd>smax*0.35||best[1]-best[0]<1e-6)return null;return best}
+const median=a=>{if(!a.length)return NaN;const b=a.slice().sort((x,y)=>x-y);return b[b.length>>1]};
+/* find every wall of the given types on a page */
+async function findWallTypes(pg,types,opt={}){const G=await pageGeom(pg);if(!G)throw new Error('not a vector PDF');const k=pg.scale;if(!k)throw new Error('set the scale first');
+ const groups=new Map();for(const t of types){const key=(G.hasOC?t.sig.map(x=>x.layer).sort().join('+'):t.sig.map(x=>x.col).sort().join('+'));if(!key)continue;if(!groups.has(key))groups.set(key,{sig:t.sig,types:[]});groups.get(key).types.push(t)}
+ const LB=opt.legendBox;const inLegend=(x,y)=>LB&&x>=LB[0]-2&&x<=LB[2]+2&&y>=LB[1]-2&&y<=LB[3]+2;const res=[];let gi=0;
+ for(const [key,grp] of groups){gi++;const layers=new Set(grp.sig.map(x=>x.layer)),colsW=grp.sig.map(x=>x.col);
+  const colNear=h=>colsW.some(c=>{const a=parseInt(c.slice(1),16),b=parseInt(h.slice(1),16);return Math.abs((a>>16)-(b>>16))+Math.abs(((a>>8)&255)-((b>>8)&255))+Math.abs((a&255)-(b&255))<60});
+  const want=s=>G.hasOC?layers.has(baseLayer(G.layers[G.lay[s]])):colNear(G.cols[G.col[s]]);
+  const idx=[];for(let s=0;s<G.n;s++){if(!want(s))continue;const mx=(G.x1[s]+G.x2[s])/2,my=(G.y1[s]+G.y2[s])/2;if(inLegend(mx,my))continue;idx.push(s)}
+  const fl=G.fills.filter(f=>{const ok=G.hasOC?layers.has(baseLayer(G.layers[f.lay])):colNear(G.cols[f.col]);if(!ok)return false;const c=f.pts[0];return !inLegend(c[0],c[1])});
+  if(!idx.length&&!fl.length){for(const t of grp.types)res.push({type:t,runs:[],len:0});continue}
+  const ts=grp.types.map(t=>t.t).filter(Boolean),tmin=ts.length?Math.min(...ts):0.1,tmax=ts.length?Math.max(...ts):0.3;
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(const s of idx){x0=Math.min(x0,G.x1[s],G.x2[s]);y0=Math.min(y0,G.y1[s],G.y2[s]);x1=Math.max(x1,G.x1[s],G.x2[s]);y1=Math.max(y1,G.y1[s],G.y2[s])}for(const f of fl)for(const p of f.pts){x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])}
+  const pad=tmax/k*2;const box=[x0-pad,y0-pad,x1+pad,y1+pad];const areaPt=(box[2]-box[0])*(box[3]-box[1]);
+  let ppx=Math.max(tmin/k/7,Math.sqrt(areaPt/12e6));const close=Math.max(1,Math.round(tmin*0.6/k/ppx));
+  const segs=new Float32Array(idx.length*5);idx.forEach((s,i)=>{segs.set([G.x1[s],G.y1[s],G.x2[s],G.y2[s],G.lw[s]],i*5)});
+  if(opt.debugKey&&key!==opt.debugKey)continue;window.__dbgBox={box,ppx};const out=await runWT({debug:!!opt.debugKey,segs,fills:fl.map(f=>Float32Array.from(f.pts.flat())),box,ppx,close,minPx:Math.max(6,Math.round((tmin*3/k/ppx)*(tmin/k/ppx))),spur:Math.max(3,Math.round(tmax*1.3/k/ppx))},p=>opt.progress&&opt.progress((gi-1+p)/groups.size));
+  if(opt.debugKey)window.__dbgLines=out.lines;
+  /* measure each run against the vector lines */
+  const grid=segGrid(G,idx,Math.max(tmax/k*2,4));const smax=tmax/k*1.6;const runs=[];
+  for(const L of out.lines){const P=L.pts;const th=[],off=[];let len=0;for(let i=1;i<P.length;i++){const dx=P[i][0]-P[i-1][0],dy=P[i][1]-P[i-1][1],l=Math.hypot(dx,dy);if(!l)continue;len+=l;const N=[-dy/l,dx/l];const n=Math.max(1,Math.round(l/(tmin/k)));for(let q=0;q<n;q++){const f=(q+0.5)/n;const pt=[P[i-1][0]+dx*f,P[i-1][1]+dy*f];const r=measureAcross(G,grid,pt,N,smax,tmin/k);if(r){th.push((r[1]-r[0])*k);off.push((r[0]+r[1])/2)}}}
+   if(!th.length||len*k<Math.max(0.2,tmin*2))continue;const t=median(th);if(!(t>0))continue;
+   /* re-centre the run between the measured faces */
+   const o=median(off)||0;let Q=P.map(p=>p.slice());if(Math.abs(o)<smax){Q=offsetLine(Q,-o)}
+   /* free ends: go out to the real end of the wall */
+   const extend=(a,b,free)=>{if(!free)return a;const dx=a[0]-b[0],dy=a[1]-b[1],l=Math.hypot(dx,dy)||1,u=[dx/l,dy/l],N=[-u[1],u[0]];let best=0;for(const s of grid.near(a[0]-t/k*1.5,a[1]-t/k*1.5,a[0]+t/k*1.5,a[1]+t/k*1.5))for(const pnt of [[G.x1[s],G.y1[s]],[G.x2[s],G.y2[s]]]){const vx=pnt[0]-a[0],vy=pnt[1]-a[1];const along=vx*u[0]+vy*u[1],across=Math.abs(vx*N[0]+vy*N[1]);if(across<=t/k*0.6&&along>best&&along<t/k*1.2)best=along}return [a[0]+u[0]*best,a[1]+u[1]*best]};
+   if(Q.length>1){Q[0]=extend(Q[0],Q[1],L.fa);Q[Q.length-1]=extend(Q[Q.length-1],Q[Q.length-2],L.fb)}
+   runs.push({pts:Q,t,fa:L.fa,fb:L.fb,spread:th.length>2?(median(th.map(x=>Math.abs(x-t)))):0})}
+  /* T-junctions: the branch stops at the face of the through wall (no double counting) */
+  {const at=new Map();const pts=[];for(const r of runs)for(const e of ['a','b']){if(e==='a'?r.fa:r.fb)continue;const P=r.pts,p=e==='a'?P[0]:P[P.length-1];pts.push({r,e,p})}
+   let cid=0;for(const q of pts){if(q.c!=null)continue;q.c=cid;const st=[q];while(st.length){const a=st.pop();for(const o of pts)if(o.c==null&&Math.hypot(o.p[0]-a.p[0],o.p[1]-a.p[1])<tmax/k*0.9){o.c=cid;st.push(o)}}cid++}
+   for(const q of pts){if(!at.has(q.c))at.set(q.c,[]);at.get(q.c).push(q)}
+   const dirAt=(r,e)=>{const P=r.pts,a=e==='a'?P[0]:P[P.length-1],b=e==='a'?P[1]:P[P.length-2];const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [(b[0]-a[0])/l,(b[1]-a[1])/l]};
+   for(const [,ends] of at){if(ends.length!==3)continue;const D=ends.map(x=>dirAt(x.r,x.e));let best=null,bd=1;for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){const c=D[i][0]*D[j][0]+D[i][1]*D[j][1];if(c<bd){bd=c;best=[i,j]}}
+    if(!best||bd>-0.94)continue;const br=[0,1,2].find(i=>!best.includes(i));const thru=(ends[best[0]].r.t+ends[best[1]].r.t)/2;const x=ends[br],P=x.r.pts,d=D[br],cut=thru/2/k;
+    const i0=x.e==='a'?0:P.length-1,i1=x.e==='a'?1:P.length-2;const segL=Math.hypot(P[i1][0]-P[i0][0],P[i1][1]-P[i0][1]);if(segL>cut*1.2)P[i0]=[P[i0][0]+d[0]*cut,P[i0][1]+d[1]*cut]}}
+  for(const r of runs){let L2=0;for(let i=1;i<r.pts.length;i++)L2+=Math.hypot(r.pts[i][0]-r.pts[i-1][0],r.pts[i][1]-r.pts[i-1][1]);r.len=L2*k}
+  /* give each run to the legend type of the nearest thickness */
+  const byType=new Map(grp.types.map(t=>[t,[]]));const other=[];
+  for(const r of runs){let best=null,bd=Infinity;for(const t of grp.types){if(!t.t){if(!best)best=t;continue}const d=Math.abs(t.t-r.t);if(d<bd){bd=d;best=t}}if(best&&(!best.t||bd<=Math.max(0.03,best.t*0.25)))byType.get(best).push(r);else other.push(r)}
+  for(const [t,rs] of byType)res.push({type:t,runs:rs,len:rs.reduce((a,r)=>a+r.len,0)});
+  if(other.length){const bt=new Map();for(const r of other){const kk=Math.round(r.t/0.025)*25;if(!bt.has(kk))bt.set(kk,[]);bt.get(kk).push(r)}for(const [mm,rs] of bt)res.push({type:{label:grp.types[0].label.replace(/^\s*\d+(?:\.\d+)?\s*mm\s*/i,'')+' ('+mm+' mm, not in legend)',t:mm/1000,sig:grp.sig,kind:'wall',extra:true},runs:rs,len:rs.reduce((a,r)=>a+r.len,0)})}}
+ return res}
+Object.assign(window.__tkd||{},{findWallTypes,measureAcross,segGrid});
+/* ---------- preview before creating: every auto tool shows what it found; you tick what to create ---------- */
+let PV=null;
+const PVC=['#e8590c','#2f9e44','#1c7ed6','#c2255c','#7048e8','#0c8599','#e67700','#5c940d','#a61e4d','#364fc7'];
+function previewPanel(o){/* o:{title,note,groups:[{label,detail,on,color,kind:'linear'|'count'|'area'|'info',pg,shapes:[{pts}],lw}],onCreate(groups),createLabel} */
+ PV={...o,groups:o.groups.map((g,i)=>({color:PVC[i%PVC.length],on:g.on!==false,...g}))};pvRender();draw();
+ const all=PV.groups.flatMap(g=>(g.shapes||[]).filter(s=>s.pg===S.cur?.id||!s.pg).flatMap(s=>s.pts));if(all.length){const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);try{zoomRect(Math.min(...xs)-20,Math.min(...ys)-20,Math.max(...xs)-Math.min(...xs)+40,Math.max(...ys)-Math.min(...ys)+40)}catch(e){}}}
+function pvRender(){let b=$('#pvpanel');if(!b){b=document.createElement('div');b.id='pvpanel';$('#stage').appendChild(b)}if(!PV){b.hidden=true;return}
+ const n=PV.groups.filter(g=>g.on&&g.kind!=='info').length;
+ b.innerHTML=`<div class="pvh"><b>${esc(PV.title)}</b><span class="mute">${PV.groups.length} found · tick what to create</span></div>${PV.note?`<p class="pvn">${PV.note}</p>`:''}
+ <div class="pvl">${PV.groups.map((g,i)=>`<label class="pvr${g.kind==='info'?' info':''}"><input type="checkbox" data-pv="${i}" ${g.on?'checked':''}${g.kind==='info'?' disabled':''}><i style="background:${g.color}"></i><span><b>${esc(g.label)}</b><small>${esc(g.detail||'')}</small></span>${(g.shapes||[]).length?`<button class="b sm" data-pvz="${i}" title="Show on the drawing">◎</button>`:''}</label>`).join('')}</div>
+ <div class="pvf"><button class="b" data-pva="all">All</button><button class="b" data-pva="none">None</button>${PV.extra||''}<span style="flex:1"></span><button class="b" data-pva="no">Cancel</button><button class="b pri" data-pva="ok">${esc(PV.createLabel||'Create')} ${n}</button></div>`;b.hidden=false}
+document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('#pvpanel [data-pv]');if(!c||!PV)return;PV.groups[+c.dataset.pv].on=c.checked;pvRender();draw()});
+document.addEventListener('click',async e=>{const z=e.target.closest&&e.target.closest('#pvpanel [data-pvz]');if(z&&PV){e.preventDefault();const g=PV.groups[+z.dataset.pvz];const sh=g.shapes||[];if(sh[0]&&sh[0].pg&&S.cur&&sh[0].pg!==S.cur.id){const p=pageById(sh[0].pg);if(p)setPage(p)}const P=sh.filter(s=>!s.pg||s.pg===S.cur.id).flatMap(s=>s.pts);if(P.length){const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);const pad=30;zoomRect(Math.min(...xs)-pad,Math.min(...ys)-pad,Math.max(...xs)-Math.min(...xs)+pad*2,Math.max(...ys)-Math.min(...ys)+pad*2)}PV.flash=+z.dataset.pvz;draw();setTimeout(()=>{if(PV){PV.flash=null;draw()}},1400);return}
+ const b=e.target.closest&&e.target.closest('#pvpanel [data-pva]');if(!b||!PV)return;const k=b.dataset.pva;
+ if(k==='all'||k==='none'){PV.groups.forEach(g=>{if(g.kind!=='info')g.on=k==='all'});pvRender();draw();return}
+ if(k==='no'){const p=PV;PV=null;pvRender();draw();if(p.onCancel)p.onCancel();return}
+ if(k==='ok'){const p=PV;const sel=p.groups.filter(g=>g.on&&g.kind!=='info');PV=null;pvRender();draw();try{await p.onCreate(sel)}catch(er){console.error(er);toast('Could not create: '+(er.message||er))}}});
+/* preview shapes on the drawing */
+{const _di=drawItems;drawItems=function(c,pg,v,exp){_di.apply(this,arguments);if(!PV||exp)return;c.save();
+ PV.groups.forEach((g,i)=>{if(!g.on&&PV.flash!==i)return;const fl=PV.flash===i;for(const s of g.shapes||[]){if(s.pg&&s.pg!==pg.id)continue;const P=s.pts.map(p=>toS(p,v));if(!P.length)continue;
+  if(g.kind==='count'){for(const p of P){c.beginPath();c.arc(p[0],p[1],fl?11:7,0,7);c.fillStyle=hexA(g.color,.35);c.fill();c.lineWidth=2;c.strokeStyle=g.color;c.stroke()}continue}
+  c.beginPath();P.forEach((p,j)=>j?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));if(g.kind==='area'){c.closePath();c.fillStyle=hexA(g.color,fl?.45:.25);c.fill();c.lineWidth=fl?3:2;c.strokeStyle=g.color;c.stroke()}
+  else{const w=g.lw&&pg.scale?Math.max(3,g.lw/pg.scale*v.z):4;c.lineCap='butt';c.lineJoin='miter';c.lineWidth=fl?w+4:w;c.strokeStyle=hexA(g.color,fl?.85:.55);c.stroke();c.lineWidth=1.2;c.strokeStyle=g.color;c.stroke()}}});c.restore()}}
+/* any auto tool can be previewed: run it, see what it changed, undo, then show the changes to tick */
+async function dryRun(fn){const before=snapshot(),ext0=JSON.stringify({links:S.ext.links||[],bm:S.ext.bm||[]}),ids0=new Set(S.items.map(i=>i.id)),shp0=new Map(S.items.map(i=>[i.id,i.shapes.length])),pg0=new Map(S.pages.map(p=>[p.id,[p.name,(p.x&&p.x.folder)||'']]));
+ const u0=UNDO.length;await fn();const after=JSON.parse(snapshot()),extA=JSON.stringify({links:S.ext.links||[],bm:S.ext.bm||[]});
+ const res={newItems:after.items.filter(i=>!ids0.has(i.id)),addShapes:after.items.filter(i=>ids0.has(i.id)&&i.shapes.length>shp0.get(i.id)).map(i=>({id:i.id,name:i.name,shapes:i.shapes.slice(shp0.get(i.id)),type:i.type,color:i.color})),
+  pages:S.pages.filter(p=>{const o=pg0.get(p.id);return o&&(o[0]!==p.name||o[1]!==((p.x&&p.x.folder)||''))}).map(p=>({id:p.id,from:pg0.get(p.id)[0],to:p.name,folder:(p.x&&p.x.folder)||'',px:p.x?JSON.parse(JSON.stringify(p.x)):null})),ext:JSON.parse(extA),ext0:JSON.parse(ext0)};
+ restore(before);const e0=JSON.parse(ext0);S.ext.links=e0.links;S.ext.bm=e0.bm;UNDO.length=Math.min(UNDO.length,u0);changed();renderAll();return res}
+function previewDry(title,r,note){const groups=[];
+ for(const it of r.newItems)groups.push({label:it.name,detail:(TYPE_LABEL[it.type]||it.type)+' · '+it.shapes.length+' shape'+(it.shapes.length===1?'':'s')+(it.group?' · '+it.group:''),kind:it.type==='linear'?'linear':it.type,color:okColor(it.color)?it.color:undefined,shapes:it.shapes,lw:it.type==='linear'&&it.props&&it.props.thick?num(it.props.thick):0,item:it});
+ for(const a of r.addShapes)groups.push({label:a.name,detail:'+'+a.shapes.length+' shape'+(a.shapes.length===1?'':'s')+' to the existing item',kind:a.type==='linear'?'linear':a.type,shapes:a.shapes,add:a});
+ for(const p of r.pages)groups.push({label:p.to,detail:'was “'+p.from+'”'+(p.folder?' · folder '+p.folder:''),kind:'page',page:p});
+ const nl=r.ext.links.length-r.ext0.links.length,nb=r.ext.bm.length-r.ext0.bm.length;if(nl>0||nb>0)groups.push({label:(nl>0?nl+' sheet links':'')+(nl>0&&nb>0?' and ':'')+(nb>0?nb+' bookmarks':''),detail:'clickable references between sheets',kind:'links',ext:r.ext});
+ if(!groups.length){toast(title+': nothing found');return}
+ previewPanel({title,note,groups,onCreate:sel=>{commit();for(const g of sel){if(g.item){const c=JSON.parse(JSON.stringify(g.item));c.id='i'+(S.nid++);S.items.push(c)}else if(g.add){const it=S.items.find(i=>i.id===g.add.id);if(it)it.shapes.push(...g.add.shapes)}else if(g.page){const p=pageById(g.page.id);if(p){p.name=g.page.to;p.x=g.page.px}}else if(g.ext){S.ext.links=g.ext.links;S.ext.bm=g.ext.bm}}changed();renderAll();toast(sel.length+' created — one Undo removes them')}})}
+/* Auto Rooms, Walls & Openings (classic), Auto Name and Auto Bookmark go through the preview:
+   the tool's own OK runs as a dry run, then you tick what to keep */
+function withPreview(fn,title,note){return async function(){const _m=modal;modal=function(h,ok,l){return _m.call(this,h,ok?async(...a)=>{const r=await dryRun(quietToast(()=>ok(...a)));previewDry(title,r,note)}:ok,l)};try{return await fn.apply(this,arguments)}finally{modal=_m}}}
+{const _t=toast;var quietToast=fn=>async(...a)=>{toast=()=>{};try{return await fn(...a)}finally{toast=_t}}}
+autoTakeoffRooms=withPreview(autoTakeoffRooms,'Auto Rooms','Each room was filled from its name. Untick rooms that are wrong.');
+autoName=withPreview(autoName,'Auto Name','New page names from the title blocks.');
+{const _ab=autoBookmark;autoBookmark=async function(){const r=await dryRun(quietToast(()=>_ab.apply(this,arguments)));previewDry('Auto Bookmark',r)}}
+var autoWallsCore=autoWalls;
+{const _aw=autoWalls;autoWalls=async function(pg,o,w){let out;const r=await dryRun(quietToast(async()=>{out=await _aw(pg,o,w)}));previewDry('Walls & Openings',r,'Classic search: pairs of parallel lines, door swings and tags.');return out}}
+onB('bAutoRooms',()=>autoTakeoffRooms());onB('bAutoName',()=>autoName());onB('bAutoBm',()=>autoBookmark());
+Object.assign(window.__tkd||{},{previewPanel,dryRun,previewDry,PVget:()=>PV});
+/* ---------- Auto Count by shape: the exact drawn symbol, on the same layer and colour, any rotation or mirror ---------- */
+async function vecCount(pgs,box,opts){const src=S.cur;const G=await pageGeom(src);if(!G||!G.n)return null;const pad=Math.max(box.w,box.h)*0.02;
+ const smp=[];for(let s=0;s<G.n;s++){const ax=G.x1[s],ay=G.y1[s],bx=G.x2[s],by=G.y2[s];if(Math.min(ax,bx)<box.x-pad||Math.max(ax,bx)>box.x+box.w+pad||Math.min(ay,by)<box.y-pad||Math.max(ay,by)>box.y+box.h+pad)continue;if(Math.hypot(bx-ax,by-ay)<1e-3)continue;smp.push(s)}
+ if(smp.length<2)return null;
+ const sigOf=(g,s)=>(g.hasOC?baseLayer(g.layers[g.lay[s]]):'')+'\u0001'+g.cols[g.col[s]];const want=new Set(smp.map(s=>sigOf(G,s)));
+ const cx=box.x+box.w/2,cy=box.y+box.h/2;const S0=smp.map(s=>[G.x1[s]-cx,G.y1[s]-cy,G.x2[s]-cx,G.y2[s]-cy]);const lens=S0.map(q=>Math.hypot(q[2]-q[0],q[3]-q[1]));const tot=lens.reduce((a,b)=>a+b,0);
+ let ai=0;lens.forEach((l,i)=>{if(l>lens[ai])ai=i});const A=S0[ai],La=lens[ai];const diag=Math.hypot(box.w,box.h);const tol=Math.max(0.35,diag*0.025);
+ const strict=Math.min(0.98,Math.max(0.7,opts&&opts.thr?opts.thr+0.1:0.88));const hits=[];
+ for(const pg of pgs){const g=pg===src?G:await pageGeom(pg);if(!g)continue;const pool=[];for(let s=0;s<g.n;s++)if(want.has(sigOf(g,s)))pool.push(s);if(!pool.length)continue;
+  const grid=segGrid(g,pool,Math.max(diag/3,2));
+  const found=(x1,y1,x2,y2)=>{for(const s of grid.near(Math.min(x1,x2)-tol,Math.min(y1,y2)-tol,Math.max(x1,x2)+tol,Math.max(y1,y2)+tol)){const p1=[g.x1[s],g.y1[s]],p2=[g.x2[s],g.y2[s]];if((Math.hypot(p1[0]-x1,p1[1]-y1)<tol&&Math.hypot(p2[0]-x2,p2[1]-y2)<tol)||(Math.hypot(p1[0]-x2,p1[1]-y2)<tol&&Math.hypot(p2[0]-x1,p2[1]-y1)<tol))return true}return false};
+  const anchors=pool.filter(s=>Math.abs(Math.hypot(g.x2[s]-g.x1[s],g.y2[s]-g.y1[s])-La)<=Math.max(tol*0.6,La*0.02));
+  const cand=[];
+  for(const s of anchors)for(const flip of [false,true])for(const mir of (opts&&opts.rot===false?[false]:[false,true])){
+   /* map sample anchor (A) onto page segment s (endpoints in either order), optionally mirrored */
+   const a1=mir?[-A[0],A[1]]:[A[0],A[1]],a2=mir?[-A[2],A[3]]:[A[2],A[3]];const b1=flip?[g.x2[s],g.y2[s]]:[g.x1[s],g.y1[s]],b2=flip?[g.x1[s],g.y1[s]]:[g.x2[s],g.y2[s]];
+   const th=Math.atan2(b2[1]-b1[1],b2[0]-b1[0])-Math.atan2(a2[1]-a1[1],a2[0]-a1[0]);if(opts&&opts.rot===false&&Math.abs(Math.atan2(Math.sin(th),Math.cos(th)))>0.02)continue;
+   const c=Math.cos(th),sn=Math.sin(th);const tx=b1[0]-(a1[0]*c-a1[1]*sn),ty=b1[1]-(a1[0]*sn+a1[1]*c);const T=(x,y)=>{if(mir)x=-x;return [x*c-y*sn+tx,x*sn+y*c+ty]};
+   let ok=0,bad=0;for(let i=0;i<S0.length;i++){const q=S0[i];const p=T(q[0],q[1]),r=T(q[2],q[3]);if(found(p[0],p[1],r[0],r[1]))ok+=lens[i];else{bad+=lens[i];if(bad>tot*(1-strict))break}}
+   const sc=ok/tot;if(sc>=strict){const ctr=T(0,0);cand.push({pg:pg.id,x:ctr[0],y:ctr[1],s:sc,r:Math.round(((th*180/Math.PI)%360+360)%360),mir,w:box.w,h:box.h})}}
+  cand.sort((a,b)=>b.s-a.s);for(const h of cand)if(!hits.some(k=>k.pg===h.pg&&Math.hypot(k.x-h.x,k.y-h.y)<diag*0.35))hits.push({...h,on:true})}
+ return {hits,vector:true,parts:smp.length}}
+{const _ac=acRun;acRun=async function(pgs,box,opts){try{const r=await vecCount(pgs,box,opts);if(r&&r.hits.length){toast('Matched the drawn symbol exactly ('+r.parts+' lines, same layer and colour)');return r.hits.map(h=>({...h,r:h.r%360===0?0:h.r}))}}catch(e){console.warn('shape count:',e)}return _ac.apply(this,arguments)}}
+/* ---------- Walls & Openings: walls by type from the legend and layers, doors and tags as before; all through the preview ---------- */
+const autoWallsClassicDlg=autoWallsDlg;
+async function claudeLegend(pg,L){if(typeof aiKey!=='function'||!aiKey()){toast('Connect Claude first (Claude AI tab › Connect with an API key) — the Claude Desktop link cannot start this check');return null}
+ const B=L.box,s=Math.min(4,1400/Math.max(B[2]-B[0],1));const c=document.createElement('canvas');c.width=Math.ceil((B[2]-B[0]+20)*s);c.height=Math.ceil((B[3]-B[1]+20)*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pdfRenderTo(pg,x,s,B[0]-10,B[1]-10);
+ const data=c.toDataURL('image/png').split(',')[1];const rows=L.rows.map((r,i)=>({row:i,text:r.label,thickness_mm:r.t?Math.round(r.t*1000):null,kind:r.kind}));
+ toast('Asking Claude to check the legend…');const j=await aiCall([{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/png',data}},{type:'text',text:'This is the legend of a construction drawing. I read these rows from its text:\n'+JSON.stringify(rows)+'\nCheck each row against the picture. Reply with JSON only: an array of {"row":number,"label":string,"kind":"wall"|"door"|"window"|"other","thickness_mm":number|null}. kind is "wall" only for wall/partition/block types. thickness_mm is the wall thickness written in the label, or null.'}]}],{noTools:true,max_tokens:1500,system:'You read construction drawing legends precisely. Answer with JSON only.'});
+ const txt=(j.content||[]).map(b=>b.text||'').join('');const m=txt.match(/\[[\s\S]*\]/);if(!m)throw new Error('no answer');const arr=JSON.parse(m[0]);let n=0;
+ for(const a of arr){const r=L.rows[a.row];if(!r)continue;const t=a.thickness_mm?+a.thickness_mm/1000:null;if(a.label&&a.label!==r.label){r.label=String(a.label).slice(0,80);n++}if(a.kind&&a.kind!==r.kind){r.kind=a.kind;n++}if((t||null)!==(r.t||null)){r.t=t;n++}r.claude=true}
+ toast(n?'Claude corrected '+n+' detail'+(n===1?'':'s')+' of the legend':'Claude agrees with the legend as read');return L}
+autoWallsDlg=async function(){const pg=S.cur;if(!pg)return toast('Open a drawing first');if(pg.kind!=='pdf')return toast('Auto Takeoff reads the lines of vector PDF drawings (not scans)');if(!pg.scale)return toast('Set the scale first');
+ toast('Reading the legend and layers…');let L=null,G=null;try{G=await pageGeom(pg);L=await readLegend(pg)}catch(e){console.warn(e)}
+ let types=L?L.rows.filter(r=>r.kind==='wall'&&r.sig.length):[];let src='legend';
+ if(!types.length&&G&&G.hasOC){const names=[...new Set(G.layers.map(baseLayer))].filter(n=>/WALL|BLK|BLOCK|PARTITION|MASON|BRICK/i.test(n)&&!/TEXT|DIM|TAG|HATCH-CONC|SYMB/i.test(n));types=names.map(n=>({label:n,t:null,sig:[{layer:n,col:''}],kind:'wall',fromLayer:true}));src='layers'}
+ if(!types.length)return autoWallsClassicDlg();
+ const imp=S.units!=='metric';
+ const draw1=()=>`<div class="wtl">${types.map((t,i)=>{const c=(t.sig.find(x=>x.col)||{}).col||'#888';return `<label class="chk wtr"><input type="checkbox" data-wt="${i}" ${t.t||t.fromLayer?'checked':''}><i style="background:${esc(c)}"></i><span><b>${esc(t.label)}</b><small>${t.t?Math.round(t.t*1000)+' mm':'thickness measured'} · ${esc(t.sig.map(x=>x.layer||x.col).join(', '))}${t.claude?' · checked by Claude':''}</small></span></label>`}).join('')}</div>`;
+ const ov=modal(`<h3>Walls &amp; Openings</h3><p>${src==='legend'?'Wall types read from the drawing\u2019s <b>legend</b>, each matched to its own CAD layer and colour.':'No legend found: wall types are the drawing\u2019s <b>wall layers</b>.'} Each wall run is measured along its centre line, with its real thickness taken from the drawing; T-junction branches stop at the face of the through wall.</p>
+ ${draw1()}
+ <div class="atgrid"><span>Wall height</span><span><input id="wtH" value="${esc(SET.defHeight||(imp?'10':'3.0'))}" size="5"> ${imp?'ft':'m'} <small class="mute">for wall area (optional)</small></span>
+ <label class="chk"><input type="checkbox" id="wtD" checked> <b>Doors</b> — swing arcs</label><span class="mute">counted by leaf width, double doors paired</span>
+ <label class="chk"><input type="checkbox" id="wtT" checked> <b>Door and window tags</b></label><span class="mute">D1, W1, WD-02…</span></div>
+ <p class="mute" style="font-size:12px">You see everything on the drawing before any item is made.${src==='legend'?' <a href="#" data-wtc>Ask Claude to check the legend</a>':''} · <a href="#" data-wtx>Classic search instead</a></p>`,async()=>{
+  const pick=types.filter((t,i)=>ov.querySelector(`[data-wt="${i}"]`).checked);const H=$('#wtH').value.trim(),wD=$('#wtD').checked,wT=$('#wtT').checked;
+  toast('Measuring walls…');let R=[];try{R=pick.length?await findWallTypes(pg,pick,{legendBox:L&&L.box,progress:p=>toast('Measuring walls… '+Math.round(p*100)+'%')}):[]}catch(e){console.error(e);toast('Wall search failed: '+(e.message||e))}
+  const groups=[];const mm=v=>imp?(v*39.3701).toFixed(1)+'"':Math.round(v*1000)+' mm';
+  for(const g of R){if(!g.runs.length)continue;const buckets=g.type.t?[[g.type,g.runs]]:[...g.runs.reduce((m,r)=>{const k=Math.round(r.t/0.025)*25;if(!m.has(k))m.set(k,[]);m.get(k).push(r);return m},new Map())].map(([k,rs])=>[{...g.type,label:g.type.label+' '+k+' mm',t:k/1000},rs]);
+   for(const [t,rs] of buckets){const len=rs.reduce((a,r)=>a+r.len,0),mt=median(rs.map(r=>r.t));const col=(t.sig.find(x=>x.col)||{}).col;
+    groups.push({label:t.label,detail:fmtL(Lc(len))+' · '+rs.length+' run'+(rs.length===1?'':'s')+' · measured '+mm(mt)+(t.extra?' · not in the legend':''),kind:'linear',on:!t.extra,color:okColor(col)&&!/^#(000000|333333|666666|999999)$/.test(col)?col:undefined,lw:t.t||mt,shapes:rs.map(r=>({pg:pg.id,pts:r.pts})),wall:{label:t.label,t:t.t||mt,col,H}})}}
+  let dr=null;if(wD||wT){dr=await dryRun(quietToast(async()=>{await autoWallsCore(pg,{tmin:0.075,tmax:0.4,lmin:0.5,dmin:0.5,dmax:1.3,box:null},{wantW:false,wantD:wD,wantT:wT,dbl:true,H})}))}
+  if(dr)for(const it of dr.newItems)groups.push({label:it.name,detail:(TYPE_LABEL[it.type]||it.type)+' · '+it.shapes.length,kind:it.type,shapes:it.shapes,item:it});
+  if(!groups.length)return toast('Nothing found — check the scale and the legend');
+  previewPanel({title:'Walls & Openings',note:src==='legend'?'Wall types from the legend. Each line is drawn at its real thickness.':'Wall layers of the drawing.',groups,createLabel:'Create',onCreate:sel=>{commit();let n=0;
+   for(const g of sel){if(g.item){const c=JSON.parse(JSON.stringify(g.item));c.id='i'+(S.nid++);S.items.push(c);n++;continue}if(!g.wall)continue;
+    let it=S.items.find(i=>i.autoTakeoff&&i.group==='Block work'&&i.name===g.wall.label);if(!it){it=newItem('linear',g.wall.label);it.group='Block work';it.autoTakeoff=true;if(g.color)it.color=g.color}
+    it.props.lw=String(S.units==='metric'?Math.round(g.wall.t*1000):+(g.wall.t*39.3701).toFixed(2));it.props.thick=String(+(g.wall.t*(S.units==='metric'?1:3.28084)).toFixed(3));if(g.wall.H)it.props.height=g.wall.H;it.shapes.push(...g.shapes);n++}
+   changed();renderAll();toast(n+' item'+(n===1?'':'s')+' created — one Undo removes them')}})},'Find');
+ ov.addEventListener('click',async e=>{if(e.target.closest('[data-wtx]')){e.preventDefault();ov.remove();autoWallsClassicDlg()}
+  if(e.target.closest('[data-wtc]')){e.preventDefault();try{const L2=await claudeLegend(pg,L);if(L2){types=L2.rows.filter(r=>r.kind==='wall'&&r.sig.length);ov.querySelector('.wtl').outerHTML=draw1()}}catch(er){toast('Claude check failed: '+(er.message||er))}}})};
+onB('bAutoWalls',()=>autoWallsDlg());
+Object.assign(window.__tkd||{},{vecCount,claudeLegend});
 /* ================= 2.11: iOS-style ribbon icons (rounded-square tiles) ================= */
 const TILE_PATH='M16 .8C5.1.8.8 5.1.8 16S5.1 31.2 16 31.2 31.2 26.9 31.2 16 26.9.8 16 .8z';
 const hexRGB=h=>{h=String(h).trim().toLowerCase();if(h==='white')h='#fff';if(h==='black')h='#000';const m=h.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/);if(!m)return null;let x=m[1];if(x.length===3)x=x.split('').map(c=>c+c).join('');return [parseInt(x.slice(0,2),16),parseInt(x.slice(2,4),16),parseInt(x.slice(4,6),16)]};
