@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.2 — 2026-12-20
+Auto Takeoff rebuilt to read the drawing the way it was drawn.
+- **Walls by type from the legend** (Home › Walls & Openings): TakeoffDesk reads the drawing's legend ("200mm Solid Block Wall", "100mm A.A.C Block Wall"…), matches each row to its CAD layer and colour (AutoCAD layers are kept in PDFs), and measures every wall of that type along its centre line, with its real thickness taken from the drawing. Each type becomes one linear item in the folder *Block work*, drawn at its real width, with thickness and optional height for wall area and volume. T-junction branches stop at the face of the through wall; free ends go to the real end of the wall. On a test drawing with known walls the lengths were within 0.4 % and thicknesses within 2 mm. No legend? The drawing's wall layers are used; neither? the classic search.
+- **Optional Claude check of the legend:** "Ask Claude to check the legend" sends only the legend picture and the text read from it to Claude (your API key) and applies its corrections.
+- **Doors:** swings drawn as chains of short lines (how AutoCAD often exports arcs) are now found too — on the test basement plan 16 door leaves instead of 1.
+- **Auto Count by shape:** box one symbol and TakeoffDesk finds the exact same drawn symbol — same layer and colour, any rotation or mirror — instead of matching pictures. Scanned drawings still use picture matching.
+- **Preview before creating** for Walls & Openings, Auto Rooms, Auto Name and Auto Bookmark: a panel lists everything found (per type, with lengths, counts and a highlight on the drawing); tick what to create. One Undo removes it all.
+
 ## 3.1 — 2026-12-20
 - **Drawings drawn by your computer's own PDF engine** (Mac: Core Graphics, the engine behind Preview; Windows: the built-in Windows PDF engine), like PlanSwift. Heavy sheets — for example A0 floor plans with hundreds of hidden 1200-dpi pictures inside — now open quickly and no longer use up memory, so the window no longer reloads by itself or shows blank pages. The built-in engine stays as a backup.
 - **Snapping data is read without unpacking embedded pictures:** on a heavy A0 sheet the lines for snapping were ready in 1.4 s instead of 23 s.
