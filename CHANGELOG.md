@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.1 — 2026-12-20
+- **Drawings drawn by your computer's own PDF engine** (Mac: Core Graphics, the engine behind Preview; Windows: the built-in Windows PDF engine), like PlanSwift. Heavy sheets — for example A0 floor plans with hundreds of hidden 1200-dpi pictures inside — now open quickly and no longer use up memory, so the window no longer reloads by itself or shows blank pages. The built-in engine stays as a backup.
+- **Snapping data is read without unpacking embedded pictures:** on a heavy A0 sheet the lines for snapping were ready in 1.4 s instead of 23 s.
+- **Line width at real size, like PlanSwift:** linear and segment items have **Line width** (e.g. 100 mm) and **Line side** (Center, Left, Right) in the properties panel. The line is drawn at its true width on the drawing and changes as you type. Items from PlanSwift use their *Width* / *Line Width* / *Line Side*, and changes are saved back to the .SwiftJob. Leave it empty for a normal screen line.
+
 ## 3.0 — 2026-12-20
 TakeoffDesk 3.0 — every PlanSwift 11/12 function from the guide, on Mac and Windows, checked end to end.
 - **Full check of every function:** an automated run clicked every ribbon button on every tab (193), every dropdown item, the OK button of every dialog it opened, every right-click menu item (item list, page list, on a shape, on empty drawing), every hotkey, every settings section and option, every report, every built-in template and every item's properties panel — with no errors left. The 30 feature tests and the PlanSwift .SwiftJob round trip (byte-identical) pass, and the Excel add-in was run against a test copy of Excel's interface (link, relink, refresh, live update, BOQ row, all items with SUM total, new takeoff from a cell, show in TakeoffDesk, unlink).

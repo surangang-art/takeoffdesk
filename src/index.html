@@ -494,6 +494,7 @@ body.cp main{grid-template-columns:var(--lw,300px) minmax(0,1fr) var(--rw,330px)
 .bandl{display:grid;gap:8px;max-height:56vh;overflow:auto}.bandrow{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;align-items:start;padding:8px;border:1px solid var(--line,#d6dbe3);border-radius:10px}.bandrow textarea{width:100%;font:12.5px system-ui;resize:vertical}.bandrow .bandopt{grid-column:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px}.bandrow .bandopt input[type=number]{width:56px}
 .sced{display:grid;grid-template-columns:180px 1fr;gap:10px;min-height:52vh}.scside{display:flex;flex-direction:column;gap:6px}.scl{display:flex;flex-direction:column;gap:2px;flex:1;overflow:auto;max-height:44vh}.scit{text-align:left;padding:6px 8px;border-radius:8px;border:0;background:transparent;cursor:pointer;font-size:12.5px}.scit.on{background:var(--hov,#e8f0fd);font-weight:600}.scmain{display:flex;flex-direction:column;gap:6px;min-width:0}#scC{flex:1;min-height:240px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border-radius:10px;border:1px solid var(--line,#d6dbe3);background:#1d2127;color:#e6edf3;tab-size:2;resize:vertical}.scbar{display:flex;gap:6px;align-items:center}.scout{max-height:140px;min-height:48px;overflow:auto;margin:0;padding:8px 10px;border-radius:8px;background:var(--hov,#f3f6fa);font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}.scout.err{color:#c0392b}
 .ov table.zebra tr:nth-child(even) td{background:#f7f9fb}
+.lwrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px}.lwrow .inu{display:flex;align-items:center;gap:4px}.lwrow .inu input{flex:1;min-width:0}.lwrow .inu em{font-style:normal;font-size:12px;color:var(--mute,#778)}
 </style>
 </head>
 <body>
@@ -595,7 +596,7 @@ body.cp main{grid-template-columns:var(--lw,300px) minmax(0,1fr) var(--rw,330px)
 <script>window.UTIF||document.write('<script src="https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js"><\/script>')</script>
 <script>
 {
-const APP_VERSION='3.0.0',APP_BUILD='__BUILD__',REPO='surangang-art/takeoffdesk'; // stamped by scripts/stamp.mjs
+const APP_VERSION='3.1.0',APP_BUILD='__BUILD__',REPO='surangang-art/takeoffdesk'; // stamped by scripts/stamp.mjs
 /* ---------- basics ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -768,11 +769,11 @@ function zoomAt(sx,sy,f){const z=clamp(V.zoom*f,0.02,80);const b0=toB(sx,sy),t0=
 function afterView(){$('#zl').textContent=Math.round(V.zoom*100)+'%';if(S.cur){(S.views=S.views||{})[S.cur.id]={zoom:V.zoom,ox:V.ox,oy:V.oy}}draw();scheduleHi()}
 
 /* ---------- PDF rendering ---------- */
-const lowCache=new Map();let hi=null,hiTask=null,hiT=0;
+const lowCache=new Map();let hi=null,hiTask=null,hiT=0;const HIB={busy:false,again:false};
 async function ensureLow(pg){
  if(pg.kind!=='pdf'||lowCache.has(pg.id)||pg.lowBusy)return;pg.lowBusy=true;
  try{const s=Math.min(4,PERF().low/Math.max(pg.w,pg.h));const c=document.createElement('canvas');c.width=Math.ceil(pg.w*s);c.height=Math.ceil(pg.h*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
-  await pg.pdfPage.render({canvasContext:x,viewport:vpAt(pg,s)}).promise;
+  await pdfRenderTo(pg,x,s);
   lowCache.set(pg.id,{s,c});while(lowCache.size>PERF().cache){lowCache.delete(lowCache.keys().next().value)}
  }catch(e){console.warn(e);toast('Could not render this page')}
  pg.lowBusy=false;draw();scheduleHi();
@@ -790,8 +791,9 @@ async function renderHi(){
  let cw=(x1-x0)*s,ch=(y1-y0)*s;const cap=PERF().hi;if(cw*ch>cap){s*=Math.sqrt(cap/(cw*ch));cw=(x1-x0)*s;ch=(y1-y0)*s}
  const c=document.createElement('canvas');c.width=Math.ceil(cw);c.height=Math.ceil(ch);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
  if(hiTask){try{hiTask.cancel()}catch(e){}}
- const task=pg.pdfPage.render({canvasContext:x,viewport:vpAt(pg,s),transform:[1,0,0,1,-x0*s,-y0*s]});hiTask=task;
- try{await task.promise}catch(e){return}
+ const task={cancel(){this.cancelled=true;try{this.pdf&&this.pdf.cancel()}catch(e){}}};hiTask=task;
+ if(HIB.busy){HIB.again=true;return}HIB.busy=true;
+ try{await pdfRenderTo(pg,x,s,x0,y0,task)}catch(e){return}finally{HIB.busy=false;if(HIB.again){HIB.again=false;scheduleHi()}}
  if(hiTask!==task||S.cur!==pg)return;hiTask=null;hi={pid:pg.id,s,x0,y0,w:c.width/s,h:c.height/s,c};draw();
 }
 
@@ -816,7 +818,7 @@ const SNAP_PX=12;const DRAWT=new Set(['area','rect','linear','count','cut','meas
 async function buildSnaps(pg){
  if(pg.rawSegs||pg.kind!=='pdf'||!pdfjs)return;
  try{
-  const O=pdfjs.OPS,T=mulT,AP=apT;const ol=await pg.pdfPage.getOperatorList();const vt=pg.vp.transform;
+  const O=pdfjs.OPS,T=mulT,AP=apT;const ol=await (await litePage(pg)).getOperatorList();const vt=pg.vp.transform;
   let m=[1,0,0,1,0,0];const st=[],segs=[];const P=(x,y)=>AP(AP([x,y],m),vt);
   for(let i=0;i<ol.fnArray.length;i++){const fn=ol.fnArray[i],a=ol.argsArray[i];
    if(fn===O.save)st.push(m);else if(fn===O.restore)m=st.pop()||[1,0,0,1,0,0];else if(fn===O.transform)m=T(m,a);
@@ -929,7 +931,7 @@ function drawItems(c,pg,v,exp){
  if(SET.hideTk&&!exp)return;for(const it of S.items){if(!it.vis)continue;const isSel=!exp&&it.id===S.sel;
   it.shapes.forEach((sh,i)=>{if(sh.pg!==pg.id)return;if(sh.cut&&SET.hideCuts&&!exp)return;const sSel=!exp&&S.selShape&&S.selShape.it===it.id&&S.selShape.i===i;
    if(it.type==='area'){pathPts(c,sh.pts,v,true);if(sh.cut){c.fillStyle='rgba(255,255,255,.6)';c.fill();c.setLineDash([6,4])}else if(it.fill==='outline'){c.fillStyle=hexA(it.color,isSel?.08:.03);c.fill()}else if(it.fill==='hatch'){c.fillStyle=hexA(it.color,isSel?.14:.07);c.fill();c.fillStyle=hatchFill(c,it.color);c.fill()}else{const fa=clamp(num(SET.fillA)||.25,.05,.8);c.fillStyle=hexA(it.color,isSel?Math.min(.9,fa+.11):fa);c.fill()}c.strokeStyle=it.color;c.lineWidth=sSel?3.2:isSel?2.2:1.6;c.stroke();c.setLineDash([])}
-   else if(it.type==='linear'){pathPts(c,sh.pts,v,false);c.strokeStyle=hexA(it.color,.9);const lw=clamp(num(SET.lineW)||3,1,12);c.lineWidth=sSel?lw+2.5:isSel?lw+1:lw;c.stroke()}
+   else if(it.type==='linear'){drawLinear(c,it,sh,v,pg,isSel,sSel)}
    else drawCountSym(c,it,sh,v,sSel);
    if(sSel&&it.type!=='count')for(const p of sh.pts){const s=toS(p,v);c.fillStyle='#fff';c.strokeStyle=it.color;c.lineWidth=2;c.fillRect(s[0]-4.5,s[1]-4.5,9,9);c.strokeRect(s[0]-4.5,s[1]-4.5,9,9)}
   });
@@ -1396,7 +1398,7 @@ $('#bPng').onclick=async()=>{
  const pg=S.cur;if(!pg)return toast('Open a drawing first');toast('Preparing image…');
  const s=pg.kind==='img'?Math.min(1,8000/Math.max(pg.w,pg.h)):Math.min(4,7000/Math.max(pg.w,pg.h));
  const c=document.createElement('canvas');c.width=Math.round(pg.w*s);c.height=Math.round(pg.h*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
- if(pg.kind==='pdf')await pg.pdfPage.render({canvasContext:x,viewport:vpAt(pg,s)}).promise;else{x.save();x.scale(s,s);drawSheet(x,pg);x.restore()}
+ if(pg.kind==='pdf')await pdfRenderTo(pg,x,s);else{x.save();x.scale(s,s);drawSheet(x,pg);x.restore()}
  const f=Math.max(1,s/1.5);x.save();x.scale(f,f);drawItems(x,pg,{z:s/f,ox:0,oy:0},true);drawNotes(x,pg,{z:s/f,ox:0,oy:0},true);drawLegend(x,pg,{z:s/f,ox:0,oy:0});x.restore();
  const blob=await new Promise(r=>c.toBlob(r,'image/png'));await saveFile(pg.name.replace(/[^\w\- ]+/g,'').trim()+' markup.png',blob);
 };
@@ -1627,7 +1629,7 @@ function showTab(tab){document.querySelectorAll('.tab').forEach(x=>x.classList.t
 function refreshView(){const v=document.body.dataset.view;if(v==='est')renderEst();if(v==='tpl')renderTplGrid();if(v==='rep')renderReport();if(v==='set')renderSettings();if(v==='help')renderHelp()}
 function printHTML(html){$('#printArea').innerHTML=html;try{window.print()}catch(e){toast('Printing is not available here — use Export to HTML or Excel')}}
 async function pageCanvas(pg){const s=pg.kind==='img'?Math.min(1,8000/Math.max(pg.w,pg.h)):Math.min(3,6000/Math.max(pg.w,pg.h));const c=document.createElement('canvas');c.width=Math.round(pg.w*s);c.height=Math.round(pg.h*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
- if(pg.kind==='pdf')await pg.pdfPage.render({canvasContext:x,viewport:vpAt(pg,s)}).promise;else{x.save();x.scale(s,s);drawSheet(x,pg);x.restore()}
+ if(pg.kind==='pdf')await pdfRenderTo(pg,x,s);else{x.save();x.scale(s,s);drawSheet(x,pg);x.restore()}
  const f=Math.max(1,s/1.5);x.save();x.scale(f,f);drawItems(x,pg,{z:s/f,ox:0,oy:0},true);drawNotes(x,pg,{z:s/f,ox:0,oy:0},true);drawLegend(x,pg,{z:s/f,ox:0,oy:0});x.restore();return c}
 $('#bPrint').onclick=async()=>{const pg=S.cur;if(!pg)return toast('Open a drawing first');toast('Preparing page…');const c=await pageCanvas(pg);printHTML(`<div class="phead"><span>${esc(pg.name)}</span><span>${pg.scale?esc(pg.slabel):'Not scaled'}</span></div><img src="${c.toDataURL('image/png')}" alt="">`)};
 $('#bCopyImg').onclick=async()=>{const pg=S.cur;if(!pg)return toast('Open a drawing first');try{const c=await pageCanvas(pg);const blob=await new Promise(r=>c.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);toast('Page copied — paste it into an email or document')}catch(e){toast('Copying pictures is blocked here — use Save Screenshot instead')}};
@@ -2169,6 +2171,8 @@ async function buildSwiftJob(){
   {const ce=String(p.cost||'').trim(),mk=num(p.markup),want=mk?String(+(q.costEach*(1+mk/100)).toFixed(4)):tdToPs(ce,it);if((ce||mk)&&want!==(xGet(el,'Price Each')||'').trim())xSet(el,'Price Each','Number',want,{units:'$',group:'Estimating'})}
   if(it.type==='area'&&String(p.depth||'').trim())xSet(el,'Depth','Number',tdToPs(p.depth,it),{units:su,group:'Takeoff Data'});
   if(it.type==='linear'&&String(p.height||'').trim())xSet(el,xNode(el,'Height')?'Height':'Wall Height','Number',tdToPs(p.height,it),{units:su,group:'Takeoff Data'});
+  if(it.type==='linear'){if(String(p.lw??'').trim()!==''){const mmv=String(+(S.units==='metric'?num(p.lw):num(p.lw)*25.4).toFixed(3));if((xGet(el,'Width')??'').trim()!==mmv)xSet(el,'Width','Number',mmv,{input:'-1',units:'[Scale Units]',inputunits:'MM',group:'Takeoff Data'});if((xGet(el,'Line Width')??'').trim()!=='[Width]')xSet(el,'Line Width','Number','[Width]',{units:'[Scale Units]',group:'Takeoff Data'})}
+   if(p.lside){const want=p.lside[0].toUpperCase()+p.lside.slice(1);if((xGet(el,'Line Side')??'').trim().toLowerCase()!==p.lside)xSet(el,'Line Side','Text',want,{group:'Takeoff Data'})}}
   for(const v of it.vars||[])if(String(v.name||'').trim()){const nm=String(v.name).trim(),val=tdToPs(v.value,it);if(val!==(xGet(el,nm)??'').trim())xSet(el,nm,'Number',val,{group:'Custom',...(v.unit?{units:String(v.unit)}:{})})}
   // parts -> Material sub-items
   const oldP=new Map(xKids(el).filter(c=>c.getAttribute('Class')==='Item'&&/^(material|labor|labour|equipment|subcontract|part)$/i.test((xGet(c,'Type')||'').trim())).map(c=>[c.getAttribute('GUID'),c])),keepP=new Set();
@@ -2523,7 +2527,7 @@ $('#bOffOrigin').onclick=()=>{if(!needPg())return;const pg=S.cur,o=pg.origin||[0
 $('#bInvert').onclick=()=>{SET.invert=!SET.invert;saveSET();btnOn('bInvert',SET.invert);draw()};btnOn('bInvert',SET.invert);
 async function pageBitmap(pg,maxSide){
  const s=Math.min(4,maxSide/Math.max(pg.w,pg.h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(pg.w*s));c.height=Math.max(1,Math.round(pg.h*s));const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
- if(pg.kind==='pdf')await pg.pdfPage.render({canvasContext:x,viewport:vpAt(pg,s)}).promise;else{x.save();x.scale(s,s);drawSheet(x,pg);x.restore()}return {c,s}}
+ if(pg.kind==='pdf')await pdfRenderTo(pg,x,s);else{x.save();x.scale(s,s);drawSheet(x,pg);x.restore()}return {c,s}}
 async function cropAsNewPage(x0,y0,w,h){const pg=S.cur;toast('Copying the area as a new page…');
  try{const {c,s}=await pageBitmap(pg,9000),cw=Math.round(w*s),ch=Math.round(h*s),out=document.createElement('canvas');out.width=cw;out.height=ch;out.getContext('2d').drawImage(c,Math.round(x0*s),Math.round(y0*s),cw,ch,0,0,cw,ch);
   const bytes=new Uint8Array(await (await new Promise(r=>out.toBlob(r,'image/png'))).arrayBuffer()),n=S.pages.filter(p=>p.name.startsWith(pg.name+' crop')).length+1;
@@ -4538,7 +4542,7 @@ Object.assign(window.__tkd||{},{excelManifest,excelAddinDlg,xlFields});
 /* ================= 2.11: Auto Takeoff — walls, doors, windows; concrete volume from schedules ================= */
 /* curves with their control points (door swings), read the same way as the snap lines */
 async function pageCurves(pg){if(pg.curves)return pg.curves;const out=[];pg.curves=out;if(pg.kind!=='pdf'||!pg.pdfPage||!pdfjs)return out;
- try{const O=pdfjs.OPS,T=mulT,AP=apT;const ol=await pg.pdfPage.getOperatorList();const vt=pg.vp.transform;let m=[1,0,0,1,0,0];const st=[];const P=(x,y)=>AP(AP([x,y],m),vt);
+ try{const O=pdfjs.OPS,T=mulT,AP=apT;const ol=await (await litePage(pg)).getOperatorList();const vt=pg.vp.transform;let m=[1,0,0,1,0,0];const st=[];const P=(x,y)=>AP(AP([x,y],m),vt);
   for(let i=0;i<ol.fnArray.length;i++){const fn=ol.fnArray[i],a=ol.argsArray[i];
    if(fn===O.save)st.push(m);else if(fn===O.restore)m=st.pop()||[1,0,0,1,0,0];else if(fn===O.transform)m=T(m,a);
    else if(fn===O.paintFormXObjectBegin){st.push(m);if(a&&Array.isArray(a[0])&&a[0].length===6)m=T(m,a[0])}else if(fn===O.paintFormXObjectEnd)m=st.pop()||[1,0,0,1,0,0];
@@ -4936,6 +4940,70 @@ Object.assign(RIC,{script:'<rect x="3" y="5" width="26" height="22" rx="3" fill=
 document.querySelectorAll('[data-ic]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svgI(b.dataset.ic))});
 onB('bScript',scriptEditor);onB('bSharedSet',()=>sharedSettings());
 Object.assign(window.__tkd||{},{runScript,scriptEditor,scriptApi});
+/* ================= 3.1: native PDF drawing (Mac + Windows), fast snapping data, real-size line width ================= */
+/* --- drawings are drawn by the operating system's own PDF renderer when TakeoffDesk runs as the desktop app --- */
+const NPDF={off:false,docs:new Map(),used:0,fall:0};
+async function nativeDoc(pg){
+ if(!IS_TAURI||NPDF.off||SET.nativePdf===false||!pg||pg.kind!=='pdf')return null;const f=S.files[pg.fileId];if(!f||!f.bytes)return null;
+ let p=NPDF.docs.get(f.id);
+ if(!p){p=window.__TAURI__.core.invoke('pdf_native_open',f.bytes,{headers:{'x-key':f.id}}).catch(e=>{const m=String(e&&e.message||e);if(/not available|not found|unknown|command/i.test(m))NPDF.off=true;console.warn('native PDF:',m);return null});NPDF.docs.set(f.id,p)}
+ return p}
+async function nativeRender(pg,x,s,x0,y0){const d=await nativeDoc(pg);if(!d||!d.pages)return false;const info=d.pages[pg.index-1];if(!info||!(info[0]>0))return false;
+ const W=x.canvas.width,H=x.canvas.height;const vt=vpAt(pg,1).transform;const m=[vt[0]*s,vt[1]*s,vt[2]*s,vt[3]*s,vt[4]*s-x0*s,vt[5]*s-y0*s];
+ if(d.os==='windows'){if(pg.rot)return false;const b=pg.pdfPage.getViewport({scale:1});if(Math.abs(b.width-info[0])>1.5||Math.abs(b.height-info[1])>1.5)return false}
+ const buf=await window.__TAURI__.core.invoke('pdf_native_render',{key:pg.fileId,page:pg.index,w:W,h:H,m,rect:[x0,y0,W/s,H/s],rot:pg.rot||0});
+ const u8=buf instanceof ArrayBuffer?new Uint8Array(buf):new Uint8Array(buf.buffer||buf);const tag=String.fromCharCode(u8[0],u8[1],u8[2]);
+ if(tag==='RGB'){const dv=new DataView(u8.buffer,u8.byteOffset,12);const w=dv.getUint32(4,true),h=dv.getUint32(8,true);if(w!==W||h!==H)return false;x.putImageData(new ImageData(new Uint8ClampedArray(u8.buffer,u8.byteOffset+12,w*h*4),w,h),0,0);NPDF.used++;return true}
+ if(tag==='PNG'){const bm=await createImageBitmap(new Blob([u8.subarray(4)],{type:'image/png'}));x.drawImage(bm,0,0,W,H);if(bm.close)bm.close();NPDF.used++;return true}
+ return false}
+/* every bitmap of a PDF page (screen, Single Click, Auto Count, overlays, thumbnails) goes through here */
+async function pdfRenderTo(pg,x,s,x0=0,y0=0,task){
+ try{if(await nativeRender(pg,x,s,x0,y0))return 'native'}catch(e){console.warn('native PDF render:',e)}
+ if(task&&task.cancelled)throw new Error('cancelled');NPDF.fall++;
+ const t=pg.pdfPage.render({canvasContext:x,viewport:vpAt(pg,s),...(x0||y0?{transform:[1,0,0,1,-x0*s,-y0*s]}:{})});if(task)task.pdf=t;await t.promise;return 'pdfjs'}
+{const _rs=resetState;resetState=function(){try{if(IS_TAURI&&NPDF.docs.size)window.__TAURI__.core.invoke('pdf_native_close',{key:null}).catch(()=>{})}catch(e){}NPDF.docs.clear();for(const f of Object.values(S.files||{})){if(f.liteP)f.liteP.then(d=>d&&d.destroy&&d.destroy()).catch(()=>{})}return _rs.apply(this,arguments)}}
+/* --- snapping lines and door arcs are read from a light copy of the PDF that skips embedded pictures --- */
+let LITEW=null;
+async function litePage(pg){const f=S.files[pg.fileId];if(!f||!f.bytes||!pdfjs)return pg.pdfPage;
+ try{if(!f.liteP){if(!LITEW&&pdfjs.PDFWorker){try{LITEW=new pdfjs.PDFWorker({name:'tkd-lines'})}catch(e){LITEW=null}}
+   f.liteP=pdfjs.getDocument({data:f.bytes.slice(),isEvalSupported:false,disableFontFace:true,disableAutoFetch:true,maxImageSize:1,...(LITEW?{worker:LITEW}:{})}).promise}
+  const d=await f.liteP;return await d.getPage(pg.index)}catch(e){console.warn('light PDF copy:',e);return pg.pdfPage}}
+/* --- line width at real size, like PlanSwift (Width, Line Width, Line Side) --- */
+let PSX=null;
+function psEl(it){if(!it||!it.ps||!it.ps.guid||!S.swiftXml)return null;if(!PSX||PSX.src!==S.swiftXml){PSX={src:S.swiftXml,map:new Map()};try{const d=new DOMParser().parseFromString(S.swiftXml,'application/xml');for(const el of d.getElementsByTagName('Item'))PSX.map.set(el.getAttribute('GUID'),el)}catch(e){}}return PSX.map.get(it.ps.guid)||null}
+function psPropEl(it,name){const el=psEl(it);if(!el)return null;const props=[...el.children].find(c=>c.tagName==='Properties');return props?[...props.children].find(p=>p.getAttribute('Name')===name)||null:null}
+const UNITM={mm:.001,cm:.01,m:1,in:.0254,inch:.0254,ft:.3048,feet:.3048};
+const psWidthVar=it=>(it.vars||[]).find(x=>/^width$/i.test(String(x.name||'').trim()));
+const psLineWVar=it=>(it.vars||[]).find(x=>/^line width$/i.test(String(x.name||'').trim()));
+function psWidthUnit(it){const pe=psPropEl(it,'Width');const iu=String(pe&&pe.getAttribute('inputunits')||'').toLowerCase();return UNITM[iu]?iu:(S.units==='metric'?'mm':'in')}
+/* the line width of an item in metres (0 = draw as a plain line) and its side */
+function lineSpec(it){const p=it.props||{};let m=0,side=String(p.lside||'').toLowerCase(),src='';
+ if(String(p.lw??'').trim()!==''){m=num(p.lw)*(S.units==='metric'?.001:.0254);src='td'}
+ else{const wv=psWidthVar(it),lv=psLineWVar(it);
+  if(wv&&(!lv||/\[\s*width\s*\]/i.test(String(lv.value||'')))){m=num(wv.value)*UNITM[psWidthUnit(it)];src='ps'}
+  else if(lv&&/^\s*[\d.]+\s*$/.test(String(lv.value||''))){m=num(lv.value);src='ps'}}
+ if(!side){const pe=psPropEl(it,'Line Side');if(pe)side=String(pe.textContent||'').trim().toLowerCase()}
+ if(!['left','right','center'].includes(side))side='center';
+ return {m:m>0&&m<50?m:0,side,src}}
+function offsetLine(P,o){if(!o||P.length<2)return P;const n=[];for(let i=1;i<P.length;i++){const dx=P[i][0]-P[i-1][0],dy=P[i][1]-P[i-1][1],l=Math.hypot(dx,dy)||1;n.push([dy/l,-dx/l])}
+ return P.map((p,i)=>{let a=n[Math.max(0,i-1)],b=n[Math.min(n.length-1,i)];let mx=a[0]+b[0],my=a[1]+b[1];const ml=Math.hypot(mx,my);if(ml<1e-6){mx=b[0];my=b[1]}else{mx/=ml;my/=ml}const d=Math.max(.35,mx*b[0]+my*b[1]);return [p[0]+mx*o/d,p[1]+my*o/d]})}
+function drawLinear(c,it,sh,v,pg,isSel,sSel){const L=lineSpec(it),k=pg.scale,lw0=clamp(num(SET.lineW)||3,1,12);
+ const plain=()=>{pathPts(c,sh.pts,v,false);c.strokeStyle=hexA(it.color,.9);c.lineWidth=sSel?lw0+2.5:isSel?lw0+1:lw0;c.stroke()};
+ if(!L.m||!k)return plain();const wpx=L.m/k*v.z;if(wpx<2.5){pathPts(c,sh.pts,v,false);c.strokeStyle=hexA(it.color,.95);c.lineWidth=Math.max(sSel?3:isSel?2.2:1.6,wpx);c.stroke();return}
+ const S2=sh.pts.map(p=>toS(p,v)),band=offsetLine(S2,L.side==='left'?wpx/2:L.side==='right'?-wpx/2:0);
+ c.save();c.lineJoin='miter';c.miterLimit=4;c.lineCap='butt';c.beginPath();band.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.strokeStyle=hexA(it.color,isSel?.72:.55);c.lineWidth=wpx;c.stroke();
+ c.lineJoin='round';c.lineCap='round';c.beginPath();S2.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.strokeStyle=hexA(it.color,.95);c.lineWidth=sSel?2.6:isSel?1.8:1.2;c.stroke();c.restore()}
+/* properties panel: Line width and Line side for linear items, live on the drawing while you type */
+{const _rpr=renderProps;renderProps=function(){_rpr.apply(this,arguments);const it=selItem(),host=$('#props');if(!it||!host||it.type!=='linear')return;const L=lineSpec(it),wv=psWidthVar(it),usePs=String(it.props.lw??'').trim()===''&&!!wv;
+ const unit=usePs?psWidthUnit(it):(S.units==='metric'?'mm':'in');const val=usePs?String(wv.value??''):String(it.props.lw??'');
+ const box=document.createElement('div');box.className='lwrow';box.innerHTML=`<label class="fld"><span>Line width</span><span class="inu"><input id="lwV" inputmode="decimal" value="${esc(val)}" placeholder="screen line"><em>${unit}</em></span></label><label class="fld"><span>Line side</span><select id="lwS">${['center','left','right'].map(s=>`<option value="${s}"${L.side===s?' selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></label>`;
+ box.title='Draws the line at its real width on the drawing, like PlanSwift (Width and Line Side). Leave empty for a normal screen line.';
+ const anchor=host.querySelector('.subinfo')||host.querySelector('.qbox')||host.querySelector('.big');if(anchor)anchor.insertAdjacentElement('afterend',box);else host.prepend(box);
+ /* undo: the panel's own focus/change handling records one step per edit */
+ box.querySelector('#lwV').addEventListener('input',e=>{const t=e.target.value.trim();if(usePs){wv.value=t}else{if(t)it.props.lw=t;else delete it.props.lw}draw()});
+ box.querySelector('#lwV').addEventListener('change',()=>{changed();renderSummary();autosave()});
+ box.querySelector('#lwS').addEventListener('change',e=>{it.props.lside=e.target.value;changed();draw();autosave()});}}
+Object.assign(window.__tkd||{},{pdfRenderTo,nativeRender,litePage,lineSpec,offsetLine,drawLinear,NPDF});
 /* ================= 2.11: iOS-style ribbon icons (rounded-square tiles) ================= */
 const TILE_PATH='M16 .8C5.1.8.8 5.1.8 16S5.1 31.2 16 31.2 31.2 26.9 31.2 16 26.9.8 16 .8z';
 const hexRGB=h=>{h=String(h).trim().toLowerCase();if(h==='white')h='#fff';if(h==='black')h='#000';const m=h.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/);if(!m)return null;let x=m[1];if(x.length===3)x=x.split('').map(c=>c+c).join('');return [parseInt(x.slice(0,2),16),parseInt(x.slice(2,4),16),parseInt(x.slice(4,6),16)]};
