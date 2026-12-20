@@ -49,6 +49,12 @@ The layout is the familiar estimating-desk arrangement: a ribbon of tools across
 - **More markups:** box, rubber stamps (APPROVED, NOT IN SCOPE, VOID… or your own), sticky tabs, pictures and hyperlinks.
 - **Auto Takeoff (rooms):** reads the room names on a PDF plan and makes one area item per room (folder *Rooms*), with the perimeter for skirting.
 - **Grid tool** (suspended ceilings): full and cut tiles, main tees, cross tees, wall angle and hangers, drawn over the area. **Joist tool:** number, total and longest length of joists at a set spacing and direction, plus rim joists.
+- **Excel add-in (two-way live link)** inside Excel for Mac and Excel for Windows: link cells to items, live refresh while you measure, insert linked BOQ rows, jump from a cell to the drawing, start a takeoff from an Excel row. Local only, through a certificate you approve once.
+- **Auto Takeoff (walls, doors, windows):** walls from parallel lines (one item per thickness), doors from swing arcs (by leaf width, double doors paired) and door/window tags. **Concrete from schedules:** footing/column/beam schedules → one item per mark with its volume, counted from the tags on the plans.
+- **Sub-items** (New ▾ / Paste ▾ › Paste as sub-item) where `[..\Area]` reads the parent item; **Image** and **File path** properties; **pictures** for items and templates.
+- **Team work:** a **shared network folder** for jobs (shows who has a job open) and templates (a Shared tab), and **export / import of template tabs** (.tdtpl).
+- **Blank pages** (plain, grid or dots, at a scale), a **Script Editor** for automating the open job, and a **band report designer** (title, page header, group header/footer, summary, page footer with page numbers) with paged PDF.
+- **iOS-style ribbon icons** (or Classic, in Settings › Interface).
 - **Excel link:** type `[[Item name]]` or `[[Item name|Field]]` in the cells of your own BOQ workbook; TakeoffDesk fills them (and can refill the same file every time you save the job), keeping your formulas and totals.
 - **DXF drawings** open at true scale (lines, polylines with arcs, circles, arcs, blocks, text); BMP pictures too.
 - **Pre-bid QA checklist:** the 10-point sign-off with automatic checks (unscaled pages, unpriced or zero items, formula errors, automatic results to review) and a printable sign-off sheet.

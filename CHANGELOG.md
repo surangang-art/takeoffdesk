@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.11 — 2026-12-20
+Everything left from the PlanSwift 11/12 guide, for **both Mac and Windows**, and new ribbon icons.
+- **New ribbon icons:** every ribbon button is now an iOS-style rounded square tile. Prefer the old look? Settings › Interface › Ribbon icon style › Classic.
+- **Excel add-in — two-way live link** (Home › Excel Link › Set up the Excel add-in): works inside Excel for Mac and Excel for Windows (Microsoft 365, Excel 2019 and later). Select a cell and click an item to link it; links refresh while you measure; **Insert BOQ row** and **Insert all items** build a linked bill with formulas; **Show in TakeoffDesk** jumps to the item; **New takeoff from cell** starts measuring the item named in a cell. Runs only on your computer through a private local certificate you approve once — nothing goes on the internet.
+- **Auto Takeoff — walls, doors and windows** (Home › Auto › Walls & Openings): walls from pairs of parallel lines (one linear item per thickness, corners joined, T-junctions to the face), doors from their swing arcs (one count per leaf width; two leaves meeting = a double door), and door/window tags (D1, W1, WD-02…). Option to read only what is on screen.
+- **Concrete volume from schedules** (Home › Auto › Schedule Concrete): reads a footing, column, beam or pile-cap schedule (Mark, L, W, D, No. — or 1500 x 1500 x 500 sizes) from the drawing or from rows pasted from Excel, makes one item per mark with its volume, and counts each mark's tags on the plans so the volume follows the count.
+- **New ▾ and Paste ▾ split buttons** (Home › Takeoff) and **sub-items**: put items under other items (New › Sub-item, Paste › Paste as sub-item, Make sub-item of…). In a sub-item `[..\Area]`, `[..\Depth]`, `[..\Qty]` read the parent item and `[..\..\Name]` the grandparent. Copy and paste, templates and delete keep the whole tree.
+- **Image and File path properties:** keep a photo or a picture of a detail in an item, or a link to a drawing, spec sheet or web page (opens with one click).
+- **Item and template pictures:** give an item a picture (choose one, or a snapshot drawn from its shapes); it shows in the list, in the properties and on its template.
+- **Template tabs export / import** (⋯ at the end of the template tabs, or right-click a tab): export a tab to a .tdtpl file, import one from a colleague, rename or delete a tab.
+- **Shared network folder** (Home › Shared ▾, or Settings › Shared Folder): keep team jobs and templates on a server (`\\server\share`, `Z:\`, `/Volumes/…`). Open and save shared jobs; others see who has a job open, with read-only or take-over choices; shared templates appear on their own **Shared** tab (publish any of your tabs to it).
+- **Blank pages** (Page › Blank Page): A4–A0, Letter, Tabloid, ARCH D, landscape or portrait, plain, grid or dots, at a scale — for sketches and site measurements.
+- **Script Editor** (Settings › Script Editor): automate the open job with short scripts — set properties in bulk, list totals, rename items, ask for a value. Examples included; one Undo reverses a script. Scripts stay on your computer and never travel inside jobs or templates.
+- **Band report designer** (Reports › Report Designer › Bands…): report title, page header, group header and footer, detail rows (shading, repeated headings), summary and page footer with fields such as `{Company}`, `{Job}`, `{Group}`, `{GroupTotal}`, `{Total}`, `{Page} of {Pages}` — and a paged **PDF** of the report.
+- Formulas: `IF(a, b, c)` can now be part of a longer formula, e.g. `IF([Count]>0,[Count],4)*[Length]`.
+
 ## 2.10 — 2026-12-20
 - **Auto Takeoff (rooms)** (Home › Auto): reads room names (Bedroom, Kitchen, Majlis, Living…) on a vector PDF and fills each enclosed room as its own area item in the folder *Rooms*, with the perimeter for skirting. Rooms that spill through an open doorway are skipped and listed.
 - **Grid tool** (Tools › Layout): suspended-ceiling grid for the selected area — tile size, angle, main-tee direction, centred or from the page origin. Counts full and cut tiles, main tees, cross tees, wall angle and hangers, adds them as parts and draws the grid on the drawing.
