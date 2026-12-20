@@ -12,6 +12,19 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+      - name: Prepare (same as release)
+        shell: bash
+        run: |
+          npm install
+          npm run vendor
+          npx tauri icon app-icon.png
+          cp src-tauri/brand/icon.ico src-tauri/brand/32x32.png src-tauri/icons/
       - name: cargo check
         run: cargo check --manifest-path src-tauri/Cargo.toml
