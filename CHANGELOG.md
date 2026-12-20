@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0 — 2026-12-20
+TakeoffDesk 3.0 — every PlanSwift 11/12 function from the guide, on Mac and Windows, checked end to end.
+- **Full check of every function:** an automated run clicked every ribbon button on every tab (193), every dropdown item, the OK button of every dialog it opened, every right-click menu item (item list, page list, on a shape, on empty drawing), every hotkey, every settings section and option, every report, every built-in template and every item's properties panel — with no errors left. The 30 feature tests and the PlanSwift .SwiftJob round trip (byte-identical) pass, and the Excel add-in was run against a test copy of Excel's interface (link, relink, refresh, live update, BOQ row, all items with SUM total, new takeoff from a cell, show in TakeoffDesk, unlink).
+- Fixed: **Excel Link** opened the old one-way dialog without the *Set up the Excel add-in* button.
+- Fixed: **Schedule Concrete › Create items** with an empty table stopped with an error.
+- Fixed: the Excel button on the Estimating tab skipped plugins' export event.
+- Everything from 2.7–2.11 is included: PlanSwift hotkeys and recording tools, formulas and custom properties, estimating grid and reports, automation (Auto Name, Scale, Bookmark, Count, Rooms, Walls & Openings, Schedule Concrete), Excel two-way add-in, sub-items, shared network folder, template tab export, blank pages, Script Editor, band reports and the iOS-style icons.
+
 ## 2.11 — 2026-12-20
 Everything left from the PlanSwift 11/12 guide, for **both Mac and Windows**, and new ribbon icons.
 - **New ribbon icons:** every ribbon button is now an iOS-style rounded square tile. Prefer the old look? Settings › Interface › Ribbon icon style › Classic.

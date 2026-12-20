@@ -595,7 +595,7 @@ body.cp main{grid-template-columns:var(--lw,300px) minmax(0,1fr) var(--rw,330px)
 <script>window.UTIF||document.write('<script src="https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js"><\/script>')</script>
 <script>
 {
-const APP_VERSION='2.11.0',APP_BUILD='__BUILD__',REPO='surangang-art/takeoffdesk'; // stamped by scripts/stamp.mjs
+const APP_VERSION='3.0.0',APP_BUILD='__BUILD__',REPO='surangang-art/takeoffdesk'; // stamped by scripts/stamp.mjs
 /* ---------- basics ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3088,7 +3088,7 @@ const _sp18=setPage;setPage=function(pg){const r=_sp18.apply(this,arguments);LV=
 const _st18=setTool;setTool=function(t){if(t!=='level')LV=[];D.arcMid=null;D.arcArm=false;const r=_st18.apply(this,arguments);emitP('tool',S.tool);return r};
 const _fs18=finishShape;finishShape=function(){D.arcMid=null;D.arcArm=false;const r=_fs18.apply(this,arguments);emitP('takeoff',selItem());return r};
 const _sj18=saveJob;saveJob=async function(){const r=await _sj18.apply(this,arguments);if(r)emitP('save',S.job);return r};
-const _ex18=exportXlsx;exportXlsx=async function(){emitP('export','xlsx');return _ex18.apply(this,arguments)};for(const id of ['bXlsx','bXlsx2','bRXlsx','bEXlsx']){const b=$('#'+id);if(b)b.onclick=exportXlsx}
+const _ex18=exportXlsx;exportXlsx=async function(){emitP('export','xlsx');return _ex18.apply(this,arguments)};for(const id of ['bXlsx','bXlsx2','bXlsx3','bRXlsx','bEXlsx']){const b=$('#'+id);if(b)b.onclick=exportXlsx}
 renderLvl();
 document.querySelectorAll('[data-ic]').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',svgI(b.dataset.ic))});
 /* PlanSwift hotkeys while taking off: N new section, C close, A arc point, 1-4 new takeoff */
@@ -4533,6 +4533,7 @@ async function excelAddinDlg(){const ov=modal(`<h3>Excel add-in — two-way live
 /* the Excel Link dialog gets a second route: the live add-in */
 {const _xd=xlLinkDlg;xlLinkDlg=async function(){await _xd.apply(this,arguments);const ov=[...document.querySelectorAll('.ov')].pop();if(!ov)return;const p=ov.querySelector('p');if(p)p.insertAdjacentHTML('beforebegin','<div class="xlbox"><b>Two-way live link inside Excel</b><span>Excel for Mac and Windows — links refresh while you measure, jump from a cell to the drawing, start takeoffs from Excel rows.</span><button class="b pri" data-x="addin">Set up the Excel add-in…</button></div><p class="mute" style="font-size:12px;margin:8px 0 4px">Or fill a workbook file (one way):</p>');
  ov.addEventListener('click',e=>{if(e.target.closest('[data-x=addin]')){ov.remove();excelAddinDlg()}})}}
+onB('bXlLink',()=>xlLinkDlg());
 Object.assign(window.__tkd||{},{excelManifest,excelAddinDlg,xlFields});
 /* ================= 2.11: Auto Takeoff — walls, doors, windows; concrete volume from schedules ================= */
 /* curves with their control points (door swings), read the same way as the snap lines */
@@ -4633,7 +4634,7 @@ async function schedConcreteDlg(){const pg=S.cur;let rows=[];const vb=pg?viewBox
  <div style="max-height:300px;overflow:auto;margin-top:6px"><table class="tbl" id="scT"><thead><tr><th></th><th>Mark</th><th>L (${imp?'ft':'m'})</th><th>W (${imp?'ft':'m'})</th><th>D / H (${imp?'ft':'m'})</th><th>No. in schedule</th><th>Volume each</th></tr></thead><tbody></tbody></table></div>
  <label class="chk"><input type="checkbox" id="scTags" checked> Count each mark on the plans from its tags (F1, C2… on every page), so the volume follows the count</label>
  <p class="mute" style="font-size:12px">Sizes over 20 are read as millimetres. Volume = L × W × D × count — when no tag is counted on the plans, the No. from the schedule is used. Edit any cell before you create the items.</p>`,async()=>{
-  const list=[...ov.querySelectorAll('#scT tbody tr')].map(tr=>{const v=c=>tr.querySelector('[data-c='+c+']').value;const f=c=>{const x=num(v(c));return imp?x/3.280839895:x};return {on:tr.querySelector('input[type=checkbox]').checked,mark:v('mark').trim(),L:f('L'),W:f('W'),D:f('D'),Q:num(v('Q'))}}).filter(r=>r.on&&r.mark&&r.L>0&&r.W>0&&r.D>0);
+  const list=[...ov.querySelectorAll('#scT tbody tr[data-i]')].map(tr=>{const v=c=>tr.querySelector('[data-c='+c+']').value;const f=c=>{const x=num(v(c));return imp?x/3.280839895:x};return {on:tr.querySelector('input[type=checkbox]').checked,mark:v('mark').trim(),L:f('L'),W:f('W'),D:f('D'),Q:num(v('Q'))}}).filter(r=>r.on&&r.mark&&r.L>0&&r.W>0&&r.D>0);
   if(!list.length)return toast('No complete rows to create');await schedConcrete(list,ov.querySelector('#scTags').checked)},'Create items');
  const tb=ov.querySelector('#scT tbody');const draw=()=>{tb.innerHTML=rows.map((r,i)=>`<tr data-i="${i}"><td><input type="checkbox" ${r.on?'checked':''}></td><td><input data-c="mark" value="${esc(r.mark)}" size="6"></td>${['L','W','D'].map(c=>`<td><input data-c="${c}" value="${fmt(r[c])}" size="6"></td>`).join('')}<td><input data-c="Q" value="${r.Q??''}" size="4"></td><td class="mute" data-v></td></tr>`).join('')||'<tr><td colspan="7" class="mute">—</td></tr>';calc()};
  const calc=()=>tb.querySelectorAll('tr[data-i]').forEach(tr=>{const g=c=>num(tr.querySelector('[data-c='+c+']').value);const v=g('L')*g('W')*g('D');tr.querySelector('[data-v]').textContent=v>0?fmtV(v)+' '+u().vol:''});
