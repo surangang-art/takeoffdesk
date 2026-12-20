@@ -8,6 +8,7 @@ use tauri::{Emitter, Manager};
 
 mod claude_bridge;
 mod excel_link;
+mod shared;
 
 const OPENABLE: &[&str] = &[
     "tdjob", "swiftjob", "pdf", "tif", "tiff", "png", "jpg", "jpeg", "webp",
@@ -193,7 +194,14 @@ pub fn run() {
             claude_bridge::claude_bridge_info,
             excel_link::excel_start,
             excel_link::excel_trust,
-            excel_link::excel_install
+            excel_link::excel_install,
+            shared::shared_get,
+            shared::shared_set,
+            shared::shared_list,
+            shared::shared_read,
+            shared::shared_write,
+            shared::shared_lock,
+            shared::shared_unlock
         ])
         .setup(|app| {
             claude_bridge::start(app.handle().clone());
