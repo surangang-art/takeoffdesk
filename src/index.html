@@ -501,6 +501,19 @@ body.cp main{grid-template-columns:var(--lw,300px) minmax(0,1fr) var(--rw,330px)
 #pvpanel .pvr i{width:12px;height:12px;border-radius:3px}#pvpanel .pvr span{display:flex;flex-direction:column;min-width:0}#pvpanel .pvr b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pvpanel .pvr small{font-size:11.5px;color:var(--mute,#667)}
 #pvpanel .pvf{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line,#e3e7ee);align-items:center}#pvpanel .b.sm{padding:2px 7px;font-size:12px}
 .wtl{display:flex;flex-direction:column;gap:4px;max-height:34vh;overflow:auto;margin:6px 0 10px;padding:6px;border:1px solid var(--line,#d6dbe3);border-radius:10px}.wtr{display:grid!important;grid-template-columns:auto 12px 1fr;gap:8px;align-items:center}.wtr i{width:12px;height:12px;border-radius:3px}.wtr span{display:flex;flex-direction:column}.wtr small{font-size:11.5px;color:var(--mute,#667)}
+#udpanel{position:absolute;right:12px;top:12px;width:380px;max-height:calc(100% - 24px);display:flex;flex-direction:column;background:var(--bg2,#fff);border:1px solid var(--line,#d6dbe3);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:31;overflow:hidden}
+#udpanel .pvh{padding:10px 12px 4px;display:flex;flex-direction:column;gap:2px}#udpanel .pvh span{font-size:12px}#udpanel .pvn{margin:2px 0 6px;font-size:12px;color:var(--mute,#667)}
+#udpanel .udbody{overflow:auto;padding:0 12px 8px}#udpanel h4{margin:12px 0 6px;font-size:13px}#udpanel h4 .mute{font-weight:400;font-size:12px}
+#udpanel .udok{padding:8px 10px;border-radius:8px;background:rgba(47,158,68,.1);color:#2b8a3e;font-size:13px}
+#udpanel .udwarn{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:8px;background:rgba(232,89,12,.1);font-size:12.5px}#udpanel .udwarn span{flex:1}
+#udpanel .udev{margin:6px 0;padding-left:18px;font-size:12px;color:var(--mute,#667)}#udpanel .udsel{font-size:12px;color:var(--mute,#667)}
+#udpanel .udr{display:grid;grid-template-columns:auto 12px 1fr auto;gap:8px;align-items:center;padding:5px;border-radius:8px;cursor:pointer}#udpanel .udr:hover{background:var(--hov,#f1f4f8)}
+#udpanel .udr i,#udpanel .udlg i{width:12px;height:12px;border-radius:3px}#udpanel .udr span{display:flex;flex-direction:column;min-width:0}#udpanel .udr b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#udpanel .udr small{font-size:11.5px;color:var(--mute,#667)}
+#udpanel .udlg{display:grid;grid-template-columns:12px 1fr 118px 62px;gap:6px;align-items:center;padding:4px 0;font-size:12.5px;border-bottom:1px solid var(--line,#eef1f5)}
+#udpanel .udlg>span:nth-child(2){display:flex;flex-direction:column;min-width:0;overflow:hidden}#udpanel .udlg small{font-size:11px;color:var(--mute,#889);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#udpanel .udlg select,#udpanel .udly select{font-size:12px;max-width:100%}#udpanel .udin{font-size:12px;white-space:nowrap}#udpanel .udin input{width:42px;font-size:12px}
+#udpanel details{margin-top:10px}#udpanel summary{cursor:pointer;font-weight:600;font-size:13px}#udpanel .udly{display:grid;grid-template-columns:1fr 44px 96px;gap:6px;align-items:center;font-size:12px;padding:2px 0}#udpanel .udly span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#udpanel .udly small{color:var(--mute,#889);text-align:right}
+#udpanel .pvf{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line,#e3e7ee);align-items:center}#udpanel .b.sm{padding:2px 7px;font-size:12px}
 </style>
 </head>
 <body>
@@ -602,7 +615,7 @@ body.cp main{grid-template-columns:var(--lw,300px) minmax(0,1fr) var(--rw,330px)
 <script>window.UTIF||document.write('<script src="https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js"><\/script>')</script>
 <script>
 {
-const APP_VERSION='3.2.0',APP_BUILD='__BUILD__',REPO='surangang-art/takeoffdesk'; // stamped by scripts/stamp.mjs
+const APP_VERSION='3.3.0',APP_BUILD='__BUILD__',REPO='surangang-art/takeoffdesk'; // stamped by scripts/stamp.mjs
 /* ---------- basics ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5178,7 +5191,9 @@ async function findWallTypes(pg,types,opt={}){const G=await pageGeom(pg);if(!G)t
   for(const r of runs){let L2=0;for(let i=1;i<r.pts.length;i++)L2+=Math.hypot(r.pts[i][0]-r.pts[i-1][0],r.pts[i][1]-r.pts[i-1][1]);r.len=L2*k}
   /* give each run to the legend type of the nearest thickness */
   const byType=new Map(grp.types.map(t=>[t,[]]));const other=[];
-  for(const r of runs){let best=null,bd=Infinity;for(const t of grp.types){if(!t.t){if(!best)best=t;continue}const d=Math.abs(t.t-r.t);if(d<bd){bd=d;best=t}}if(best&&(!best.t||bd<=Math.max(0.03,best.t*0.25)))byType.get(best).push(r);else other.push(r)}
+  const typed=grp.types.filter(t=>t.t);
+  for(const r of runs){let best=null,bd=Infinity;if(opt.legendSize&&typed.length===1){/* one size drawn with this hatch: every run is that legend size */const t=typed[0];if(r.t>=t.t*0.4&&r.t<=t.t*2.5)byType.get(t).push(r);else other.push(r);continue}
+   for(const t of grp.types){if(!t.t){if(!best)best=t;continue}const d=Math.abs(t.t-r.t);if(d<bd){bd=d;best=t}}if(best&&(!best.t||bd<=Math.max(0.03,best.t*(opt.legendSize?0.4:0.25))))byType.get(best).push(r);else other.push(r)}
   for(const [t,rs] of byType)res.push({type:t,runs:rs,len:rs.reduce((a,r)=>a+r.len,0)});
   if(other.length){const bt=new Map();for(const r of other){const kk=Math.round(r.t/0.025)*25;if(!bt.has(kk))bt.set(kk,[]);bt.get(kk).push(r)}for(const [mm,rs] of bt)res.push({type:{label:grp.types[0].label.replace(/^\s*\d+(?:\.\d+)?\s*mm\s*/i,'')+' ('+mm+' mm, not in legend)',t:mm/1000,sig:grp.sig,kind:'wall',extra:true},runs:rs,len:rs.reduce((a,r)=>a+r.len,0)})}}
  return res}
@@ -5293,6 +5308,216 @@ autoWallsDlg=async function(){const pg=S.cur;if(!pg)return toast('Open a drawing
   if(e.target.closest('[data-wtc]')){e.preventDefault();try{const L2=await claudeLegend(pg,L);if(L2){types=L2.rows.filter(r=>r.kind==='wall'&&r.sig.length);ov.querySelector('.wtl').outerHTML=draw1()}}catch(er){toast('Claude check failed: '+(er.message||er))}}})};
 onB('bAutoWalls',()=>autoWallsDlg());
 Object.assign(window.__tkd||{},{vecCount,claudeLegend});
+/* ================= 3.3: drawing understanding — read the whole sheet before any auto tool ================= */
+const STD_SCALES=[1,2,5,10,20,25,40,50,75,100,125,150,200,250,300,400,500,750,1000,1250,1500,2000,2500,5000];
+const LAYER_ROLES=[['title',/TBLOCK|TITLE|BORDER|KEY\s?PLAN|SHEET|LOGO/i],['revision',/RFI|REV|CLOUD|COMMENT|MARKUP/i],['grid',/GRID|AXIS|\bAXES\b/i],['dimension',/DIM/i],['text',/TEXT|TXT|ANNO|NOTE|\bTAG|IDEN|LABEL|^text\d*$/i],
+ ['door',/DOOR|\bDR\b|DOR-|TRSHLD|THRESH/i],['window',/WIN|GLAZ|WDW|CURTAIN|CWMG|LOUV/i],['wall',/WALL|BLK|BLOCK|PARTN|PARTITION|MASON|BRICK|PLAST/i],['structure',/COL|STRUCT|^S-|CONC|BEAM|SLAB|RW\s?\d|^S-W$/i],
+ ['parking',/PRKG|PARK|CAR|DRIVE|RAMP|KERB|GAR-/i],['furniture',/FURN|EQPM|FIXT|MECH|PLUMB|SAN|LIFT|STAIR|FHC/i],['hatch',/HATCH|HAT-|PATT|PAINT|PAVING/i]];
+function layerRole(name){const n=baseLayer(name);for(const [r,re] of LAYER_ROLES)if(re.test(n)){if(r==='wall'&&/HATCH-CONC|DIM|TEXT/i.test(n))continue;return r}return 'other'}
+const inBox=(x,y,b,m=0)=>b&&x>=b[0]-m&&x<=b[2]+m&&y>=b[1]-m&&y<=b[3]+m;
+/* title block: the strip that holds DRAWING TITLE / DWG No / SCALE / REV… */
+function findTitleBlock(pg,T){const W=pg.w,H=pg.h;const K=/drawing\s*title|dwg\.?\s*no|drawing\s*no|project\s*(no|title|name)?\s*:?$|^\s*client|^\s*owner|consultant|contractor|^\s*status|^\s*rev(ision)?\b|checked|drawn\s*by|approved/i;
+ const hits=T.filter(t=>K.test(t.s));const right=hits.filter(t=>t.x>W*0.7),bottom=hits.filter(t=>t.y>H*0.75);let box=null;const med=a=>a.slice().sort((x,y)=>x-y)[a.length>>1];
+ if(right.length>=3){const x0=med(right.map(t=>t.x));box=[x0-30,0,W,H]}else if(bottom.length>=3){const y0=med(bottom.map(t=>t.y));box=[0,y0-30,W,H]}
+ if(box){const G=pg.geom;if(G){/* snap to the long frame line just left of (or above) the title block */let best=null;for(let s=0;s<G.n;s++){const vx=Math.abs(G.x1[s]-G.x2[s])<0.5,len=Math.abs(G.y2[s]-G.y1[s]);if(vx&&len>H*0.6&&G.x1[s]<=box[0]+30&&G.x1[s]>box[0]-W*0.08){if(best==null||G.x1[s]>best)best=G.x1[s]}}if(best!=null)box[0]=best}}
+ return box}
+/* AutoCAD viewports: rectangular clipping outlines in the PDF (each paper-space viewport is one) */
+async function pageViewports(pg){if(pg.vports)return pg.vports;const out=[];pg.vports=out;if(pg.kind!=='pdf')return out;try{const lp=await litePage(pg);const ol=await lp.getOperatorList();const O=pdfjs.OPS,vt=pg.vp.transform;let m=[1,0,0,1,0,0];const st=[];let last=null;const seen=new Set();
+ const rect=P=>{if(P.length<4)return null;const xs=[...new Set(P.map(p=>Math.round(p[0])))],ys=[...new Set(P.map(p=>Math.round(p[1])))];if(xs.length>2||ys.length>2)return null;return [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]};
+ for(let k=0;k<ol.fnArray.length;k++){const fn=ol.fnArray[k],a=ol.argsArray[k];if(fn===O.save)st.push(m);else if(fn===O.restore)m=st.pop()||m;else if(fn===O.transform)m=mulT(m,a);
+  else if(fn===O.constructPath){last={ops:pathOps(a,O),m};const paint=typeof a[0]==='number'?a[0]:null;if(paint!==O.clip&&paint!==O.eoClip)continue}
+  if((fn===O.clip||fn===O.eoClip||fn===O.constructPath)&&last){const P=[];for(const q of last.ops){if(q[0]==='M'||q[0]==='L')P.push(apT(apT([q[1],q[2]],last.m),vt));if(q[0]==='R'){const r=[[q[1],q[2]],[q[1]+q[3],q[2]],[q[1]+q[3],q[2]+q[4]],[q[1],q[2]+q[4]]];for(const c of r)P.push(apT(apT(c,last.m),vt))}}
+   const r=rect(P);last=null;if(!r)continue;const area=(r[2]-r[0])*(r[3]-r[1]);if(area<pg.w*pg.h*0.012||area>pg.w*pg.h*0.995)continue;const key=r.join(',');if(seen.has(key))continue;seen.add(key);out.push({box:r,area})}}}catch(e){console.warn('viewports',e)}
+ out.sort((a,b)=>b.area-a.area);return out}
+/* every view: a title with a scale note under or beside it */
+function findViews(pg,T,tb){const notes=[];for(const t of T){const s=t.s;let m=s.match(/scale\s*[:=]?\s*1\s*[:\/]\s*(\d{1,5})/i);if(!m&&/^\s*1\s*:\s*\d{1,5}\s*$/.test(s)){const lab=T.find(o=>o!==t&&/^\s*scale\s*:?\s*$/i.test(o.s)&&Math.abs(o.x-t.x)<t.h*6&&Math.abs(o.y-t.y)<t.h*2.5);if(lab)m=s.match(/1\s*:\s*(\d{1,5})/)}
+  if(!m)continue;const r=+m[1];if(r<1||r>5000)continue;notes.push({t,ratio:r,inTB:inBox(t.x+t.w/2,t.y+t.h/2,tb)})}
+ const views=[];for(const n of notes){if(n.inTB)continue;const t=n.t;/* title: biggest text just above / left of the scale note */
+  const cand=T.filter(o=>o!==t&&!/scale/i.test(o.s)&&o.y<t.y+t.h&&o.y>t.y-t.h*7&&o.x<t.x+t.w+t.h*3&&o.x+o.w>t.x-t.h*3&&o.s.trim().length>=3&&!/^\d+$/.test(o.s.trim()));
+  cand.sort((a,b)=>b.h-a.h||Math.abs(a.y-t.y)-Math.abs(b.y-t.y));const ti=cand[0];
+  views.push({label:ti?ti.s.trim():'View at 1:'+n.ratio,ratio:n.ratio,at:[t.x,t.y,t.w,t.h],title:ti?[ti.x,ti.y,ti.w,ti.h]:null})}
+ const sheet=notes.filter(n=>n.inTB).map(n=>n.ratio);return {views,sheetRatio:sheet[0]||null}}
+/* drawing areas: clusters of geometry (grids, dimensions, text and title block left out) */
+function geomRegions(pg,G,excl,roles){const cell=8,W=Math.ceil(pg.w/cell)+1,H=Math.ceil(pg.h/cell)+1,M=new Float32Array(W*H);
+ for(let s=0;s<G.n;s++){const r=roles[G.lay[s]];if(r==='grid'||r==='dimension'||r==='text'||r==='title'||r==='revision')continue;const mx=(G.x1[s]+G.x2[s])/2,my=(G.y1[s]+G.y2[s])/2;if(excl.some(b=>inBox(mx,my,b)))continue;
+  const L=Math.hypot(G.x2[s]-G.x1[s],G.y2[s]-G.y1[s]);if(L>Math.max(pg.w,pg.h)*0.5)continue;const n=Math.max(1,Math.ceil(L/cell));for(let k=0;k<=n;k++){const x=G.x1[s]+(G.x2[s]-G.x1[s])*k/n,y=G.y1[s]+(G.y2[s]-G.y1[s])*k/n;const i=Math.floor(x/cell),j=Math.floor(y/cell);if(i>=0&&j>=0&&i<W&&j<H)M[j*W+i]+=L/(n+1)}}
+ const on=new Uint8Array(W*H);for(let j=0;j<H;j++)for(let i=0;i<W;i++){if(M[j*W+i]<=0)continue;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const ii=i+di,jj=j+dj;if(ii>=0&&jj>=0&&ii<W&&jj<H)on[jj*W+ii]=1}}
+ const lab=new Int32Array(W*H),regs=[];let id=0;const q=new Int32Array(W*H);
+ for(let k=0;k<W*H;k++){if(!on[k]||lab[k])continue;id++;let h=0,t=0;q[t++]=k;lab[k]=id;let x0=1e9,y0=1e9,x1=-1,y1=-1,w=0,cells=0;while(h<t){const p=q[h++];const i=p%W,j=(p/W)|0;x0=Math.min(x0,i);y0=Math.min(y0,j);x1=Math.max(x1,i);y1=Math.max(y1,j);w+=M[p];cells++;
+  for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1]]){const ii=i+di,jj=j+dj;if(ii<0||jj<0||ii>=W||jj>=H)continue;const kk=jj*W+ii;if(on[kk]&&!lab[kk]){lab[kk]=id;q[t++]=kk}}}
+  regs.push({box:[x0*cell,y0*cell,(x1+1)*cell,(y1+1)*cell],weight:w,cells})}
+ regs.sort((a,b)=>b.weight-a.weight);
+ /* merge small pieces into the big drawing they sit inside */
+ const out=[];for(const r of regs){const host=out.find(o=>r.box[0]>=o.box[0]-cell*2&&r.box[1]>=o.box[1]-cell*2&&r.box[2]<=o.box[2]+cell*2&&r.box[3]<=o.box[3]+cell*2);if(host){host.weight+=r.weight;continue}if(r.weight<1)continue;out.push(r)}return out}
+/* scale from dimension texts: 9050 written on a dimension line of length L gives 1:N */
+function scaleFromDims(pg,G,T,region,roles){const dimIdx=[];let anyDim=false;for(let s=0;s<G.n;s++){if(roles[G.lay[s]]==='dimension'){anyDim=true;dimIdx.push(s)}}const idx=anyDim?dimIdx:[...Array(G.n).keys()];
+ const grid=segGrid(G,idx,40);const votes=new Map();let used=0;
+ for(const t of T){const v=t.s.trim();if(!/^\d{3,5}$/.test(v))continue;const cx=t.x+t.w/2,cy=t.y+t.h/2;if(region&&!inBox(cx,cy,region))continue;const val=+v;const horiz=t.w>=t.h;let best=0;
+  for(const s of grid.near(cx-t.w*4-40,cy-t.h*3,cx+t.w*4+40,cy+t.h*3)){const dx=G.x2[s]-G.x1[s],dy=G.y2[s]-G.y1[s],L=Math.hypot(dx,dy);if(L<t.w)continue;
+   if(horiz){if(Math.abs(dy)>L*0.02)continue;if(Math.min(G.x1[s],G.x2[s])>cx||Math.max(G.x1[s],G.x2[s])<cx)continue;const dyy=Math.abs((G.y1[s]+G.y2[s])/2-cy);if(dyy>t.h*1.6)continue}
+   else{if(Math.abs(dx)>L*0.02)continue;if(Math.min(G.y1[s],G.y2[s])>cy||Math.max(G.y1[s],G.y2[s])<cy)continue;const dxx=Math.abs((G.x1[s]+G.x2[s])/2-cx);if(dxx>t.w*1.6)continue}
+   if(L>best)best=L}
+  if(!best)continue;const ratio=val/(best*25.4/72);const std=STD_SCALES.find(r=>Math.abs(ratio/r-1)<0.03);if(!std)continue;votes.set(std,(votes.get(std)||0)+1);used++}
+ const sorted=[...votes.entries()].sort((a,b)=>b[1]-a[1]);return sorted.length?{ratio:sorted[0][0],votes:sorted[0][1],of:used,all:sorted}:null}
+function classifyLegendRow(r){const L=r.label;const hrs=(L.match(/(\d(?:\.\d)?)\s*(?:hr|hour)/i)||[])[1];
+ if(/\bdoor/i.test(L))return {kind:'door',hours:hrs?+hrs:null};
+ if(/fire\s*rat|\bFRL\b|fire\s*resist|\bhr\b|\bhour/i.test(L)&&!r.t)return {kind:'rating',hours:hrs?+hrs:null};
+ if(r.t&&/\b(wall|block|blk|partition|masonry|brick|drywall|gypsum|aac|cmu)\b/i.test(L))return {kind:'wall'};
+ if(/window|glaz|curtain/i.test(L))return {kind:'window'};
+ if(/hatch|paint|pavement|paving|kerb|stone|tile|finish|screed|mark/i.test(L))return {kind:'finish'};
+ return {kind:r.kind==='wall'&&r.t?'wall':'other'}}
+async function scanDrawing(pg,force){if(!force&&pg.x&&pg.x.profile&&pg.x.profile.v===1)return pg.x.profile;
+ const G=await pageGeom(pg);const T=await pageText(pg);if(!G)return null;const roles=G.layers.map(layerRole);
+ const tb=findTitleBlock(pg,T);let L=null;try{L=await readLegend(pg)}catch(e){}
+ const {views,sheetRatio}=findViews(pg,T,tb);const excl=[tb,L&&L.box].filter(Boolean);
+ const vps0=(await pageViewports(pg)).filter(v=>!(tb&&(v.box[0]>=tb[0]-4||v.box[2]>tb[0]+12)));const vps=vps0.filter((v,i)=>!vps0.slice(0,i).some(o=>o.box.every((c,j)=>Math.abs(c-v.box[j])<3)));let regs;
+ if(vps.length){/* the biggest viewport is the main drawing; smaller ones are details and come off it */regs=vps.map(v=>({box:v.box,weight:v.area,vp:true}));if(tb&&regs[0].box[2]>tb[0])regs[0].box=[regs[0].box[0],regs[0].box[1],tb[0],regs[0].box[3]]}
+ else regs=geomRegions(pg,G,excl,roles);
+ /* each region takes the view title that sits under (or inside) it */
+ for(const v of views){const p=[v.at[0]+v.at[2]/2,v.at[1]+v.at[3]/2];let best=null,bd=Infinity;for(const r of regs){const b=r.box;const inside=inBox(p[0],p[1],b,2);const below=p[0]>=b[0]-40&&p[0]<=b[2]+40&&((p[1]>=b[3]-4&&p[1]<=b[3]+120)||(p[1]<=b[1]+4&&p[1]>=b[1]-60));if(!inside&&!below)continue;const area=(b[2]-b[0])*(b[3]-b[1]);const d=(inside?0:1e7)+area;if(d<bd){bd=d;best=r}}
+  if(best){/* a region keeps the title nearest its bottom edge */if(!best.view||Math.abs(best.box[3]-p[1])<Math.abs(best.box[3]-(best.view.at[1]+best.view.at[3]/2)))best.view=v}v.region=best?best.box:null}
+ const main=regs[0]||null;const mainView=main&&main.view?main.view:null;
+ /* scale evidence */
+ const ev=[];const dims=scaleFromDims(pg,G,T,main&&main.box,roles);const cand=new Map();const vote=(r,w,why)=>{if(!r)return;cand.set(r,(cand.get(r)||0)+w);ev.push({ratio:r,why})};
+ if(mainView)vote(mainView.ratio,3,'plan title says SCALE 1:'+mainView.ratio);if(sheetRatio)vote(sheetRatio,2,'title block says 1:'+sheetRatio);if(dims&&dims.votes>=2)vote(dims.ratio,Math.min(4,dims.votes/2),dims.votes+' of '+dims.of+' dimension texts match 1:'+dims.ratio);
+ const best=[...cand.entries()].sort((a,b)=>b[1]-a[1])[0];const ratio=best?best[0]:null;
+ const cur=pg.scale?Math.round(pg.scale/(0.0254/(pg.dpi||72))):null;
+ const legend=(L?L.rows:[]).map(r=>({label:r.label,t:r.t,sig:r.sig,box:r.box,...classifyLegendRow(r)}));
+ const layerList=G.layers.map((n,i)=>({name:n,base:baseLayer(n),role:roles[i]}));const counts=new Map();for(let s=0;s<G.n;s++)counts.set(G.lay[s],(counts.get(G.lay[s])||0)+1);
+ const prof={v:1,at:Date.now(),confirmed:false,sheet:{titleBlock:tb},views:regs.slice(0,12).map((r,i)=>({box:r.box,main:i===0,label:r.view?r.view.label:(i===0?'Main drawing':'Drawing area '+(i+1)),ratio:r.view?r.view.ratio:null,weight:Math.round(r.weight)})),
+  otherViews:views.filter(v=>!regs.some(r=>r.view===v)).map(v=>({label:v.label,ratio:v.ratio})),
+  scale:{ratio,current:cur,ok:!ratio||cur===ratio,evidence:ev,dims},legend,legendBox:L&&L.box,hasOC:G.hasOC,
+  layers:[...new Set(layerList.map(l=>l.base))].map(b=>({base:b,role:layerRole(b),n:layerList.filter(l=>l.base===b).reduce((a,l)=>a+(counts.get(G.layers.indexOf(l.name))||0),0)})).filter(l=>l.n>0).sort((a,b)=>b.n-a.n)};
+ pg.x=pg.x||{};pg.x.profile=prof;return prof}
+/* the main drawing area minus legend, title block and the other views */
+function profileRegion(prof){const m=prof&&prof.views.find(v=>v.main);return m?m.box:null}
+function profileExcluded(prof){const out=[];if(!prof)return out;if(prof.sheet.titleBlock)out.push(prof.sheet.titleBlock);if(prof.legendBox)out.push(prof.legendBox);for(const v of prof.views)if(!v.main&&!v.include)out.push(v.box);return out}
+Object.assign(window.__tkd||{},{scanDrawing,findViews,findTitleBlock,geomRegions,scaleFromDims,layerRole,classifyLegendRow});
+/* ---------- 3.3: Drawing understanding — scan the whole sheet first, confirm, then every auto tool works from it ---------- */
+const UD_KINDS=[['wall','Wall type'],['rating','Fire-rating line (not a wall)'],['door','Door type'],['window','Window type'],['finish','Hatch / finish'],['other','Other']];
+const UD_ROLES=['wall','door','window','grid','dimension','text','title','revision','structure','parking','furniture','hatch','other'];
+let UD=null;
+const curRatio=pg=>pg&&pg.scale?Math.round(pg.scale/(0.0254/(pg.dpi||72))):null;
+function udScaleTo(pg,ratio){if(!(ratio>0))return;commit();pg.scale=ratio*0.0254/(pg.dpi||72);pg.slabel='1:'+ratio;pg.x={...(pg.x||{}),autoScale:false,scaleFrom:'scan'};const pr=pg.x.profile;if(pr){pr.scale.current=ratio;pr.scale.ok=!pr.scale.ratio||pr.scale.ratio===ratio}changed();renderAll();toast('Page scale set to 1:'+ratio)}
+function udColor(r){const c=(r.sig||[]).find(x=>x.col&&!/^#(000000|333333|666666|808080|999999)$/i.test(x.col))||(r.sig||[])[0];return c&&c.col||'#999'}
+function udRender(){let b=$('#udpanel');if(!b){b=document.createElement('div');b.id='udpanel';$('#stage').appendChild(b)}if(!UD){b.hidden=true;return}
+ const {pg,prof}=UD;const sc=prof.scale;const cur=curRatio(pg);sc.current=cur;sc.ok=!sc.ratio||cur===sc.ratio;
+ const scaleBox=sc.ratio?(cur===sc.ratio?`<div class="udok">✓ Page scale <b>1:${sc.ratio}</b> matches the main drawing</div>`:`<div class="udwarn"><span>Page is set to <b>${cur?'1:'+cur:'no scale'}</b> but the main drawing says <b>1:${sc.ratio}</b>. Every quantity would be wrong${cur?' by '+fmt(Math.pow(sc.ratio/cur,1),2)+'× in length':''}.</span><button class="b pri sm" data-ud="usescale">Use 1:${sc.ratio}</button></div>`)
+  :`<div class="udwarn"><span>No scale note found for the main drawing${cur?' — page is set to 1:'+cur:''}. Check it with a known dimension.</span></div>`;
+ const ev=(sc.evidence||[]).map(e=>`<li>${esc(e.why)}</li>`).join('');
+ const views=prof.views.map((v,i)=>`<label class="udr"><input type="checkbox" data-udv="${i}" ${v.main||v.include?'checked':''} ${v.main?'disabled':''}><i style="background:${v.main?'#2f9e44':v.include?'#1c7ed6':'#e03131'}"></i><span><b>${esc(v.label)}</b><small>${v.main?'Main drawing — auto tools work here':v.include?'Included in auto tools':'Left out (detail or other view)'}${v.ratio?' · 1:'+v.ratio:''}</small></span><button class="b sm" data-udz="${i}" title="Show on the drawing">◎</button></label>`).join('');
+ const lg=prof.legend.map((r,i)=>`<div class="udlg"><i style="background:${esc(udColor(r))}"></i><span title="${esc(r.label)}">${esc(r.label)}<small>${esc((r.sig||[]).map(x=>x.layer||x.col).slice(0,2).join(', '))}</small></span><select data-udk="${i}">${UD_KINDS.map(([k,l])=>`<option value="${k}"${r.kind===k?' selected':''}>${l}</option>`).join('')}</select>${r.kind==='wall'?`<span class="udin"><input data-udt="${i}" value="${r.t?Math.round(r.t*1000):''}" size="4" placeholder="?"> mm</span>`:r.kind==='rating'||r.kind==='door'?`<span class="udin"><input data-udh="${i}" value="${r.hours||''}" size="2" placeholder="–"> hr</span>`:'<span></span>'}</div>`).join('');
+ const lays=prof.layers.slice(0,80).map((l,i)=>`<div class="udly"><span title="${esc(l.base)}">${esc(l.base)}</span><small>${l.n}</small><select data-udl="${i}">${UD_ROLES.map(r=>`<option${l.role===r?' selected':''}>${r}</option>`).join('')}</select></div>`).join('');
+ const nW=prof.legend.filter(r=>r.kind==='wall').length,nR=prof.legend.filter(r=>r.kind==='rating').length,nD=prof.legend.filter(r=>r.kind==='door').length;
+ b.innerHTML=`<div class="pvh"><b>Drawing understanding</b><span class="mute">${esc(pg.name)} · read before any auto takeoff</span></div>
+ <div class="udbody">
+  <h4>Scale</h4>${scaleBox}${ev?`<ul class="udev">${ev}</ul>`:''}<div class="udsel">Other scale: <select data-ud="pickscale"><option value="">choose…</option>${STD_SCALES.filter(r=>r>=10).map(r=>`<option value="${r}">1:${r}</option>`).join('')}</select></div>
+  <h4>Views on the sheet</h4><p class="pvn">Green is taken off. Red areas (details, other views, legend, title block) are left out.</p>${views}
+  <h4>Legend <span class="mute">${nW} wall type${nW===1?'':'s'}${nR?' · '+nR+' fire-rating line'+(nR===1?'':'s'):''}${nD?' · '+nD+' door type'+(nD===1?'':'s'):''}</span></h4>${lg||'<p class="pvn">No legend found on this sheet — wall layers are used instead.</p>'}
+  ${prof.legend.some(r=>r.kind==='wall')?'<p class="pvn">Walls are taken off at the legend size: a 200 mm block wall is a 200 mm wall. The measured width only tells apart types drawn with the same hatch.</p>':''}
+  <details><summary>Layers (${prof.layers.length})</summary><p class="pvn">Door tags are read only near door layers, never from grid bubbles.</p>${lays}</details>
+ </div>
+ <div class="pvf"><button class="b" data-ud="rescan">Scan again</button><span style="flex:1"></span><button class="b" data-ud="cancel">Close</button><button class="b pri" data-ud="ok">${UD.then?'Looks right — continue':'Confirm'}</button></div>`;b.hidden=false}
+async function understandDrawing(then,force){const pg=S.cur;if(!pg){toast('Open a drawing first');return}if(pg.kind!=='pdf'){if(then)return then();return toast('Drawing understanding reads vector PDF drawings')}
+ toast('Scanning the whole drawing — views, scale, legend and layers…');let prof=null;try{prof=await scanDrawing(pg,force)}catch(e){console.error(e);toast('Scan failed: '+(e.message||e))}
+ if(!prof){if(then)return then();return}PV=null;pvRender();UD={pg,prof,then};udRender();draw()}
+async function needUnderstanding(pg,then){if(!pg||pg.kind!=='pdf')return true;const pr=pg.x&&pg.x.profile;if(pr&&pr.v===1&&pr.confirmed)return true;await understandDrawing(then);return false}
+document.addEventListener('change',e=>{if(!UD||!e.target.closest||!e.target.closest('#udpanel'))return;const t=e.target,P=UD.prof;
+ if(t.dataset.udv!=null){P.views[+t.dataset.udv].include=t.checked;udRender();draw()}
+ else if(t.dataset.udk!=null){const r=P.legend[+t.dataset.udk];r.kind=t.value;r.user=true;udRender()}
+ else if(t.dataset.udt!=null){const v=num(t.value);P.legend[+t.dataset.udt].t=v>0?v/1000:null;P.legend[+t.dataset.udt].user=true}
+ else if(t.dataset.udh!=null){const v=num(t.value);P.legend[+t.dataset.udh].hours=v>0?v:null}
+ else if(t.dataset.udl!=null){P.layers[+t.dataset.udl].role=t.value}
+ else if(t.dataset.ud==='pickscale'&&t.value){udScaleTo(UD.pg,+t.value);udRender()}});
+document.addEventListener('click',async e=>{if(!UD||!e.target.closest)return;const z=e.target.closest('#udpanel [data-udz]');if(z){e.preventDefault();const v=UD.prof.views[+z.dataset.udz];if(S.cur!==UD.pg)setPage(UD.pg);const b=v.box;zoomRect(b[0],b[1],b[2]-b[0],b[3]-b[1]);UD.flash=+z.dataset.udz;draw();setTimeout(()=>{if(UD){UD.flash=null;draw()}},1400);return}
+ const b=e.target.closest('#udpanel [data-ud]');if(!b||b.tagName==='SELECT')return;const k=b.dataset.ud;
+ if(k==='usescale'){udScaleTo(UD.pg,UD.prof.scale.ratio);udRender();draw();return}
+ if(k==='rescan'){const then=UD.then;UD=null;udRender();await understandDrawing(then,true);return}
+ if(k==='cancel'){UD=null;udRender();draw();return}
+ if(k==='ok'){const {pg,prof,then}=UD;prof.confirmed=true;prof.confirmedAt=Date.now();UD=null;udRender();draw();changed();toast('Drawing understanding saved for this page');if(then)then()}});
+/* the scan, drawn on the sheet while the panel is open */
+{const _di=drawItems;drawItems=function(c,pg,v,exp){_di.apply(this,arguments);if(!UD||exp||pg!==UD.pg)return;const P=UD.prof;c.save();
+ const rect=(b,stroke,fill,label,dash)=>{const a=toS([b[0],b[1]],v),d=toS([b[2],b[3]],v);c.setLineDash(dash||[]);if(fill){c.fillStyle=fill;c.fillRect(a[0],a[1],d[0]-a[0],d[1]-a[1])}c.lineWidth=2;c.strokeStyle=stroke;c.strokeRect(a[0],a[1],d[0]-a[0],d[1]-a[1]);c.setLineDash([]);if(label){c.font='600 12px system-ui,sans-serif';const w=c.measureText(label).width+10;c.fillStyle=stroke;c.fillRect(a[0],a[1],w,18);c.fillStyle='#fff';c.textBaseline='middle';c.fillText(label,a[0]+5,a[1]+9)}};
+ P.views.forEach((w,i)=>{const fl=UD.flash===i;if(w.main)rect(w.box,'#2f9e44',fl?'rgba(47,158,68,.12)':null,'Main drawing'+(w.ratio?' 1:'+w.ratio:''),[8,5]);else if(w.include)rect(w.box,'#1c7ed6',fl?'rgba(28,126,214,.15)':'rgba(28,126,214,.05)',w.label.slice(0,40));else rect(w.box,'#e03131',fl?'rgba(224,49,49,.22)':'rgba(224,49,49,.09)','Left out: '+w.label.slice(0,36))});
+ if(P.legendBox)rect(P.legendBox,'#7048e8','rgba(112,72,232,.08)','Legend');if(P.sheet.titleBlock)rect(P.sheet.titleBlock,'#868e96','rgba(134,142,150,.10)','Title block');c.restore()}}
+/* ---------- fire-rating lines on walls, door types from the legend, tags away from grid bubbles ---------- */
+function atDist(P,cum,d){let i=1;while(i<P.length-1&&cum[i]<d)i++;const l=cum[i]-cum[i-1]||1,f=Math.max(0,Math.min(1,(d-cum[i-1])/l));const a=P[i-1],b=P[i];return [[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f],[(b[0]-a[0])/l,(b[1]-a[1])/l]]}
+function subLine(P,cum,a,b){const out=[atDist(P,cum,a)[0]];for(let i=1;i<P.length-1;i++)if(cum[i]>a&&cum[i]<b)out.push(P[i].slice());out.push(atDist(P,cum,b)[0]);return out}
+const sigWant=(G,sig)=>{const layers=new Set(sig.map(x=>x.layer).filter(Boolean)),cols=sig.map(x=>x.col).filter(Boolean);return s=>G.hasOC&&layers.size?layers.has(baseLayer(G.layers[G.lay[s]])):cols.includes(G.cols[G.col[s]])};
+function ratingSplit(G,k,runs,ratings){const rIdx=[],rH=new Map();const fr=sig=>{const f=sig.filter(x=>x.layer&&/F\.?\s*R\b|FIRE|RATING|FRL/i.test(x.layer));return f.length?f:sig};const W=ratings.map(r=>({h:r.hours||1,want:sigWant(G,fr(r.sig||[]))}));
+ for(let s=0;s<G.n;s++)for(const r of W)if(r.want(s)){rIdx.push(s);rH.set(s,r.h);break}
+ if(!rIdx.length)return runs.map(r=>({...r,hours:null}));const grid=segGrid(G,rIdx,8);const out=[];
+ for(const r of runs){const P=r.pts;const cum=[0];for(let i=1;i<P.length;i++)cum.push(cum[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const L=cum[cum.length-1];if(!(L>0))continue;
+  const tol=r.t/k*0.9+1.5,n=Math.max(1,Math.round(L/Math.max(r.t/k,0.25/k)));const lab=[];
+  for(let q=0;q<n;q++){const [pt,dir]=atDist(P,cum,(q+0.5)/n*L);let h=null;for(const s of grid.near(pt[0]-tol,pt[1]-tol,pt[0]+tol,pt[1]+tol)){const ax=G.x1[s],ay=G.y1[s],dx=G.x2[s]-ax,dy=G.y2[s]-ay,l=Math.hypot(dx,dy);if(l<1e-6||Math.abs((dx*dir[0]+dy*dir[1])/l)<0.85)continue;const f=Math.max(0,Math.min(1,((pt[0]-ax)*dx+(pt[1]-ay)*dy)/(l*l)));if(Math.hypot(ax+dx*f-pt[0],ay+dy*f-pt[1])<=tol)h=Math.max(h||0,rH.get(s))}lab.push(h)}
+  const minN=Math.max(1,Math.round((0.6/k)/(L/n)));for(let pass=0;pass<4;pass++){let ch=false,i=0;while(i<n){let j=i;while(j<n&&lab[j]===lab[i])j++;if(j-i<minN&&(i>0||j<n)){const nb=i>0?lab[i-1]:lab[j];for(let q=i;q<j;q++)lab[q]=nb;ch=true}i=j}if(!ch)break}
+  let i=0;while(i<n){let j=i;while(j<n&&lab[j]===lab[i])j++;const sub=subLine(P,cum,i/n*L,j/n*L);let len=0;for(let q=1;q<sub.length;q++)len+=Math.hypot(sub[q][0]-sub[q-1][0],sub[q][1]-sub[q-1][1]);out.push({...r,pts:sub,len:len*k,hours:lab[i]});i=j}}
+ return out}
+function doorTypeAt(G,k,c,w,types){const R=w/k*1.15;let best=null,bv=0;for(const t of types){let v=0;for(const s of t.idx){const mx=(G.x1[s]+G.x2[s])/2,my=(G.y1[s]+G.y2[s])/2;if(Math.hypot(mx-c[0],my-c[1])<=R)v+=Math.hypot(G.x2[s]-G.x1[s],G.y2[s]-G.y1[s])}if(v>bv){bv=v;best=t}}return best}
+function isGridBubble(G,gridIdx,p){let n=0;for(const s of gridIdx){const mx=(G.x1[s]+G.x2[s])/2,my=(G.y1[s]+G.y2[s])/2;if(Math.abs(mx-p[0])>22||Math.abs(my-p[1])>22)continue;if(Math.hypot(G.x2[s]-G.x1[s],G.y2[s]-G.y1[s])<34&&++n>=3)return true}return false}
+const roleOfLayer=(prof,G,s)=>{const b=baseLayer(G.layers[G.lay[s]]);const l=prof.layers.find(x=>x.base===b);return l?l.role:layerRole(b)};
+function profileKeep(prof,p){const m=profileRegion(prof);if(m&&!inBox(p[0],p[1],m,0)&&!prof.views.some(v=>v.include&&inBox(p[0],p[1],v.box,0)))return false;return !profileExcluded(prof).some(b=>inBox(p[0],p[1],b,0))}
+/* findWallTypes: only the main drawing (no details, legend or title block) and legend sizes */
+{const _fw=findWallTypes;findWallTypes=async function(pg,types,opt={}){const prof=opt.profile;if(!prof)return _fw(pg,types,opt);
+  const G=await pageGeom(pg);const keep=new Set();for(let s=0;s<G.n;s++){if(profileKeep(prof,[(G.x1[s]+G.x2[s])/2,(G.y1[s]+G.y2[s])/2]))keep.add(s)}
+  /* run on a filtered copy of the geometry */
+  const sub=Object.create(G);const ids=[...keep];sub.n=ids.length;for(const key of ['x1','y1','x2','y2','lw','lay','col','fill','curve','path'])if(G[key])sub[key]=G[key].constructor.from(ids,s=>G[key][s]);sub.fills=G.fills.filter(f=>profileKeep(prof,f.pts[0]));
+  const _pgm=pageGeom;pageGeom=async p=>p===pg?sub:_pgm(p);let res;try{res=await _fw(pg,types,{...opt,legendSize:true})}finally{pageGeom=_pgm}return res}}
+/* ---------- Walls & Openings from the understanding ---------- */
+const autoWallsDlg32=autoWallsDlg;
+autoWallsDlg=async function(){const pg=S.cur;if(!pg)return toast('Open a drawing first');if(pg.kind!=='pdf')return toast('Auto Takeoff reads the lines of vector PDF drawings (not scans)');
+ if(!(await needUnderstanding(pg,()=>autoWallsDlg())))return;if(!pg.scale)return toast('Set the scale first (Drawing understanding › Use 1:…)');
+ const prof=pg.x.profile;const imp=S.units!=='metric';let types=prof.legend.filter(r=>r.kind==='wall'&&(r.sig||[]).length).map(r=>({...r,kind:'wall'}));let src='legend';
+ if(!types.length&&prof.hasOC){types=prof.layers.filter(l=>l.role==='wall').map(l=>({label:l.base,t:null,sig:[{layer:l.base,col:''}],kind:'wall',fromLayer:true}));src='layers'}
+ if(!types.length)return autoWallsClassicDlg();
+ const ratings=prof.legend.filter(r=>r.kind==='rating'&&(r.sig||[]).length),doorT=prof.legend.filter(r=>r.kind==='door'&&(r.sig||[]).length);
+ const ov=modal(`<h3>Walls &amp; Openings</h3><p>${src==='legend'?'Wall types from the drawing\u2019s legend, each found by its own layer and colour, inside the <b>main drawing</b> only (details, legend and title block left out). Each wall is taken off <b>at its legend size</b>.':'No wall types in the legend: the drawing\u2019s wall layers are used, with the measured width.'}</p>
+ <div class="wtl">${types.map((t,i)=>`<label class="chk wtr"><input type="checkbox" data-wt="${i}" ${t.t||t.fromLayer?'checked':''}><i style="background:${esc(udColor(t))}"></i><span><b>${esc(t.label)}</b><small>${t.t?'taken off at '+Math.round(t.t*1000)+' mm':'width measured'} · ${esc(t.sig.map(x=>x.layer||x.col).join(', '))}</small></span></label>`).join('')}</div>
+ <div class="atgrid"><span>Wall height</span><span><input id="wtH" value="${esc(SET.defHeight||(imp?'10':'3.0'))}" size="5"> ${imp?'ft':'m'} <small class="mute">for wall area (optional)</small></span>
+ ${ratings.length?`<label class="chk"><input type="checkbox" id="wtR" checked> <b>Fire rating</b></label><span class="mute">walls on the ${ratings.map(r=>(r.hours||'?')+' hr').join(' / ')} rating lines become fire-rated items</span>`:''}
+ <label class="chk"><input type="checkbox" id="wtD" checked> <b>Doors</b></label><span class="mute">${doorT.length?'by legend type ('+doorT.map(d=>esc(d.label)).join(', ')+') and leaf width':'swing arcs, by leaf width'}</span>
+ <label class="chk"><input type="checkbox" id="wtT" checked> <b>Door and window tags</b></label><span class="mute">main drawing only, never grid bubbles</span></div>
+ <p class="mute" style="font-size:12px">You see everything on the drawing before any item is made. · <a href="#" data-wtu>Drawing understanding…</a> · <a href="#" data-wtx>Classic search instead</a></p>`,async()=>{
+  const pick=types.filter((t,i)=>ov.querySelector(`[data-wt="${i}"]`).checked);const H=$('#wtH').value.trim(),wD=$('#wtD').checked,wT=$('#wtT').checked,wR=ratings.length&&$('#wtR')&&$('#wtR').checked;
+  const res=await autoWallsFind(pg,prof,pick,{H,wD,wT,wR,ratings,doorT});if(!res.length)return toast('Nothing found — check the scale and the legend in Drawing understanding');
+  previewPanel({title:'Walls & Openings',note:'Main drawing only · walls at legend size'+(wR?' · fire-rated walls split out':''),groups:res,createLabel:'Create',onCreate:sel=>autoWallsCreate(pg,sel)})},'Find');
+ ov.addEventListener('click',e=>{if(e.target.closest('[data-wtx]')){e.preventDefault();ov.remove();autoWallsClassicDlg()}if(e.target.closest('[data-wtu]')){e.preventDefault();ov.remove();const p=pg.x.profile;p.confirmed=false;understandDrawing(()=>autoWallsDlg())}})};
+async function autoWallsFind(pg,prof,pick,o){const k=pg.scale,imp=S.units!=='metric';const mm=v=>imp?(v*39.3701).toFixed(1)+'"':Math.round(v*1000)+' mm';const groups=[];
+ toast('Measuring walls…');let R=[];try{R=pick.length?await findWallTypes(pg,pick,{profile:prof,legendBox:prof.legendBox,progress:p=>toast('Measuring walls… '+Math.round(p*100)+'%')}):[]}catch(e){console.error(e);toast('Wall search failed: '+(e.message||e))}
+ const G=await pageGeom(pg);
+ for(const g of R){if(!g.runs.length)continue;let runs=g.runs;if(o.wR)runs=ratingSplit(G,k,runs,o.ratings);
+  const byH=new Map();for(const r of runs){const h=r.hours||0;if(!byH.has(h))byH.set(h,[]);byH.get(h).push(r)}
+  for(const [h,rs] of [...byH].sort((a,b)=>a[0]-b[0])){const t=g.type;const tt=t.t||(()=>{const m=median(rs.map(r=>r.t));return Math.round(m/0.025)*0.025||m})();const label=t.label+(h?' ('+h+' hr fire rated)':'');const len=rs.reduce((a,r)=>a+r.len,0),mt=median(rs.map(r=>r.t));const col=udColor(t);
+   groups.push({label,detail:fmtL(Lc(len))+' · '+rs.length+' run'+(rs.length===1?'':'s')+(t.t?' · at '+mm(tt)+' (drawn '+mm(mt)+')':' · measured '+mm(mt))+(t.extra?' · not in the legend':''),kind:'linear',on:!t.extra,color:okColor(col)&&!/^#(000000|333333|666666|808080|999999)$/i.test(col)?col:undefined,lw:tt,shapes:rs.map(r=>({pg:pg.id,pts:r.pts})),wall:{label,t:tt,col,H:o.H,hours:h||null}})}}
+ if(o.wD||o.wT){const box=profileRegion(prof);const dr=await dryRun(quietToast(async()=>{await autoWallsCore(pg,{tmin:0.075,tmax:0.4,lmin:0.5,dmin:0.5,dmax:1.3,box},{wantW:false,wantD:o.wD,wantT:o.wT,dbl:true,H:o.H})}));
+  const DT=o.doorT.map(d=>{const want=sigWant(G,d.sig);const idx=[];for(let s=0;s<G.n;s++)if(want(s))idx.push(s);return {row:d,idx}}).filter(d=>d.idx.length);
+  const gridIdx=[];for(let s=0;s<G.n;s++)if(roleOfLayer(prof,G,s)==='grid')gridIdx.push(s);
+  const out=new Map();const add=(name,src,sh)=>{if(!out.has(name))out.set(name,{...JSON.parse(JSON.stringify(src)),name,shapes:[]});out.get(name).shapes.push(sh)};
+  for(const it of dr?dr.newItems:[]){const m=it.name.match(/^(Double door|Door) (\d[\d.]*\s*mm|\d[\d.]*")$/);
+   for(const sh of it.shapes){const p=sh.pts[0];if(!p||!profileKeep(prof,p))continue;if(!m&&gridIdx.length&&isGridBubble(G,gridIdx,p))continue;
+    if(m&&DT.length){const v=m[2];const w=/mm$/.test(v)?num(v)/1000:num(v)*0.0254;const t=doorTypeAt(G,k,p,w||0.9,DT);if(t){add((m[1]==='Double door'?'Double ':'')+t.row.label.replace(/\s+/g,' ').trim()+' '+v,it,sh);continue}}
+    add(it.name,it,sh)}}
+  for(const it of out.values())groups.push({label:it.name,detail:(TYPE_LABEL[it.type]||it.type)+' · '+it.shapes.length,kind:it.type,shapes:it.shapes,item:it})}
+ return groups}
+function autoWallsCreate(pg,sel){commit();let n=0;
+ for(const g of sel){if(g.item){let it=S.items.find(i=>i.autoTakeoff&&i.name===g.item.name&&i.type===g.item.type);if(it){it.shapes.push(...g.item.shapes)}else{const c=JSON.parse(JSON.stringify(g.item));c.id='i'+(S.nid++);S.items.push(c)}n++;continue}if(!g.wall)continue;
+  let it=S.items.find(i=>i.autoTakeoff&&i.group==='Block work'&&i.name===g.wall.label);if(!it){it=newItem('linear',g.wall.label);it.group='Block work';it.autoTakeoff=true;if(g.color)it.color=g.color}
+  it.props.lw=String(S.units==='metric'?Math.round(g.wall.t*1000):+(g.wall.t*39.3701).toFixed(2));it.props.thick=String(+(g.wall.t*(S.units==='metric'?1:3.28084)).toFixed(3));if(g.wall.H)it.props.height=g.wall.H;if(g.wall.hours)it.desc='Fire rated '+g.wall.hours+' hr';it.shapes.push(...g.shapes);n++}
+ changed();renderAll();toast(n+' item'+(n===1?'':'s')+' created — one Undo removes them')}
+onB('bAutoWalls',()=>autoWallsDlg());
+/* ---------- Auto Count: leave out the legend, title block and detail views of a scanned page ---------- */
+{const _ac3=acRun;acRun=async function(){const hits=await _ac3.apply(this,arguments);if(!Array.isArray(hits))return hits;return hits.filter(h=>{const p=pageById(h.pg);const pr=p&&p.x&&p.x.profile;return !pr||profileKeep(pr,[h.x,h.y])})}}
+/* ---------- Auto Scale: the main drawing's scale, not a detail note ---------- */
+autoScale=async function(){const pdfs=S.pages.filter(p=>p.kind==='pdf');if(!pdfs.length)return toast('Auto Scale reads printed scale notes on PDF drawings — open a PDF first');
+ const found=[];let i=0;for(const p of pdfs){toast('Reading each sheet… '+(++i)+' of '+pdfs.length);let r=null,how='';try{const pr=await scanDrawing(p);if(pr&&pr.scale.ratio){r={ratio:pr.scale.ratio,alts:[...new Set(pr.views.filter(v=>!v.main&&v.ratio&&v.ratio!==pr.scale.ratio).map(v=>v.ratio))]};how=pr.scale.evidence.map(e=>e.why).join('; ')}}catch(e){console.warn(e)}if(!r){r=scaleFromText(await pageText(p));how='scale note on the sheet'}found.push({p,r,how})}
+ const rows=found.map(({p,r,how})=>`<tr><td>${esc(p.name)}</td><td>${r?'<b>1:'+r.ratio+'</b>'+(r.alts.length?' <span class="mute">(details '+r.alts.slice(0,3).map(a=>'1:'+a).join(', ')+' left out)</span>':'')+`<br><small class="mute">${esc(how)}</small>`:'<span class="mute">not found</span>'}</td><td>${p.scale?(p.x&&p.x.autoScale?'auto '+esc(p.slabel||''):'<b>set by you</b> — kept'):'—'}</td></tr>`).join('');
+ modal(`<h3>Auto Scale</h3><p>The scale of each sheet's <b>main drawing</b> — from its own title, the title block and the dimensions. Detail scales are left out. Pages you scaled yourself are never changed.</p><div style="max-height:46vh;overflow:auto"><table class="grid"><thead><tr><th>Page</th><th>Scale found</th><th>Current</th></tr></thead><tbody>${rows}</tbody></table></div>`,()=>{commit();let n=0;
+  for(const {p,r} of found){if(!r)continue;if(p.scale&&!(p.x&&p.x.autoScale))continue;p.scale=r.ratio*0.0254/(p.dpi||72);p.slabel='Auto 1:'+r.ratio;p.x={...(p.x||{}),autoScale:true};if(p.x.profile){p.x.profile.scale.current=r.ratio;p.x.profile.scale.ok=p.x.profile.scale.ratio===r.ratio}n++}changed();renderAll();toast(n?n+' page'+(n===1?'':'s')+' scaled — check them with Scale Check':'No pages changed')},'Apply scales')};
+onB('bAutoScale',()=>autoScale());
+RIC.understand='<rect x="4" y="5" width="19" height="22" rx="2" fill="#e7f0fb" stroke="#1c7ed6" stroke-width="1.6"/><path d="M8 11h11M8 15h8M8 19h6" stroke="#1c7ed6" stroke-width="1.6" stroke-linecap="round"/><circle cx="21" cy="20" r="5" fill="#fff" stroke="#2f9e44" stroke-width="2"/><path d="M24.6 23.6l3.4 3.4" stroke="#2f9e44" stroke-width="2.4" stroke-linecap="round"/>';
+{const b=$('#bAutoScale');if(b&&!$('#bUnderstand'))b.insertAdjacentHTML('beforebegin',`<button class="rbtn" id="bUnderstand" title="Understand Drawing: scan the whole sheet first — main drawing and details, scale, legend (wall types, fire-rating lines, door types) and layers. Every auto tool uses it.">${svgI('understand')}<span>Understand<br>Drawing</span></button>`)}
+onB('bUnderstand',()=>{const pg=S.cur;if(pg&&pg.x&&pg.x.profile)pg.x.profile.confirmed=false;understandDrawing(null)});
+Object.assign(window.__tkd||{},{understandDrawing,ratingSplit,doorTypeAt,isGridBubble,profileKeep,autoWallsFind,udScaleTo,UDget:()=>UD});
 /* ================= 2.11: iOS-style ribbon icons (rounded-square tiles) ================= */
 const TILE_PATH='M16 .8C5.1.8.8 5.1.8 16S5.1 31.2 16 31.2 31.2 26.9 31.2 16 26.9.8 16 .8z';
 const hexRGB=h=>{h=String(h).trim().toLowerCase();if(h==='white')h='#fff';if(h==='black')h='#000';const m=h.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/);if(!m)return null;let x=m[1];if(x.length===3)x=x.split('').map(c=>c+c).join('');return [parseInt(x.slice(0,2),16),parseInt(x.slice(2,4),16),parseInt(x.slice(4,6),16)]};

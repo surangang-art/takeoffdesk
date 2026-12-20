@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.3 — 2026-12-20
+Every auto tool now reads the whole drawing first, the way a QS would, before it takes anything off.
+- **Understand Drawing** (Home › Auto, and automatically before Walls & Openings): TakeoffDesk scans the whole sheet and shows what it found in a panel beside the drawing — the **main drawing** (green) and what is left out (red: details, other views, the legend, the title block), the **scale** of the main drawing with its evidence (plan title, title block, dimension texts), the **legend** with each row's meaning (wall type and size, fire-rating line, door type, hatch/finish), and the **layers** with their role (wall, door, grid, dimension…). Change anything that is wrong, then *Looks right — continue*. It is saved with the page.
+- **Wrong page scale caught:** if the page scale is not the main drawing's scale (for example *Auto 1:25* taken from a detail note on a 1:100 plan), the panel says so and **Use 1:100** fixes it in one click. **Auto Scale** now uses the main drawing's scale too and leaves detail scales out.
+- **Walls taken off at their legend size:** a wall drawn with the *200mm A.A.C Block Wall* hatch is taken off as a 200 mm wall. The measured width only decides between types that share one hatch (100 / 200 / 250 mm AAC). Only the main drawing is measured — details, legend and title block are left out.
+- **Fire-rated walls:** fire-rating lines from the legend (1 hr, 2 hr) are no longer mistaken for walls. Walls that lie on them become their own items, for example *200mm A.A.C Block Wall (2 hr fire rated)*, split exactly where the rating line starts and stops.
+- **Doors by legend type:** door swings are named by the legend door type they are drawn with, plus the leaf width — *1 Hr Fire Rated Door 900 mm*, *2 Hr Fire Rated Door 1000 mm*.
+- **Door and window tags** are read only inside the main drawing and never from grid bubbles (D-1, D-2… grid lines are no longer counted as doors).
+- **Auto Count** leaves out hits in the legend, title block and detail views of a scanned page.
+
 ## 3.2 — 2026-12-20
 Auto Takeoff rebuilt to read the drawing the way it was drawn.
 - **Walls by type from the legend** (Home › Walls & Openings): TakeoffDesk reads the drawing's legend ("200mm Solid Block Wall", "100mm A.A.C Block Wall"…), matches each row to its CAD layer and colour (AutoCAD layers are kept in PDFs), and measures every wall of that type along its centre line, with its real thickness taken from the drawing. Each type becomes one linear item in the folder *Block work*, drawn at its real width, with thickness and optional height for wall area and volume. T-junction branches stop at the face of the through wall; free ends go to the real end of the wall. On a test drawing with known walls the lengths were within 0.4 % and thicknesses within 2 mm. No legend? The drawing's wall layers are used; neither? the classic search.
