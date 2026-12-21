@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.4 — 2026-12-21
+A separate **Auto** tab for every auto takeoff tool, and seven new ones.
+- **Auto tab** (next to Home), in groups: *Drawing* (Understand Drawing, Auto Scale, Scale Check, Compare Revisions), *Walls & Openings* (Walls & Openings, All Sheets, Door Count), *Count & Areas* (Auto Count, Auto Rooms, Area by Hatch, Auto Skirting), *Concrete* (Columns & Concrete, Schedule Concrete) and *Pages* (Auto Name, Auto Bookmark). Home is shorter and keeps one **Auto Tools** button.
+- **Wall area over doors:** walls stop at door openings on plan, so Walls & Openings now adds the wall above each door (wall height − door height, 2.1 m by default) to the wall's area. The wall item lists its openings in the properties panel.
+- **Blocks & mortar:** each wall item gets parts for blocks (400×200 = 12.5/m², AAC 600×200 = 8.33/m², plus waste), mortar (by wall thickness), and plaster and paint on one or both faces — all from the wall area.
+- **Lintels:** one lintel over every door on a block wall, opening + 150 mm bearing each side, in a *Lintels* folder per wall type.
+- **All Sheets:** Walls & Openings (and Door Count, Area by Hatch) on every sheet of the job at once. Each sheet is scanned first; sheets whose page scale differs from the drawing are shown and can be fixed in one go. One preview with totals and a per-sheet breakdown.
+- **Door Count:** every door swing by legend type (1 hr / 2 hr fire rated…) and leaf width, plus door tags, on one sheet or all.
+- **Area by Hatch:** the area of each legend hatch or finish (paving, concrete, kerb, tiling…) in the main drawing, traced from the hatch itself, with holes left out. Within about 2 % on test shapes.
+- **Auto Skirting:** room outlines from Auto Rooms, stopped at every door opening, one item per room (or one for all).
+- **Columns & Concrete:** columns counted by size (e.g. *Column 800 × 1500*), measured from their drawn outline; concrete walls and cores as plan area, with volume from the height.
+- **Compare Revisions:** pick the old and the new revision of a sheet: walls added and removed are shown on the new sheet per wall type with the change in length, plus added and removed doors — for variations. Sheets are aligned on their matching texts.
+
 ## 3.3 — 2026-12-20
 Every auto tool now reads the whole drawing first, the way a QS would, before it takes anything off.
 - **Understand Drawing** (Home › Auto, and automatically before Walls & Openings): TakeoffDesk scans the whole sheet and shows what it found in a panel beside the drawing — the **main drawing** (green) and what is left out (red: details, other views, the legend, the title block), the **scale** of the main drawing with its evidence (plan title, title block, dimension texts), the **legend** with each row's meaning (wall type and size, fire-rating line, door type, hatch/finish), and the **layers** with their role (wall, door, grid, dimension…). Change anything that is wrong, then *Looks right — continue*. It is saved with the page.
