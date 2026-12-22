@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.5 — 2026-12-22
+Exact walls, a much deeper drawing scan, and auto tools that work from the drawing's own schedules.
+- **Walls from their drawn faces:** a wall is now measured between its two drawn faces, not from a thinned hatch. Ends, corners, tees and skewed ends stop exactly where the drawing stops, and the short solid blocks at door jambs are taken off too. On a test plan with known lengths the error is within 0.05 %.
+- **Widths that are not in the legend** (for example a 150 mm A.A.C wall) become their own item, marked *not in legend*, instead of being forced into the nearest size.
+- **Deeper Understand Drawing:** the scan also reads AutoCAD's hidden SHX text and line-drawn lettering, the door and lintel schedules, wall-height notes, every door mark and its opening, and the rooms, and measures the walls against the legend. It shows its progress, and all findings are in the panel. Sheets scanned with an earlier version are scanned again once.
+- **Wall height from the drawing** (*WALL HT. 4320mm*); where notes differ, each wall takes its nearest note.
+- **Doors by mark:** counted from their marks, with sizes and structural openings from the door schedule and the fire rating from the legend, lift and glass doors included. Marks missing from the schedule are flagged.
+- **Lintels from the lintel schedule:** size and bars by opening width and wall thickness.
+- **Auto Rooms rebuilt:** rooms are bounded by walls, concrete, louvres and glazing, closed at door openings, with columns taken out. Unnamed spaces are listed unticked. **Auto Skirting** follows the walls and leaves the door openings out.
+- **Safe to run again:** Create replaces the last result of the same tool on the same sheet instead of adding to it. Items you made yourself are not touched.
+- **All Sheets counts each wall and door once:** overlapping part plans are matched to each other, and an overall plan is left out when its part plans are in the job.
+- **Area by Hatch** finds hatches that sit on another layer than the legend sample, and says which ones it could not find. **Schedule Concrete** ignores door and lintel schedules. Wider dialogs, so tables are no longer cut off.
+
 ## 3.4 — 2026-12-21
 A separate **Auto** tab for every auto takeoff tool, and seven new ones.
 - **Auto tab** (next to Home), in groups: *Drawing* (Understand Drawing, Auto Scale, Scale Check, Compare Revisions), *Walls & Openings* (Walls & Openings, All Sheets, Door Count), *Count & Areas* (Auto Count, Auto Rooms, Area by Hatch, Auto Skirting), *Concrete* (Columns & Concrete, Schedule Concrete) and *Pages* (Auto Name, Auto Bookmark). Home is shorter and keeps one **Auto Tools** button.
