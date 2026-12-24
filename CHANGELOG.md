@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.6 — 2026-12-24
+Auto tools that work on drawings with no wall legend, no hatch and no page scale — tested on a full apartment floor.
+- **Walls without a legend:** a wall is found from its two drawn faces, whatever CAD layer they are on. Finish lines, furniture, counters, ducts and concrete are left out. Walls are listed by measured thickness (100, 150, 200 mm…); you name each thickness once and the name stays for the whole job.
+- **Scale:** a note such as *1 : 50* under the drawing title is now enough, and it is checked against the dimensions on the plan, including dimensions lettered as lines. A page with no scale gets it when you confirm the scan.
+- **Turned sheets:** text on rotated pages is now read where it stands. Before, room names and door marks on such sheets were looked for in the wrong place. Drawing search benefits too.
+- **Doors:** each mark is matched to its drawn door. Without a door schedule, the leaf and opening are measured, and a mark drawn with two leaf sizes is flagged. Glazed door and window marks are counted.
+- **Rooms and apartments:** rooms close at their real door openings, names on a leader line go to the room they point at, and apartments are recognised with their number and type (*Unit 31, 1BHK-TYP-B*).
+- **Hatching is not a boundary** where the walls themselves are understood.
+- **Area by Hatch** lists the hatches found on the plan when the sheet has no legend.
+- **Understanding panel:** says what was understood and what was not, and shows the walls, doors and rooms it found on the drawing.
+- **Check this sheet with Claude** (optional, with your own API key): Claude looks at the sheet and suggests corrections to room names, wall names and layers. You choose which to use; it never changes a measured quantity.
+- Layers from bound CAD references are merged under one name (*FLOOR_12$0$A-WALL* is *A-WALL*). Every sheet is scanned again once.
+
 ## 3.5 — 2026-12-22
 Exact walls, a much deeper drawing scan, and auto tools that work from the drawing's own schedules.
 - **Walls from their drawn faces:** a wall is now measured between its two drawn faces, not from a thinned hatch. Ends, corners, tees and skewed ends stop exactly where the drawing stops, and the short solid blocks at door jambs are taken off too. On a test plan with known lengths the error is within 0.05 %.
