@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.8 — 2026-12-24
+Exact outlines, and the real scale of the sheet.
+- **Edges on the drawn lines:** areas found by the auto tools are no longer traced from the hatch. Every edge sits on a line of the drawing and there is a corner only where two lines meet — a rectangle has 4 points, an L-shape 6, a round column is a circle. Used by Columns & Concrete, Area by Hatch and Auto Rooms.
+- **Real scale from the dimensions:** the scale is now measured between the tick marks of the written dimensions. PDFs are often printed a little smaller ("fit to page"); a sheet marked 1:50 can really be 1:51.5, which made lengths about 3 % and areas about 6 % short. The scan says so and offers the exact scale. **Check sheets you have already taken off:** they are scanned again once.
+- **Measure to:** Auto Rooms can measure to the block face, the finish face or the wall centre line. By default it follows what the drawing's own dimensions are measured to.
+- **Checked against the drawing:** Auto Rooms says how many written widths agree with its outlines.
+- **Door and window openings** are closed flush with the wall, so a room edge runs straight past them.
+- **Open kitchens** are measured on their own, cut from the free wall end to the opposite wall. **Balconies** close at their railing and belong to their apartment.
+- **Columns & Concrete picks the real concrete:** the concrete hatch comes first, never the dashed columns of the floor below. Layers with outlines only are read as closed shapes. A shape that does not fit the drawn lines is listed apart and not ticked.
+- Columns that were missed because their hatch outline was ragged are now found.
+
 ## 3.7 — 2026-12-24
 A new **Appearance** page (Settings › Appearance, or View › Appearance). Nothing changes until you choose it.
 - **Colour:** follow the Mac or Windows accent colour, take the colour from the wallpaper, or pick any colour.
