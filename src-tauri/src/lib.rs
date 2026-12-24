@@ -129,6 +129,76 @@ fn system_accent() -> Option<String> {
     None
 }
 
+/// Where the current desktop picture is kept, if it is a picture file.
+#[allow(unreachable_code)]
+fn wallpaper_path() -> Option<std::path::PathBuf> {
+    #[cfg(target_os = "macos")]
+    {
+        // NSWorkspace answers without asking for permission to control other apps.
+        let js = "ObjC.import('AppKit');var u=$.NSWorkspace.sharedWorkspace.desktopImageURLForScreen($.NSScreen.mainScreen);u.isNil()?'':ObjC.unwrap(u.path)";
+        let out = std::process::Command::new("osascript")
+            .args(["-l", "JavaScript", "-e", js])
+            .output()
+            .ok()?;
+        let p = std::path::PathBuf::from(String::from_utf8_lossy(&out.stdout).trim());
+        return if p.is_file() { Some(p) } else { None };
+    }
+    #[cfg(target_os = "windows")]
+    {
+        // Windows keeps a copy of the picture it is showing here.
+        let base = std::env::var_os("APPDATA")?;
+        let p = std::path::PathBuf::from(base).join(r"Microsoft\Windows\Themes\TranscodedWallpaper");
+        return if p.is_file() { Some(p) } else { None };
+    }
+    None
+}
+
+/// Changes when the desktop picture changes, so it is read again only then.
+#[tauri::command(async)]
+fn desktop_wallpaper_sig() -> String {
+    let Some(p) = wallpaper_path() else {
+        return String::new();
+    };
+    let t = std::fs::metadata(&p)
+        .and_then(|m| m.modified())
+        .ok()
+        .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    format!("{}|{}", p.display(), t)
+}
+
+/// The desktop picture itself, for Settings > Appearance. Empty when there is none.
+#[tauri::command(async)]
+#[allow(unused_mut)]
+fn desktop_wallpaper() -> tauri::ipc::Response {
+    let mut bytes = Vec::new();
+    if let Some(p) = wallpaper_path() {
+        #[cfg(target_os = "macos")]
+        {
+            // Mac pictures are often HEIC and very large: make a JPEG of screen size.
+            let tmp = std::env::temp_dir().join(format!("takeoffdesk-wall-{}.jpg", std::process::id()));
+            let ok = std::process::Command::new("sips")
+                .args(["-s", "format", "jpeg", "-Z", "2560"])
+                .arg(&p)
+                .arg("--out")
+                .arg(&tmp)
+                .output()
+                .map(|o| o.status.success())
+                .unwrap_or(false);
+            if ok {
+                bytes = std::fs::read(&tmp).unwrap_or_default();
+            }
+            let _ = std::fs::remove_file(&tmp);
+        }
+        let small = std::fs::metadata(&p).map(|m| m.len() < 60_000_000).unwrap_or(false);
+        if bytes.is_empty() && small {
+            bytes = std::fs::read(&p).unwrap_or_default();
+        }
+    }
+    tauri::ipc::Response::new(bytes)
+}
+
 const KEY_SERVICE: &str = "TakeoffDesk";
 const KEY_ACCOUNT: &str = "anthropic-api-key";
 
@@ -188,6 +258,8 @@ pub fn run() {
             opened_files,
             read_opened,
             system_accent,
+            desktop_wallpaper,
+            desktop_wallpaper_sig,
             ai_key_get,
             ai_key_set,
             ai_key_delete,

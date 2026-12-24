@@ -522,6 +522,27 @@ body.cp main{grid-template-columns:var(--lw,300px) minmax(0,1fr) var(--rw,330px)
 .udck{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:12.5px;line-height:1.35}.udck i{flex:none;width:17px;height:17px;border-radius:50%;font:700 11px/17px system-ui,sans-serif;text-align:center;color:#fff;background:#2f9e44}.udck.mid i{background:#f08c00}.udck.no i{background:#e03131}
 .wdot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}.wnm{width:100%;min-width:120px;box-sizing:border-box;font-size:12px}.wtr .wnm{margin-top:4px;max-width:260px}
 .wtr .wnm{width:260px!important;padding:3px 6px}
+/* ---- 3.7 wallpaper and glass ---- */
+:root.wp body{background:var(--wpB) center/cover no-repeat fixed}
+:root.wp[data-ui=mac]{--mute:#4a4a50;--cap:#55555b}:root.wp[data-ui=macdark]{--mute:#c8c8ce;--cap:#c8c8ce}
+:root.wp #stage{background:linear-gradient(var(--wpV),var(--wpV)),var(--wpS) center/cover no-repeat fixed}
+:root.wp .rb,:root.wp #left,:root.wp #right,:root.wp footer.sb,:root.wp .view{background:var(--wpT)}
+:root.wp .ribbon{background:none}
+:root.wp .vside{background:rgba(127,127,135,.10)}
+:root.wp .lph,:root.wp .vh,:root.wp .acc button:not(.on){background:rgba(127,127,135,.12)}
+:root.wp #right .rph{background:linear-gradient(var(--wpT),var(--wpT)),var(--wpB) center/cover no-repeat fixed}
+:root.wp body.rcol #right>#rstrip{background:rgba(127,127,135,.12)}
+:root.wp[data-ui=mac] .tab.on{background:rgba(255,255,255,.62)}:root.wp[data-ui=macdark] .tab.on{background:rgba(255,255,255,.14)}
+:root.wp #left,:root.wp #right,:root.wp .rb,:root.wp .ribbon,:root.wp footer.sb,:root.wp .vh,:root.wp .vside,:root.wp .lph,:root.wp .rph{border-color:color-mix(in srgb,var(--rbl) 70%,transparent)}
+/* ---- one-colour icons ---- */
+:root.mono .rbtn svg.tile{color:var(--acc)}:root.mono .rbtn.on svg.tile{color:var(--accd)}
+/* ---- Appearance page ---- */
+#setBody h3{margin:18px 0 8px}.lkseg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--btn)}.lkseg button{border:0;border-right:1px solid var(--line);background:none;color:var(--ink);padding:8px 15px;font-size:13.5px;cursor:pointer}.lkseg button:last-child{border-right:0}.lkseg button:hover{background:var(--hov)}.lkseg button[aria-pressed=true]{background:var(--acc);color:var(--onacc,#fff);font-weight:600}
+.lkseg button:focus-visible,.lksw:focus-visible,.lkw:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lkcl{margin-top:10px;max-width:420px}.lksws{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:12px}.lksw{width:28px;height:28px;border-radius:50%;border:2px solid var(--btn);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}.lksw[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
+.lkpick{display:flex;align-items:center;gap:7px;font-size:13px;margin-left:6px;padding:3px 8px;border-radius:8px;border:1px solid var(--line);background:var(--btn);cursor:pointer}.lkpick.on{border-color:var(--ink)}.lkpick input{width:30px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+.lkwalls{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;max-width:760px}.lkw{border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font-size:13px;text-align:center;border-radius:12px}.lkw i{display:grid;place-items:center;height:80px;border-radius:10px;border:1px solid var(--line);background:var(--btn) center/cover;margin-bottom:5px;font:400 28px/1 var(--f);color:var(--mute)}.lkw i svg{width:30px;height:30px}.lkw i.lkw-none{background:linear-gradient(135deg,var(--btn) 49.4%,var(--mute) 49.4%,var(--mute) 50.6%,var(--btn) 50.6%)}.lkw[aria-pressed=true] i{border-color:var(--acc);box-shadow:0 0 0 2.5px var(--acc)}.lkw[aria-pressed=true]{font-weight:600}
+.lkerr{color:#c2410c}:root[data-ui=macdark] .lkerr{color:#ffb38a}
 </style>
 </head>
 <body>
@@ -623,7 +644,7 @@ body.cp main{grid-template-columns:var(--lw,300px) minmax(0,1fr) var(--rw,330px)
 <script>window.UTIF||document.write('<script src="https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js"><\/script>')</script>
 <script>
 {
-const APP_VERSION='3.6.0',APP_BUILD='__BUILD__',REPO='surangang-art/takeoffdesk'; // stamped by scripts/stamp.mjs
+const APP_VERSION='3.7.0',APP_BUILD='__BUILD__',REPO='surangang-art/takeoffdesk'; // stamped by scripts/stamp.mjs
 /* ---------- basics ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -928,8 +949,9 @@ function paintScene(ctx,out){
  ctx.restore();
  {const a=toS([0,0],v),b=toS([pg.w,pg.h],v),cs=getComputedStyle(document.documentElement);ctx.font='500 12px Archivo,system-ui,sans-serif';ctx.fillStyle=cs.getPropertyValue('--mute').trim()||'#666';
   const iw=pg.w/(pg.dpi||72),ih=pg.h/(pg.dpi||72),size=pg.kind==='img'&&!pg.dpi?pg.w+' × '+pg.h+' px':S.units==='metric'?fmt(iw*25.4,0)+' × '+fmt(ih*25.4,0)+' mm':fmt(iw,2)+' × '+fmt(ih,2)+' in';
-  if(a[1]>20){ctx.textBaseline='bottom';ctx.textAlign='left';ctx.fillText(pg.scale?'Scaled '+(pg.slabel||''):'Not scaled',Math.max(6,a[0]),a[1]-5);ctx.textAlign='center';ctx.fillText(size,(a[0]+b[0])/2,a[1]-5)}
-  if(b[1]<H-20){const it=selItem();ctx.textBaseline='top';ctx.textAlign='center';ctx.fillText('Measurement type: '+(it?it.name:'<not assigned>'),(a[0]+b[0])/2,b[1]+6)}}
+  if(document.documentElement.classList.contains('wp')){const ft=ctx.fillText.bind(ctx);const col=ctx.fillStyle,dk=document.documentElement.dataset.ui==='macdark';var cap=(t,x,y)=>{const w=ctx.measureText(t).width+12,L=ctx.textAlign==='center'?x-w/2:x-6,T=ctx.textBaseline==='bottom'?y-15:y-3;ctx.fillStyle=dk?'rgba(30,30,32,.82)':'rgba(255,255,255,.82)';ctx.beginPath();ctx.roundRect?ctx.roundRect(L,T,w,18,5):ctx.rect(L,T,w,18);ctx.fill();ctx.fillStyle=col;ft(t,x,y)}}else var cap=(t,x,y)=>ctx.fillText(t,x,y);
+  if(a[1]>20){ctx.textBaseline='bottom';ctx.textAlign='left';cap(pg.scale?'Scaled '+(pg.slabel||''):'Not scaled',Math.max(6,a[0]),a[1]-5);ctx.textAlign='center';cap(size,(a[0]+b[0])/2,a[1]-5)}
+  if(b[1]<H-20){const it=selItem();ctx.textBaseline='top';ctx.textAlign='center';cap('Measurement type: '+(it?it.name:'<not assigned>'),(a[0]+b[0])/2,b[1]+6)}}
  drawItems(ctx,pg,v,false);drawNotes(ctx,pg,v,false);drawLegend(ctx,pg,v);
 }
 /* Fast drawing: the drawing (page, takeoff, notes, legend) is kept as a ready picture and only redrawn when something
@@ -6200,7 +6222,7 @@ const ICON_HUE={claude:[22,.62,.52],cltop:[22,.62,.52]};
 function tileColor(k,markup){if(ICON_HUE[k])return ICON_HUE[k];const cnt=new Map();for(const m of markup.matchAll(/(?:fill|stroke|stop-color)="(#[0-9a-fA-F]{3,6})"/g)){const c=hexRGB(m[1]);if(!c)continue;const [h,s,l]=rgbHSL(c);if(s<.3||l<.18||l>.8)continue;const key=Math.round(h/12);const w=(cnt.get(key)||{w:0,h:0,s:0,l:0,n:0});w.w+=1+s;w.h+=h;w.s+=s;w.l+=l;w.n++;cnt.set(key,w)}
  let best=null;for(const v of cnt.values())if(!best||v.w>best.w)best=v;if(!best)return [215,.08,.52];return [best.h/best.n,Math.min(.85,Math.max(.45,best.s/best.n)),Math.min(.56,Math.max(.4,best.l/best.n))]}
 let tileSeq=0;const TILES=new Map();
-function tileSVG(k){if(TILES.has(k))return TILES.get(k);const src=RIC[k];if(!src)return '';const [h,s,l]=tileColor(k,src);const base=hsl(h,s,l);
+function tileSVG(k){if(TILES.has(k))return TILES.get(k);const src=RIC[k];if(!src)return '';const [h,s,l]=tileColor(k,src);const mono=SET.iconStyle==='mono'&&!ICON_HUE[k];const base=mono?'currentColor':hsl(h,s,l);
  const doc=new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${src}</svg>`,'image/svg+xml');let sawDark=false;
  const walk=el=>{for(const n of [...el.children]){if(n.tagName==='defs'||n.tagName==='linearGradient'||n.tagName==='radialGradient'){continue}
    for(const at of ['fill','stroke']){let v=n.getAttribute(at);if(v==null||v==='none'||v==='transparent')continue;const c=hexRGB(v);
@@ -6208,14 +6230,14 @@ function tileSVG(k){if(TILES.has(k))return TILES.get(k);const src=RIC[k];if(!src
     if(pure&&sawDark){n.setAttribute(at,base)}else if(L>.7){n.setAttribute(at,'#fff');n.setAttribute(at+'-opacity',pure?'.32':'.38')}else{n.setAttribute(at,'#fff');if(at==='fill'&&L<.5)sawDark=true}}
    if(n.tagName==='text'&&!n.getAttribute('fill'))n.setAttribute('fill','#fff');walk(n)}};
  walk(doc.documentElement);const glyph=[...doc.documentElement.childNodes].map(n=>new XMLSerializer().serializeToString(n)).join('').replace(/ xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g,'');
- const id='tg'+(tileSeq++);const out=`<svg class="tile" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hsl(h,Math.min(1,s+.04),Math.min(.72,l+.12))}"/><stop offset="1" stop-color="${hsl(h,s,Math.max(.3,l-.05))}"/></linearGradient></defs><path d="${TILE_PATH}" fill="url(#${id})"/><path d="${TILE_PATH}" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".6"/><g transform="translate(16 16.2) scale(.64) translate(-16 -16)">${glyph}</g></svg>`;
+ const id='tg'+(tileSeq++);const out=`<svg class="tile" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hsl(h,Math.min(1,s+.04),Math.min(.72,l+.12))}"/><stop offset="1" stop-color="${hsl(h,s,Math.max(.3,l-.05))}"/></linearGradient></defs><path d="${TILE_PATH}" fill="${mono?'currentColor':`url(#${id})`}"/><path d="${TILE_PATH}" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".6"/><g transform="translate(16 16.2) scale(.64) translate(-16 -16)">${glyph}</g></svg>`;
  TILES.set(k,out);return out}
 const iconKey=svg=>{const b=svg.closest('[data-ic]');return b&&b.dataset.ic};
-function tileRibbon(root){if((SET.iconStyle||'tile')!=='tile')return;(root||document).querySelectorAll('.ribbon .rbtn svg:not(.tile),#ribbon .rbtn svg:not(.tile),.rbtn>svg:not(.tile)').forEach(svg=>{const k=iconKey(svg)||svg.dataset.ic;if(!k||!RIC[k])return;const t=tileSVG(k);if(!t)return;const w=document.createElement('span');w.innerHTML=t;const n=w.firstElementChild;svg.replaceWith(n)})}
+function tileRibbon(root){if(SET.iconStyle==='classic')return;(root||document).querySelectorAll('.ribbon .rbtn svg:not(.tile),#ribbon .rbtn svg:not(.tile),.rbtn>svg:not(.tile)').forEach(svg=>{const k=iconKey(svg)||svg.dataset.ic;if(!k||!RIC[k])return;const t=tileSVG(k);if(!t)return;const w=document.createElement('span');w.innerHTML=t.replace(/\btg\d+/g,'tg'+(tileSeq++));const n=w.firstElementChild;svg.replaceWith(n)})}
 function untileRibbon(){document.querySelectorAll('.rbtn svg.tile').forEach(svg=>{const k=iconKey(svg);if(!k)return;const w=document.createElement('span');w.innerHTML=svgI(k);svg.replaceWith(w.firstElementChild)})}
-document.documentElement.classList.toggle('tiles',(SET.iconStyle||'tile')==='tile');
+document.documentElement.classList.toggle('tiles',SET.iconStyle!=='classic');
 tileRibbon();
-new MutationObserver(ms=>{if((SET.iconStyle||'tile')!=='tile')return;for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.matches&&n.matches('.rbtn,.rbtn *,svg')||n.querySelector&&n.querySelector('.rbtn svg')){tileRibbon(n.closest?n.closest('.grp,.ribbon')||n:n);return}}}).observe(document.querySelector('#ribbon')||document.body,{childList:true,subtree:true});
+new MutationObserver(ms=>{if(SET.iconStyle==='classic')return;for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.matches&&n.matches('.rbtn,.rbtn *,svg')||n.querySelector&&n.querySelector('.rbtn svg')){tileRibbon(n.closest?n.closest('.grp,.ribbon')||n:n);return}}}).observe(document.querySelector('#ribbon')||document.body,{childList:true,subtree:true});
 function setIconStyle(v){SET.iconStyle=v;saveSET();document.documentElement.classList.toggle('tiles',v==='tile');if(v==='tile')tileRibbon();else untileRibbon()}
 {const _rs=renderSettings;renderSettings=function(){_rs.apply(this,arguments);if(S.setSec!=='interface')return;const host=document.querySelector('section[data-view="set"]');if(!host||host.querySelector('#icoStyle'))return;const h2=[...host.querySelectorAll('h2')].find(h=>/Interface/.test(h.textContent));if(!h2)return;
  const d=document.createElement('label');d.className='fld';d.style.maxWidth='420px';d.innerHTML=`<span>Ribbon icon style</span><select id="icoStyle"><option value="tile"${(SET.iconStyle||'tile')==='tile'?' selected':''}>Rounded tiles (like iPhone and Mac apps)</option><option value="classic"${SET.iconStyle==='classic'?' selected':''}>Classic (version 2.10 and earlier)</option></select>`;h2.parentNode.appendChild(d);d.querySelector('select').onchange=e=>{setIconStyle(e.target.value);toast(e.target.value==='tile'?'Rounded tile icons':'Classic icons')}}}
@@ -6230,6 +6252,94 @@ setTimeout(ribbonArrows,50);try{new ResizeObserver(()=>document.querySelectorAll
 if(location.protocol==='file:')window.__tkdEval=c=>eval(c);   // test hook, local files only
 Object.assign(window.__tkd||{},{pgT,arcPts,rasterSnap,COLDEF,customReportHTML,layoutRows,openPageWindow,VIEWS,swiftLegends,legendsFromSwift,emitP,thin});
 
+/* ================= 3.7: Appearance — colour, wallpaper, panel glass and icon style ================= */
+const LOOK={sys:null,kind:'none',sig:'',pal:null,lo:1,hi:0,sharp:'',blur:'',busy:0,thumbs:{}};
+const LK_WALLS=[['none','None'],['desktop',IS_MAC?'My Mac desktop':'My desktop'],['hills','Hills'],['dusk','Dusk'],['blueprint','Blueprint'],['sand','Sand'],['own','My picture']];
+const LK_ACC=['#007aff','#0f766e','#2f8f4e','#b45309','#c2410c','#be185d','#7c3aed','#475569'];
+const lkModern=()=>/^mac/.test(document.documentElement.dataset.ui||'');
+const lkDark=()=>document.documentElement.dataset.ui==='macdark';
+const lkHex=c=>'#'+c.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const lkCon=(a,b)=>{const x=lumOf(a),y=lumOf(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+/* a colour that white text can be read on */
+function lkSafe(hex){let c=hexRGB(hex);if(!c)return '#007aff';for(let i=0;i<40&&lkCon(c,[255,255,255])<4;i++)c=c.map(v=>v*.95);return lkHex(c)}
+/* built-in pictures, drawn here so nothing is downloaded */
+function lkPaint(k,W,H,dark){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');const sky=(a,b)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,W,H)};
+ const ridge=(y,amp,f,ph,col)=>{x.beginPath();x.moveTo(0,H);for(let i=0;i<=80;i++){const t=i/80;x.lineTo(t*W,H*(y+amp*Math.sin(t*f+ph)+amp*.45*Math.sin(t*f*2.3+ph*1.7)))}x.lineTo(W,H);x.closePath();x.fillStyle=col;x.fill()};
+ if(k==='hills'){dark?sky('#0f2233','#28506a'):sky('#8ec5e8','#e6f2ee');const C=dark?['#1f4a55','#1a3f3f','#142f2c','#0d201d']:['#9fcfc4','#6fb59f','#3f917a','#24705c'];C.forEach((q,i)=>ridge(.48+i*.13,.055,4+i,i*1.9+.4,q))}
+ else if(k==='dusk'){dark?sky('#1b1637','#6b3452'):sky('#6d6bb8','#f6b8a0');x.fillStyle=dark?'#e8a27c':'#ffe3c2';x.beginPath();x.arc(W*.7,H*.52,H*.075,0,7);x.fill();const C=dark?['#472a4d','#2f1f3d','#1c142a']:['#b9799c','#80548a','#4d3a6c'];C.forEach((q,i)=>ridge(.6+i*.13,.05,3.4+i*1.3,i*2.3+1,q))}
+ else if(k==='sand'){dark?sky('#2a241d','#4a3d2e'):sky('#f3e7d3','#e3c9a2');const C=dark?['#5a4833','#443625','#30261a']:['#ddbd8f','#cfa873','#bd905a'];C.forEach((q,i)=>ridge(.55+i*.16,.07,2.6+i*.8,i*1.4+2,q))}
+ else{x.fillStyle=dark?'#0d2a4a':'#2f6ea8';x.fillRect(0,0,W,H);const u=W/64;for(let i=0;i<=64;i++){x.strokeStyle='rgba(255,255,255,'+(i%4?.10:.22)+')';x.lineWidth=Math.max(.5,W/2560*(i%4?1:1.6));x.beginPath();x.moveTo(i*u,0);x.lineTo(i*u,H);x.stroke();if(i*u<=H){x.beginPath();x.moveTo(0,i*u);x.lineTo(W,i*u);x.stroke()}}}
+ return c}
+/* own picture: kept on this computer only */
+const lkDB=()=>new Promise((res,rej)=>{const r=indexedDB.open('takeoffdesk-look',1);r.onupgradeneeded=()=>r.result.createObjectStore('pic');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function lkPut(b){const d=await lkDB();return new Promise((res,rej)=>{const t=d.transaction('pic','readwrite');t.objectStore('pic').put(b,'own');t.oncomplete=()=>{d.close();res()};t.onerror=()=>{d.close();rej(t.error)}})}
+async function lkGet(){const d=await lkDB();return new Promise((res,rej)=>{const q=d.transaction('pic').objectStore('pic').get('own');q.onsuccess=()=>{d.close();res(q.result||null)};q.onerror=()=>{d.close();rej(q.error)}})}
+const lkImg=blob=>new Promise((res,rej)=>{const u=URL.createObjectURL(blob),i=new Image();i.onload=()=>{res(i);setTimeout(()=>URL.revokeObjectURL(u),5000)};i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('this picture type cannot be shown'))};i.src=u});
+function lkFit(i,max){const w=i.naturalWidth||i.width,h=i.naturalHeight||i.height,s=Math.min(1,max/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,c.width,c.height);return c}
+const lkBlob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
+/* soft copy for behind the panels (WebKit has no canvas blur, so it is done on a small copy) */
+function lkBlur(src,dark){const W=192,H=Math.max(24,Math.round(192*src.height/src.width));const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(src,0,0,W,H);const d=x.getImageData(0,0,W,H);let a=Float32Array.from(d.data),b=new Float32Array(a.length);const R=6;const pass=(A,B,n,m,sn,sm)=>{for(let j=0;j<m;j++)for(let ch=0;ch<3;ch++){let s=0;for(let i=-R;i<=R;i++)s+=A[(j*sm+Math.max(0,Math.min(n-1,i))*sn)*4+ch];for(let i=0;i<n;i++){B[(j*sm+i*sn)*4+ch]=s/(2*R+1);s+=A[(j*sm+Math.min(n-1,i+R+1)*sn)*4+ch]-A[(j*sm+Math.max(0,i-R)*sn)*4+ch]}}};for(let k=0;k<3;k++){pass(a,b,W,H,1,W);pass(b,a,H,W,W,1)}
+ let lo=[255,255,255],hi=[0,0,0],l0=9,h0=-1;for(let i=0;i<W*H;i++){const z=dark?16:255,p=[0,1,2].map(q=>a[i*4+q]*.62+z*.38);/* leaned towards the light or dark panels */const l=lumOf(p);if(l<l0){l0=l;lo=p}if(l>h0){h0=l;hi=p}for(let q=0;q<3;q++)d.data[i*4+q]=p[q];d.data[i*4+3]=255}x.putImageData(d,0,0);return {c,lo,hi}}
+/* the strongest colour of the picture */
+function lkPalette(src){const c=document.createElement('canvas');c.width=64;c.height=40;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,64,40);const d=x.getImageData(0,0,64,40).data;const B=Array.from({length:24},()=>({w:0,x:0,y:0,s:0,l:0}));for(let i=0;i<d.length;i+=4){const [h,s,l]=rgbHSL([d[i],d[i+1],d[i+2]]);if(s<.16||l<.08||l>.94)continue;const w=s*(1-Math.abs(l-.5));const b=B[Math.floor(h/15)%24];const r=h*Math.PI/180;b.w+=w;b.x+=Math.cos(r)*w;b.y+=Math.sin(r)*w;b.s+=s*w;b.l+=l*w}
+ const S2=B.map((b,i)=>b.w+.5*(B[(i+1)%24].w+B[(i+23)%24].w));const i=S2.indexOf(Math.max(...S2)),b=B[i];if(!(b.w>1))return null;const h=(Math.atan2(b.y,b.x)*180/Math.PI+360)%360,s=Math.max(.45,Math.min(.8,b.s/b.w*1.15)),l=Math.max(.36,Math.min(.5,b.l/b.w));const f=n=>{const k=(n+h/30)%12;return 255*(l-s*Math.min(l,1-l)*Math.max(-1,Math.min(k-3,9-k,1)))};return lkSafe(lkHex([f(0),f(8),f(4)]))}
+async function lkDesktop(){if(!IS_TAURI)throw new Error('the desktop picture can be read only in the installed app');const b=await tInvoke('desktop_wallpaper');const u=b instanceof ArrayBuffer?new Uint8Array(b):Uint8Array.from(b||[]);if(u.length<200)throw new Error('no desktop picture was found (a plain colour or a moving wallpaper)');return lkImg(new Blob([u]))}
+async function lookLoad(force){const k=SET.lkWall||'none',job=++LOOK.busy;if(k==='none'||!lkModern()){LOOK.kind='none';LOOK.pal=null;LOOK.sig='';lookApply();return true}
+ const dark=lkDark();let sig=k+dark;if(k==='desktop'&&IS_TAURI){try{sig+='|'+await tInvoke('desktop_wallpaper_sig')}catch(e){}}if(k==='own')sig+='|'+(SET.lkOwn||0);if(!force&&sig===LOOK.sig&&LOOK.kind===k){lookApply();return true}
+ try{let src;if(k==='desktop')src=lkFit(await lkDesktop(),2560);else if(k==='own'){const b=await lkGet();if(!b)throw new Error('choose a picture first');src=lkFit(await lkImg(b),2560)}else src=lkPaint(k,1920,1200,dark);if(job!==LOOK.busy)return true;
+  const B=lkBlur(src,dark),sh=await lkBlob(src,'image/jpeg',.88),bl=await lkBlob(B.c,'image/png');if(job!==LOOK.busy)return true;const old=[LOOK.sharp,LOOK.blur];LOOK.sharp=URL.createObjectURL(sh);LOOK.blur=URL.createObjectURL(bl);LOOK.kind=k;LOOK.sig=sig;LOOK.lo=B.lo;LOOK.hi=B.hi;LOOK.pal=lkPalette(src);lookApply();setTimeout(()=>old.forEach(u=>u&&URL.revokeObjectURL(u)),1500);return true}
+ catch(e){console.warn('wallpaper',e);LOOK.kind='none';LOOK.sig='';LOOK.pal=null;lookApply();LOOK.err=String(e.message||e);return false}}
+const lkAccent=()=>{const c=SET.lkColor||'system';if(c==='wall'&&LOOK.pal)return LOOK.pal;if(c==='own'&&hexRGB(SET.lkOwnColor))return lkSafe(SET.lkOwnColor);return LOOK.sys};
+function lookApply(){const r=document.documentElement,on=lkModern()&&LOOK.kind!=='none';const a=lkAccent();if(a&&lkModern())r.style.setProperty('--sys',a);else if(!LOOK.sys)r.style.removeProperty('--sys');else r.style.setProperty('--sys',LOOK.sys);
+ r.classList.toggle('wp',on);if(on)r.classList.remove('vib');else r.classList.toggle('vib',IS_TAURI&&IS_MAC&&lkModern());
+ if(on){const dark=lkDark();const calm=matchMedia('(prefers-reduced-transparency: reduce)').matches;const T=dark?[34,34,37]:[247,247,249],txt=dark?[200,200,206]:[74,74,80];let al=calm||SET.lkGlass==='solid'?1:SET.lkGlass==='clear'?.5:.74;/* more tint where the picture would make small text hard to read */const w=dark?LOOK.hi:LOOK.lo;while(al<1&&lkCon(txt,T.map((v,i)=>v*al+w[i]*(1-al)))<4.6)al+=.02;al=Math.min(1,al);LOOK.alpha=al;
+  r.style.setProperty('--wpS',`url("${LOOK.sharp}")`);r.style.setProperty('--wpB',`url("${LOOK.blur}")`);r.style.setProperty('--wpT',`rgba(${T.join(',')},${al.toFixed(2)})`);r.style.setProperty('--wpV',dark?'rgba(18,18,20,.30)':'rgba(255,255,255,.10)')}
+ else for(const p of ['--wpS','--wpB','--wpT','--wpV'])r.style.removeProperty(p);draw()}
+loadAccent=async function(){if(!IS_TAURI)return;try{const c=await tInvoke('system_accent');if(c&&/^#[0-9a-f]{6}$/i.test(c)){LOOK.sys=c;const a=lkAccent();if(a)document.documentElement.style.setProperty('--sys',a)}}catch(e){}};
+{const _ap=applyUI;applyUI=function(m){_ap(m);lookLoad()};$('#ui').onchange=e=>{applyUI(e.target.value);if(document.body.dataset.view==='set'&&S.setSec==='look')renderSettings()}}
+if(mqDark&&mqDark.addEventListener)mqDark.addEventListener('change',()=>{if(S.ui==='system')applyUI('system')});
+let lookAt=Date.now();addEventListener('focus',()=>{if(SET.lkWall==='desktop'&&Date.now()-lookAt>20000){lookAt=Date.now();lookLoad()}});
+/* ---- one-colour ribbon icons ---- */
+setIconStyle=function(v){SET.iconStyle=v;saveSET();const r=document.documentElement;untileRibbon();TILES.clear();r.classList.toggle('tiles',v!=='classic');r.classList.toggle('mono',v==='mono');if(v!=='classic')tileRibbon()};
+document.documentElement.classList.toggle('mono',SET.iconStyle==='mono');if(SET.iconStyle==='mono')setIconStyle('mono');
+/* ---- Settings › Appearance ---- */
+SETS.splice(2,0,['look','Appearance']);
+const lkThumb=k=>LOOK.thumbs[k+lkDark()]||(LOOK.thumbs[k+lkDark()]=lkPaint(k,192,120,lkDark()).toDataURL('image/jpeg',.8));
+function lookHTML(){const ui=$('#ui').value,classic=!['system','light','dark'].includes(ui),col=SET.lkColor||'system',wall=SET.lkWall||'none',glass=SET.lkGlass||'medium',ico=SET.iconStyle||'tile';const seg=(k,v,L)=>`<div class="lkseg" role="group">${L.map(([a,t])=>`<button type="button" data-lk="${k}" data-v="${a}" aria-pressed="${a===v}">${t}</button>`).join('')}</div>`;
+ const sw=(v,bg,t)=>`<button type="button" class="lksw" data-lk="color" data-v="${v}" title="${t}" aria-label="${t}" aria-pressed="${col==='own'&&(SET.lkOwnColor||'').toLowerCase()===v}" style="background:${bg}"></button>`;
+ const own=okColor(SET.lkOwnColor)?SET.lkOwnColor:'#2f8f4e';const cur=k=>k!=='none'&&k===wall&&LOOK.kind===k?`background-image:var(--wpS)`:'';
+ return `<h2>Appearance</h2><p>How TakeoffDesk looks on this computer. The drawing sheet and your takeoff colours never change.</p>
+ <h3>Mode</h3>${seg('ui',classic?'':ui,[['system','Auto — match '+(IS_MAC?'Mac':'Windows')],['light','Light'],['dark','Dark']])}
+ <label class="fld lkcl"><span>Classic colour schemes</span><select data-lk="ui"><option value="">—</option>${[['green','Green'],['greendark','Green dark'],['blue','Blue'],['gray','Gray']].map(([v,t])=>`<option value="${v}"${ui===v?' selected':''}>${t}</option>`).join('')}</select></label>
+ ${classic?'<p class="help">Classic schemes have their own fixed colours. Choosing a colour or wallpaper below switches back to Auto.</p>':''}
+ <h3>Colour</h3>${seg('color',classic?'':col,[['system','System colour'],['wall','From the wallpaper']])}<div class="lksws">${LK_ACC.map(c=>sw(c,c,'Use '+c)).join('')}<label class="lkpick${col==='own'&&!LK_ACC.includes((SET.lkOwnColor||'').toLowerCase())?' on':''}">Any colour <input type="color" data-lk="own" value="${own}"></label></div>
+ ${col==='wall'&&!LOOK.pal?`<p class="help">${wall==='none'?'Choose a wallpaper below first — until then the system colour is used.':'This picture has no strong colour, so the system colour is used.'}</p>`:''}
+ <h3>Wallpaper</h3><div class="lkwalls">${LK_WALLS.map(([k,t])=>`<button type="button" class="lkw" data-lk="wall" data-v="${k}" aria-pressed="${k===wall&&!classic}"><i class="lkw-${k}" style="${['hills','dusk','blueprint','sand'].includes(k)?`background-image:url(${lkThumb(k)})`:cur(k)}">${k==='none'?'':k==='desktop'&&!cur(k)?svgI('local'):k==='own'&&!cur(k)?'+':''}</i><span>${t}</span></button>`).join('')}</div><input type="file" id="lkFile" accept="image/*" hidden>
+ ${wall==='own'&&SET.lkOwn?'<button type="button" class="b sm" data-lk="pick">Choose another picture…</button>':''}
+ ${LOOK.err&&wall!=='none'&&LOOK.kind==='none'&&!classic?`<p class="help lkerr">The wallpaper could not be used: ${esc(LOOK.err)}. Choose another one, or use My picture.</p>`:''}
+ <p class="help">Shown around the drawing and softly behind the panels. Pictures stay on this computer.</p>
+ <h3>Panel glass</h3>${seg('glass',glass,[['solid','Solid'],['medium','Medium'],['clear','Clear']])}<p class="help">${wall==='none'||classic?'Works together with a wallpaper.':'Panels get a little more solid by themselves where the picture would make text hard to read.'}</p>
+ <h3>Ribbon icons</h3>${seg('icon',ico,[['tile','Colourful'],['mono','One colour'],['classic','Classic']])}
+ <p style="margin-top:18px"><button type="button" class="b" data-lk="reset">Back to the original look</button></p>`}
+{const _rs=renderSettings;renderSettings=function(){_rs.apply(this,arguments);const b=$('#setBody');if(S.setSec==='look'){const y=b.parentNode.scrollTop;b.innerHTML=lookHTML();b.parentNode.scrollTop=y}
+ if(S.setSec==='interface'){const u=b.querySelector('[data-live=ui]');if(u&&u.closest('label'))u.closest('label').outerHTML='<p><button type="button" class="b sm" data-lkgo>Colours, wallpaper and icons…</button></p>';const i=b.querySelector('#icoStyle');if(i)i.closest('label').remove()}}}
+async function lookSet(k,v){const classic=!['system','light','dark'].includes($('#ui').value);const modern=()=>{if(classic){$('#ui').value='system';S.ui='system';applyUI('system')}};LOOK.err='';
+ if(k==='ui'){if(!v)return;$('#ui').value=v;applyUI(v)}
+ else if(k==='color'){if(v[0]==='#'){SET.lkColor='own';SET.lkOwnColor=v}else SET.lkColor=v;saveSET();modern();lookApply()}
+ else if(k==='wall'){if(v==='own'&&!SET.lkOwn){$('#lkFile').click();return}SET.lkWall=v;saveSET();modern();await lookLoad(true)}
+ else if(k==='glass'){SET.lkGlass=v;saveSET();lookApply()}
+ else if(k==='icon')setIconStyle(v);
+ else if(k==='reset'){for(const q of ['lkColor','lkOwnColor','lkWall','lkGlass'])delete SET[q];saveSET();setIconStyle('tile');$('#ui').value='system';applyUI('system');await lookLoad(true);if(!LOOK.sys)document.documentElement.style.removeProperty('--sys')}
+ if(document.body.dataset.view==='set'&&S.setSec==='look')renderSettings()}
+$('#setBody').addEventListener('click',e=>{const t=e.target.closest('button[data-lk],[data-lkgo]');if(!t)return;if(t.dataset.lkgo!=null){S.setSec='look';renderSettings();return}if(t.dataset.lk==='pick'){$('#lkFile').click();return}lookSet(t.dataset.lk,t.dataset.v)});
+$('#setBody').addEventListener('change',async e=>{const t=e.target;if(t.id==='lkFile'){const f=t.files&&t.files[0];if(!f)return;try{const c=lkFit(await lkImg(f),2560);await lkPut(await lkBlob(c,'image/jpeg',.88));SET.lkOwn=Date.now();saveSET();await lookSet('wall','own')}catch(er){console.warn(er);toast('Could not use this picture: '+(er.message||er))}return}
+ if(t.dataset.lk==='own')lookSet('color',t.value.toLowerCase());else if(t.tagName==='SELECT'&&t.dataset.lk==='ui')lookSet('ui',t.value)});
+$('#setBody').addEventListener('input',e=>{if(e.target.dataset.lk==='own')document.documentElement.style.setProperty('--sys',lkSafe(e.target.value))});
+/* View tab button */
+RIC.look='<rect x="4" y="6" width="24" height="17" rx="2.5" fill="#fff" stroke="#0f766e" stroke-width="2"/><path d="M6 21l6-7 5 5 3-3 6 5z" fill="#2f9e8f"/><circle cx="21" cy="11.5" r="2.2" fill="#f2a93b"/><path d="M12 27h8" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/>';
+{const g=document.querySelector('.ribbon[data-panel=view] .btns');if(g&&!$('#bLook')){g.insertAdjacentHTML('afterbegin',`<button class="rbtn" id="bLook" data-ic="look" title="Colour, wallpaper, panel glass and icon style">${svgI('look')}<span>Appearance</span></button>`);onB('bLook',()=>{S.setSec='look';showTab('set')});if((SET.iconStyle||'tile')!=='classic')tileRibbon()}}
+lookLoad();
+Object.assign(window.__tkd||{},{LOOK,lookLoad,lookApply,lookSet,lkPalette,lkSafe});
 /* ---------- start ---------- */
 addDemo();setPage(S.pages[0]);renderAll();
 banner(`<b>Sample plan at 1:50.</b><span class="mute">Try A (area), L (linear), C (count) — the green box is endpoint snap.</span><button class="b pri" data-bn="newjob">New job</button><button class="b" data-bn="openjob">Open job</button><button class="b" data-bn="clear">Clear sample</button>`,{newjob(){openNewJob()},openjob(){openJobDialog()},clear(){clearSample();renderAll()}});

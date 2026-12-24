@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.7 — 2026-12-24
+A new **Appearance** page (Settings › Appearance, or View › Appearance). Nothing changes until you choose it.
+- **Colour:** follow the Mac or Windows accent colour, take the colour from the wallpaper, or pick any colour.
+- **Wallpaper:** your desktop picture, one of four built-in ones, or your own picture. It shows around the drawing and softly behind the ribbon and panels. If you change the desktop picture, TakeoffDesk follows. Pictures stay on this computer.
+- **Panel glass:** solid, medium or clear. Panels become more solid by themselves where a picture would make text hard to read.
+- **Ribbon icons:** colourful, one colour (your chosen colour) or classic.
+- The drawing sheet stays white and takeoff colours never change. **Back to the original look** undoes everything.
+- Fixed: some ribbon icons that appear in two tabs were washed out.
+
 ## 3.6 — 2026-12-24
 Auto tools that work on drawings with no wall legend, no hatch and no page scale — tested on a full apartment floor.
 - **Walls without a legend:** a wall is found from its two drawn faces, whatever CAD layer they are on. Finish lines, furniture, counters, ducts and concrete are left out. Walls are listed by measured thickness (100, 150, 200 mm…); you name each thickness once and the name stays for the whole job.
