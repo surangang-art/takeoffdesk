@@ -11,6 +11,7 @@ Auto tools that work on drawings with no wall legend, no hatch and no page scale
 - **Area by Hatch** lists the hatches found on the plan when the sheet has no legend.
 - **Understanding panel:** says what was understood and what was not, and shows the walls, doors and rooms it found on the drawing.
 - **Check this sheet with Claude** (optional, with your own API key): Claude looks at the sheet and suggests corrections to room names, wall names and layers. You choose which to use; it never changes a measured quantity.
+- **Missing lines fixed:** a long CAD path that arrived in two parts lost its first part, so a few lines per sheet were missing from every auto tool. All lines are now read.
 - Layers from bound CAD references are merged under one name (*FLOOR_12$0$A-WALL* is *A-WALL*). Every sheet is scanned again once.
 
 ## 3.5 — 2026-12-22

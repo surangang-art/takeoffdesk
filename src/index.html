@@ -5056,7 +5056,7 @@ async function pageGeom(pg){if(pg.geom)return pg.geom;if(pg.kind!=='pdf'||!pdfjs
  const grow=()=>{cap*=2;const g=(A,T)=>{const b=new T(cap);b.set(A);return b};X1=g(X1,Float32Array);Y1=g(Y1,Float32Array);X2=g(X2,Float32Array);Y2=g(Y2,Float32Array);LW=g(LW,Float32Array);LA=g(LA,Uint16Array);CO=g(CO,Uint32Array);FL=g(FL,Uint8Array);CU=g(CU,Uint8Array);PA=g(PA,Uint32Array)};
  const layers=['(none)'],lidx=new Map([['(none)',0]]);const lay=name=>{if(!lidx.has(name)){lidx.set(name,layers.length);layers.push(name)}return lidx.get(name)};
  const cols=[],cidx=new Map();const col=h=>{if(!cidx.has(h)){cidx.set(h,cols.length);cols.push(h)}return cidx.get(h)};
- const fills=[];let m=[1,0,0,1,0,0];const st=[];const mk=[];let sc='#000000',fc='#000000',lw=0,pid=0,hasOC=false;
+ const fills=[];let m=[1,0,0,1,0,0];const st=[];const mk=[];let sc='#000000',fc='#000000',lw=0,pid=0,hasOC=false,pend=null;
  const P=(x,y)=>apT(apT([x,y],m),vt);const curL=()=>{for(let i=mk.length-1;i>=0;i--)if(mk[i]!=null)return mk[i];return 0};
  const ocName=p=>{if(!p)return null;const id=p.id||(p.ids&&p.ids[0])||p;try{const g=oc&&oc.getGroup&&oc.getGroup(id);if(g&&g.name)return g.name}catch(e){}return typeof id==='string'?id:null};
  const PAINT=new Set([O.stroke,O.closeStroke,O.fill,O.eoFill,O.fillStroke,O.eoFillStroke,O.closeFillStroke,O.closeEOFillStroke,O.endPath]);
@@ -5068,11 +5068,11 @@ async function pageGeom(pg){if(pg.geom)return pg.geom;if(pg.kind!=='pdf'||!pdfjs
   else if(fn===O.setStrokeRGBColor)sc=hexOf(a);else if(fn===O.setFillRGBColor)fc=hexOf(a);
   else if(fn===O.setStrokeGray)sc=hexOf([a[0]*255,a[0]*255,a[0]*255]);else if(fn===O.setFillGray)fc=hexOf([a[0]*255,a[0]*255,a[0]*255]);
   else if(fn===O.setLineWidth)lw=+a[0]||0;
-  else if(fn===O.constructPath){const paint=typeof a[0]==='number'?a[0]:ol.fnArray[i+1];if(!PAINT.has(paint)||paint===O.endPath)continue;
+  else if(fn===O.constructPath){const paint=typeof a[0]==='number'?a[0]:ol.fnArray[i+1];if(paint===O.constructPath){pend=(pend||[]).concat(pathOps(a,O));continue}const ops0=pend;pend=null;if(!PAINT.has(paint)||paint===O.endPath)continue;
    const stroke=paint===O.stroke||paint===O.closeStroke||paint===O.fillStroke||paint===O.eoFillStroke||paint===O.closeFillStroke||paint===O.closeEOFillStroke;const fill=!stroke||paint===O.fillStroke||paint===O.eoFillStroke||paint===O.closeFillStroke||paint===O.closeEOFillStroke;
    const L=curL(),C=col(stroke?sc:fc),k=Math.sqrt(Math.abs((m[0]*m[3]-m[1]*m[2])*(vt[0]*vt[3]-vt[1]*vt[2]))),W=lw*k;pid++;
    let cur=null,start=null,poly=fill?[]:null;const add=(p,q,cv)=>{if(n>=cap)grow();X1[n]=p[0];Y1[n]=p[1];X2[n]=q[0];Y2[n]=q[1];LW[n]=W;LA[n]=L;CO[n]=C;FL[n]=stroke?0:1;CU[n]=cv?1:0;PA[n]=pid;n++};
-   for(const q of pathOps(a,O)){const t=q[0];
+   for(const q of ops0?ops0.concat(pathOps(a,O)):pathOps(a,O)){const t=q[0];
     if(t==='M'){cur=P(q[1],q[2]);start=cur;if(poly&&poly.length>2){fills.push({pts:poly,lay:L,col:col(fc)});}if(poly)poly=[cur]}
     else if(t==='L'){const p=P(q[1],q[2]);if(cur)add(cur,p);cur=p;if(poly)poly.push(p)}
     else if(t==='C'){const p0=cur,c1=P(q[1],q[2]),c2=P(q[3],q[4]),p=P(q[5],q[6]);if(p0){let prev=p0;for(let s=1;s<=4;s++){const u=s/4,v=1-u;const pt=[v*v*v*p0[0]+3*v*v*u*c1[0]+3*v*u*u*c2[0]+u*u*u*p[0],v*v*v*p0[1]+3*v*v*u*c1[1]+3*v*u*u*c2[1]+u*u*u*p[1]];add(prev,pt,1);prev=pt;if(poly)poly.push(pt)}}cur=p}
@@ -6030,7 +6030,7 @@ function faceLayers(G,prof){const role=new Map(prof.layers.map(l=>[l.base,l.role
   side:R.map(x=>x.r==='other'&&!/FLOR|FLOOR|CEIL|FIX|CASE|SHOWER|PROP|HDLN|OVHD|HIDD|DETL|CALLOUT|AREA|TTLB|KIT|HATCH/i.test(x.b)?1:0)}}
 /* straight lines joined into whole faces: {o,u,lo,hi} */
 function lineFaces(G,ids,k,minL){const eps=Math.max(0.003/k,0.08),bk=new Map();const seen=new Set();for(const s of ids){let ax=G.x1[s],ay=G.y1[s],bx=G.x2[s],by=G.y2[s];const l=Math.hypot(bx-ax,by-ay);if(l*k<minL)continue;{const st=Math.abs(ax-bx)<Math.abs(ay-by)*0.0045;if(st?ay>by:ax>bx)[ax,ay,bx,by]=[bx,by,ax,ay]}const key=[ax,ay,bx,by].map(v=>Math.round(v*4)).join();if(seen.has(key))continue;seen.add(key);let an=Math.atan2(by-ay,bx-ax);const deg=Math.round(an*180/Math.PI*2)/2;if(!bk.has(deg))bk.set(deg,[]);bk.get(deg).push([ax,ay,bx,by,l])}
- const out=[];for(const [deg,L] of bk){const a=L.reduce((m,s)=>s[4]>m[4]?s:m);const u=[(a[2]-a[0])/a[4],(a[3]-a[1])/a[4]],N=[-u[1],u[0]];const R=L.map(s=>({v:((s[0]+s[2])*N[0]+(s[1]+s[3])*N[1])/2,lo:Math.min(s[0]*u[0]+s[1]*u[1],s[2]*u[0]+s[3]*u[1]),hi:Math.max(s[0]*u[0]+s[1]*u[1],s[2]*u[0]+s[3]*u[1])})).sort((p,q)=>p.v-q.v);
+ const out=[];for(const [deg,L] of bk){/* the direction most of the length runs in, not that of one long line */const an=L.map(s=>[Math.atan2(s[3]-s[1],s[2]-s[0]),s[4]]).sort((p,q)=>p[0]-q[0]);let hf=an.reduce((t,q)=>t+q[1],0)/2,th=an[0][0];for(const q of an){hf-=q[1];th=q[0];if(hf<=0)break}for(const z of [0,Math.PI/2])if(Math.abs(th-z)<0.0018)th=z;const u=[Math.cos(th),Math.sin(th)],N=[-u[1],u[0]];const R=L.map(s=>({v:((s[0]+s[2])*N[0]+(s[1]+s[3])*N[1])/2,lo:Math.min(s[0]*u[0]+s[1]*u[1],s[2]*u[0]+s[3]*u[1]),hi:Math.max(s[0]*u[0]+s[1]*u[1],s[2]*u[0]+s[3]*u[1])})).sort((p,q)=>p.v-q.v);
   let i=0;while(i<R.length){let j=i;while(j<R.length&&R[j].v-R[i].v<=eps*1.6)j++;const g=R.slice(i,j).sort((p,q)=>p.lo-q.lo);let c=null;for(const r of g){if(c&&r.lo<=c.hi+eps*2){if(r.hi>c.hi)c.hi=r.hi;c.v=(c.v*c.w+r.v*(r.hi-r.lo))/(c.w+r.hi-r.lo);c.w+=r.hi-r.lo}else{c={v:r.v,lo:r.lo,hi:r.hi,w:r.hi-r.lo,u,N,deg};out.push(c)}}i=j}}
  return out}
 /* solid concrete from the structure layers */
