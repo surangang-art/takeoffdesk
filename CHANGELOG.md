@@ -2,7 +2,7 @@
 
 ## 3.9 — 2026-12-26
 Measuring on the drawing works like PlanSwift.
-- **Dimension:** the length shows while you move the mouse, with large blue text and solid red arrows turned along the line. They belong to the drawing, so they grow and shrink with zoom and print with the page. Colours, size and decimals: Settings › Annotations, or right-click a dimension.
+- **Dimension:** the length shows while you move the mouse, with large blue text and solid red arrows turned along the line. They belong to the drawing, so they grow and shrink with zoom and print with the page. Colours, size and decimals: Settings › Annotations, or right-click a dimension. **Home › Dimension** now draws this dimension; on a page without a scale it still sets the scale.
 - **Box beside the cursor:** "Click next point", the live length and the live area or total.
 - **Live quantities:** the list, the legend and the item panel change while you draw or drag a corner. A red dot marks the item being drawn; the line you are placing is thick blue.
 - **Rest the mouse on a shape** to see its name, quantity, perimeter, points and the item total.
