@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.9 — 2026-12-26
+Measuring on the drawing works like PlanSwift.
+- **Dimension:** the length shows while you move the mouse, with large blue text and solid red arrows turned along the line. They belong to the drawing, so they grow and shrink with zoom and print with the page. Colours, size and decimals: Settings › Annotations, or right-click a dimension.
+- **Box beside the cursor:** "Click next point", the live length and the live area or total.
+- **Live quantities:** the list, the legend and the item panel change while you draw or drag a corner. A red dot marks the item being drawn; the line you are placing is thick blue.
+- **Rest the mouse on a shape** to see its name, quantity, perimeter, points and the item total.
+- **Right-click a shape:** Properties, Hide, Move (from point to point, with snap), Lock, Show Label, Add More Points, New Section, Subtract by points or by box, Add Point, Add Arc Point, Delete Point, Copy, Paste, Delete, Order, Send Data, Go To Item in Estimating or Takeoff Summary, Continue With.
+- **Look:** strong solid colours that let the lines and text of the drawing show through, and a red dotted outline with white corner boxes on the selected shape. The light colours of before: Settings › Takeoff Tools › Look on the drawing › Classic.
+- **The drawing moves by itself** when the mouse reaches its edge while you measure.
+- **Legend:** symbol, name, blue quantity and colour box. Click it, then drag a corner to resize it.
+- **Properties › Form:** a small window with name, colour and fill type. **Form Layout** chooses what it shows.
+- **Fixed:** submenus such as Continue With closed before you could click in them.
+
 ## 3.8 — 2026-12-24
 Exact outlines, and the real scale of the sheet.
 - **Edges on the drawn lines:** areas found by the auto tools are no longer traced from the hatch. Every edge sits on a line of the drawing and there is a corner only where two lines meet — a rectangle has 4 points, an L-shape 6, a round column is a circle. Used by Columns & Concrete, Area by Hatch and Auto Rooms.
