@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0 — 2026-12-27
+Correct quantities.
+- **Windows in Walls & Openings:** glazing drawn on its own layer is found and counted by width. Type the window height once: a window drawn over a running wall is taken out of the wall area; where the wall stops at the window, the wall above and below it is added.
+- **Block type that changes with height:** notes such as "Solid block @ after 1200mm" are read with their arrow. Choose what the note means and the wall is made as two items, one below and one above that level. By hand: right-click a wall › More › Split by Height.
+- **Correct an auto result before you create it:** click a shape in the preview, then drag a corner or a side (it snaps to the drawing), **Join** it with its neighbour, **Split** it in two, delete it or give it another name. Undo works inside the preview.
+- **Shorter Home tab:** it now fits a laptop screen. The markup tools have their own **Markup** tab; Offset and Email Job are on Tools, Zoom In and Out on View, Excel Link and Template on Estimating. To have everything on Home as before: Settings › Interface › Show every tool on the Home tab.
+- PDFs that write the line width or colour between a line and its paint command are now read by the auto tools.
+
 ## 3.9 — 2026-12-26
 Measuring on the drawing works like PlanSwift.
 - **Dimension:** the length shows while you move the mouse, with large blue text and solid red arrows turned along the line. They belong to the drawing, so they grow and shrink with zoom and print with the page. Colours, size and decimals: Settings › Annotations, or right-click a dimension. **Home › Dimension** now draws this dimension; on a page without a scale it still sets the scale.
