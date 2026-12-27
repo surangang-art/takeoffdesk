@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.1 — 2026-12-27
+Reports a QS can hand over.
+- **Measurement sheet** (Reports › QS Reports): every quantity with page, location, number × length × width × height, deductions in red and the total. Straight-sided floors are cut into rectangles you can check by hand. The location is the room (or the rooms on both sides of a wall) and can be typed over. The lines always add up to the takeoff. In Excel with live formulas, and in PDF.
+- **Room finishes:** floor, skirting, walls and ceiling of each room, with doors and windows taken out. Type the finish of each room, copy it down, then make the schedule (Excel, PDF) or one takeoff item for each finish. Openings under 0.5 m² are not taken out unless you change the limit.
+- **Print sign-off sheet** in the QA Checklist works again.
+
 ## 4.0 — 2026-12-27
 Correct quantities.
 - **Windows in Walls & Openings:** glazing drawn on its own layer is found and counted by width. Type the window height once: a window drawn over a running wall is taken out of the wall area; where the wall stops at the window, the wall above and below it is added.
