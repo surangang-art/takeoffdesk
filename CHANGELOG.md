@@ -2,7 +2,8 @@
 
 ## 5.0 — 2026-12-27
 A fresh look.
-- **Start screen:** TakeoffDesk opens with your jobs as cards, each with a picture of its drawing, when you last worked on it and how many pages are measured. Search, New job and Open drawings are there too. The house button brings you back to it. A short opening animation runs first.
+- **Start screen:** TakeoffDesk opens with your jobs as cards, each with a picture of its drawing, when you last worked on it and how many pages are measured. Search, New job and Open drawings are there too. The house button brings you back to it.
+- **Opening:** a small plan is drawn, **TakeoffDesk by Suranga** appears, and it fades softly into your jobs. A click or a key goes on at once. The window no longer opens empty.
 - **Three styles:** Clean light, Graphite dark and Warm paper. One click changes everything together. Version 5 asks for your choice the first time it opens; later: Settings › Appearance.
 - **Slim toolbar:** one low row on top, and the drawing tools in a small bar on the drawing (bottom, top or left side). **More** shows the other Home tools. Fit Page keeps the sheet clear of the bar.
 - **PlanSwift-style toolbar:** still there. Choose it on the first opening, or in Settings › Appearance › Toolbar.

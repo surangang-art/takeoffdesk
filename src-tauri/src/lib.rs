@@ -53,6 +53,7 @@ fn hand_over(app: &tauri::AppHandle, files: Vec<String>) {
     }
     let _ = app.emit("open-files", ());
     if let Some(w) = app.get_webview_window("main") {
+        let _ = w.show();
         let _ = w.unminimize();
         let _ = w.set_focus();
     }
@@ -238,6 +239,7 @@ pub fn run() {
             let files = openable(argv.into_iter().skip(1).collect(), Some(Path::new(&cwd)));
             if files.is_empty() {
                 if let Some(w) = app.get_webview_window("main") {
+                    let _ = w.show();
                     let _ = w.unminimize();
                     let _ = w.set_focus();
                 }
@@ -281,6 +283,17 @@ pub fn run() {
         ])
         .setup(|app| {
             claude_bridge::start(app.handle().clone());
+            // The page shows the window when its opening picture is ready, so it never opens
+            // empty. If the page cannot do that, the window is shown anyway.
+            let handle = app.handle().clone();
+            std::thread::spawn(move || {
+                std::thread::sleep(std::time::Duration::from_secs(5));
+                if let Some(w) = handle.get_webview_window("main") {
+                    if !w.is_visible().unwrap_or(false) && !w.is_minimized().unwrap_or(false) {
+                        let _ = w.show();
+                    }
+                }
+            });
             Ok(())
         })
         .build(tauri::generate_context!())

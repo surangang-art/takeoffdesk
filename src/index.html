@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23A8EDBE'/><stop offset='1' stop-color='%2322A862'/></linearGradient></defs><rect x='2' y='2' width='60' height='60' rx='14' fill='url(%23g)'/><rect x='12' y='12' width='40' height='40' rx='3' fill='%23fff'/><path d='M18 21h18v10h9v15H18z' fill='%2322A862' fill-opacity='.35' stroke='%2316324A' stroke-width='3' stroke-linejoin='round'/><rect x='42.5' y='28.5' width='6' height='6' rx='1' fill='%23FFB020'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE: a working estimator's tool — dense, calm, exact; nothing decorative.
    IDEA: a site drawing table — white sheet on a grey board, hi-vis tape for what you mark.
@@ -629,18 +629,22 @@ body.cp main{grid-template-columns:var(--lw,300px) minmax(0,1fr) var(--rw,330px)
 </head>
 <body>
 <div id="spl5" hidden aria-hidden="true"><style>
-#spl5{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;pointer-events:none;background:#12363a;animation:splx .45s ease 1.75s forwards}#spl5[hidden]{display:none}
-#spl5.go{animation:splx .35s ease forwards}
-@keyframes splx{to{opacity:0;visibility:hidden}}
-#spl5 .bx{display:grid;justify-items:center;gap:20px}#spl5 svg{width:min(300px,52vw);overflow:visible}
-#spl5 .ln{fill:none;stroke:#f3f7f4;stroke-width:5;stroke-linecap:square;stroke-dasharray:1;stroke-dashoffset:1;animation:spld .7s cubic-bezier(.5,0,.2,1) forwards}
-#spl5 .rm{opacity:0;animation:splf .32s ease forwards}#spl5 .dm{opacity:0;animation:splf .3s ease .95s forwards}
-#spl5 .nm{font:700 30px/1 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;letter-spacing:-.01em;opacity:0;animation:splu .45s cubic-bezier(.2,.8,.2,1) .8s forwards}
-@keyframes spld{to{stroke-dashoffset:0}}@keyframes splf{to{opacity:1}}@keyframes splu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-</style><div class="bx"><svg viewBox="0 0 240 150"><rect class="rm" x="10" y="10" width="118" height="78" fill="#58c08c" style="animation-delay:.5s"/><rect class="rm" x="128" y="10" width="102" height="54" fill="#f2b84b" style="animation-delay:.62s"/><path class="rm" d="M10 88h118V64h102v66H10z" fill="#6fa8dc" style="animation-delay:.74s"/><path class="ln" pathLength="1" d="M10 10h220v120H10z"/><path class="ln" pathLength="1" d="M128 10v78H10" style="animation-delay:.18s"/><path class="ln" pathLength="1" d="M128 64h102" style="animation-delay:.32s"/><g class="dm" stroke="#ffd9a0" stroke-width="2" fill="none"><path d="M10 146h220M10 141v10M230 141v10"/></g></svg><div class="nm">TakeoffDesk</div></div>
+#spl5{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;background:#12363a;color:#fff;cursor:default;animation:splx .9s ease 14s forwards}#spl5[hidden]{display:none}html.spl ::-webkit-scrollbar{display:none}
+#spl5.go{animation:splo 1s cubic-bezier(.45,0,.25,1) forwards;pointer-events:none}#spl5.go .bx{animation:spls 1s cubic-bezier(.45,0,.25,1) forwards}
+@keyframes splx{from{opacity:1}to{opacity:0;visibility:hidden}}@keyframes splo{from{opacity:1}to{opacity:0;visibility:hidden}}@keyframes spls{to{transform:scale(1.045)}}
+#spl5 .bx{display:grid;justify-items:center;text-align:center;will-change:transform}
+/* only movement and opacity: these stay smooth while the app loads behind */
+#spl5 .pl{position:relative;width:300px;height:176px;margin-bottom:30px}#spl5 .pl i{position:absolute;display:block;opacity:0;will-change:transform,opacity}
+#spl5 .w{background:#f3f7f4;border-radius:1px}#spl5 .hx{transform:scaleX(0);transform-origin:0 50%}#spl5 .hr{transform:scaleX(0);transform-origin:100% 50%}#spl5 .vd{transform:scaleY(0);transform-origin:50% 0}#spl5 .vu{transform:scaleY(0);transform-origin:50% 100%}
+#spl5 b,#spl5 span{display:block;opacity:0;will-change:transform,opacity;font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+#spl5 b{font-weight:700;font-size:40px;line-height:1.1;letter-spacing:-.015em}#spl5 span{font-weight:500;font-size:19px;line-height:1.3;margin-top:8px;color:#ffd08a}
+#spl5.run .w{animation:splw .42s cubic-bezier(.5,0,.2,1) var(--d) forwards}#spl5.run .f{animation:splf .5s ease var(--d) forwards}#spl5.run b{animation:splu .7s cubic-bezier(.2,.8,.2,1) .95s forwards}#spl5.run span{animation:splu .7s cubic-bezier(.2,.8,.2,1) 1.2s forwards}
+@keyframes splw{0%{opacity:1}100%{opacity:1;transform:none}}@keyframes splf{to{opacity:1}}@keyframes splu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style><div class="bx"><div class="pl"><i class="f" style="--d:.62s;left:3px;top:3px;width:152px;height:104px;background:#58c08c"></i><i class="f" style="--d:.76s;left:155px;top:3px;width:142px;height:74px;background:#f2b84b"></i><i class="f" style="--d:.9s;left:3px;top:77px;width:294px;height:96px;background:#6fa8dc;clip-path:polygon(0 31%,52% 31%,52% 0,100% 0,100% 100%,0 100%)"></i><i class="w hx" style="--d:0s;left:0;top:0;width:300px;height:6px"></i><i class="w vd" style="--d:.16s;right:0;top:0;width:6px;height:176px"></i><i class="w hr" style="--d:.32s;left:0;bottom:0;width:300px;height:6px"></i><i class="w vu" style="--d:.48s;left:0;top:0;width:6px;height:176px"></i><i class="w vd" style="--d:.3s;left:152px;top:0;width:6px;height:110px"></i><i class="w hr" style="--d:.5s;left:0;top:104px;width:158px;height:6px"></i><i class="w hx" style="--d:.5s;left:152px;top:74px;width:148px;height:6px"></i></div><b>TakeoffDesk</b><span>by Suranga</span></div>
 <script>
-/* shown at once, before the app is ready. It ends by itself even if something goes wrong */
-(function(){try{var s=JSON.parse(localStorage.getItem('tkd:set')||'{}');var t=location.protocol==='file:'&&navigator.webdriver&&!/[?&]v5/.test(location.search);if(t||s.splash===false||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c={graphite:'#15181d',warm:'#5d3a22',clean:'#143a5e'}[s.style5];var e=document.getElementById('spl5');if(c)e.style.background=c;e.hidden=false;window.__spl=Date.now()}catch(x){}})();
+/* the window stays hidden until this picture can be drawn, so it never opens empty */
+(function(){var w=window,show=function(){try{var T=w.__TAURI__;if(T&&T.window)return T.window.getCurrentWindow().show().catch(function(){})}catch(x){}return Promise.resolve()};
+try{var s=JSON.parse(localStorage.getItem('tkd:set')||'{}');var t=location.protocol==='file:'&&navigator.webdriver&&!/[?&]v5/.test(location.search);if(t)return;if(s.splash!==false&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var c={graphite:'#15181d',warm:'#5d3a22',clean:'#143a5e'}[s.style5];var e=document.getElementById('spl5');if(c)e.style.background=c;e.hidden=false;document.documentElement.classList.add('spl');w.__spl={t:0,el:e}}}catch(x){}w.__shown=show()})();
 </script></div>
 <header class="rb">
   <div class="tabs">
@@ -738,7 +742,7 @@ body.cp main{grid-template-columns:var(--lw,300px) minmax(0,1fr) var(--rw,330px)
 <script src="vendor/pdf-lib.min.js"></script>
 <script>window.PDFLib||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"><\/script>')</script>
 <script>window.UTIF||document.write('<script src="https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js"><\/script>')</script>
-<script>
+<script type="text/plain" id="tkdapp">
 {
 const APP_VERSION='5.0.0',APP_BUILD='__BUILD__',REPO='surangang-art/takeoffdesk'; // stamped by scripts/stamp.mjs
 /* ---------- basics ---------- */
@@ -7256,8 +7260,8 @@ makeThumb=function(){const pg=S.pages[0];if(!pg)return '';try{const W=Math.round
 /* a job without a picture gets one as soon as its first page is drawn */
 {const _s=lowCache.set.bind(lowCache);lowCache.set=function(id,v){const r=_s(id,v);if(S.job&&!S.job.thumb&&S.pages[0]&&S.pages[0].id===id){const jb=S.job;setTimeout(()=>{if(S.job===jb&&!jb.thumb)saveJob(true)},900)}return r}}
 bar5();lookApply();
-/* the opening picture ends once the app is ready, but is always seen for a moment */
-function splash5(){const e=document.getElementById('spl5');if(!e||e.hidden)return;const w=Math.max(0,1350-(Date.now()-(window.__spl||0)));setTimeout(()=>{e.classList.add('go');setTimeout(()=>e.remove(),450)},w)}
+/* the opening picture stays long enough to read, then fades softly while the jobs come up. A click or a key goes on at once */
+function splash5(){const q=window.__spl,e=q&&q.el;if(!e||!e.isConnected)return;let d=false;const go=()=>{if(d)return;d=true;removeEventListener('keydown',go,true);const s=$('#start5');if(s&&!s.hidden){s.classList.remove('in');void s.offsetWidth;s.classList.add('in');setTimeout(()=>s.classList.remove('in'),1900)}e.classList.add('go');setTimeout(()=>{e.remove();document.documentElement.classList.remove('spl')},1080)};e.addEventListener('click',go);addEventListener('keydown',go,true);setTimeout(go,Math.max(0,2900-(Date.now()-q.t)))}
 Object.assign(window.__tkd||{},{start5,style5,bar5});
 /* ---------- start ---------- */
 addDemo();setPage(S.pages[0]);renderAll();
@@ -7268,6 +7272,10 @@ if(window.__TAURI__&&__TAURI__.event)__TAURI__.event.listen('open-files',()=>osO
 (async()=>{try{await Store.ready();let last=null;try{last=localStorage.getItem('tkd:lastJob')}catch(e){}if(!V5T&&SET.start5!==false)await start5({boot:true});else if(SET.autoOpen!==false&&last&&(await Store.list()).some(j=>j.id===last))await openJob(last)}catch(e){console.warn(e)}splash5();await osOpen()})();
 if(!pdfjs)setTimeout(()=>toast('PDF engine not loaded — images and TIFs still open'),1500);
 }
+</script>
+<script>
+/* first the opening picture, then the app: the picture has started to move before the work begins */
+(function(){var run=function(){var a=document.getElementById('tkdapp'),s=document.createElement('script');s.textContent=a.textContent;a.remove();document.body.appendChild(s)},q=window.__spl;if(!q)return run();var done=false,go=function(){if(done)return;done=true;q.t=Date.now();q.el.classList.add('run');setTimeout(run,110)};var two=function(){requestAnimationFrame(function(){requestAnimationFrame(go)});setTimeout(go,600)};(window.__shown||Promise.resolve()).then(two,two);setTimeout(go,2500)})();
 </script>
 </body>
 </html>
