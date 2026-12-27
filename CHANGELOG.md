@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.2 — 2026-12-27
+Variations.
+- **Compare Revisions** is new inside. The two sheets are lined up by the texts of the plan (or by long lines), also when the new sheet has another scale or place on the paper. Walls, doors and windows are measured on both, and the ends of each change are found exactly. Green = added, red = omitted; correct them on the drawing before you accept.
+- **Compare your own takeoff:** if you measured the same items on both sheets, the differences come from your own quantities.
+- **Variation report** (Reports › QS Reports): old, omitted, added and new quantity, change, rate and amount for every item. Rates come from your priced takeoff or are typed in the report. Excel with formulas and dimensions; PDF with the marked-up drawing. Several variations in one job, with a total. Change items are not counted in the job total.
+- **Revision clouds** with the variation number are drawn around each change.
+- **More accurate walls:** a short wall at the outer corner of a building is no longer missed on drawings without a legend, and door openings are measured from wall end to wall end.
+
 ## 4.1 — 2026-12-27
 Reports a QS can hand over.
 - **Measurement sheet** (Reports › QS Reports): every quantity with page, location, number × length × width × height, deductions in red and the total. Straight-sided floors are cut into rectangles you can check by hand. The location is the room (or the rooms on both sides of a wall) and can be typed over. The lines always add up to the takeoff. In Excel with live formulas, and in PDF.
