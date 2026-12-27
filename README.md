@@ -14,6 +14,7 @@ The layout is the familiar estimating-desk arrangement: a ribbon of tools across
 
 ## Features
 
+- **Start screen and styles:** your jobs as cards with a picture of each drawing; Clean light, Graphite dark or Warm paper; a slim toolbar with the drawing tools on the sheet, or the PlanSwift-style toolbar.
 - **PlanSwift files:** open and save `.SwiftJob` jobs without losing PlanSwift data (see below).
 - **Drawings:** PDF (multi-page, vector), DXF (true scale), TIF/TIFF (multi-page, LZW and CCITT G4, reads the scan DPI), PNG, JPG, BMP.
 - **Scale:** metric presets (1:1 to 1:2500), imperial presets (decimal feet or feet-and-inches) (1/16" = 1'-0" to 1" = 100'), or **calibrate** from any known dimension (`6000` mm, `12'6"`). Apply to one page or the whole file.

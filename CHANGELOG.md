@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.0 — 2026-12-27
+A fresh look.
+- **Start screen:** TakeoffDesk opens with your jobs as cards, each with a picture of its drawing, when you last worked on it and how many pages are measured. Search, New job and Open drawings are there too. The house button brings you back to it. A short opening animation runs first.
+- **Three styles:** Clean light, Graphite dark and Warm paper. One click changes everything together. Version 5 asks for your choice the first time it opens; later: Settings › Appearance.
+- **Slim toolbar:** one low row on top, and the drawing tools in a small bar on the drawing (bottom, top or left side). **More** shows the other Home tools. Fit Page keeps the sheet clear of the bar.
+- **PlanSwift-style toolbar:** still there. Choose it on the first opening, or in Settings › Appearance › Toolbar.
+- To open the last job directly, as before: Settings › Appearance › Opening. The animation can be switched off there too.
+- The dots in the template list stand in their own column again.
+
 ## 4.3 — 2026-12-27
 Claims and scans.
 - **Progress claim** (Reports › QS Reports): type what is done to date for each item, as a percentage or a quantity, or for a whole folder. The report shows previous, this period, total to date and balance, then retention, amounts claimed before, VAT and the amount due. Each new claim starts from the last one. Variations are included. Excel with formulas, and PDF.
