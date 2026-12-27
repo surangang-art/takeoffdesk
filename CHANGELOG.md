@@ -4,6 +4,7 @@
 Claims and scans.
 - **Progress claim** (Reports › QS Reports): type what is done to date for each item, as a percentage or a quantity, or for a whole folder. The report shows previous, this period, total to date and balance, then retention, amounts claimed before, VAT and the amount due. Each new claim starts from the last one. Variations are included. Excel with formulas, and PDF.
 - **Read Scanned Text** (Auto tab): reads the text of scanned drawings on your own computer, without internet. Text that is turned or slanted is read too. After that Search, Auto Name and Auto Scale work on a scan. A large sheet takes about one minute, never more than five.
+- **Room Finishes** reads the doors from the drawing when they are not taken off yet, and says clearly when windows or doors are missing.
 - **Auto Rooms and Walls & Openings on a scan** now say clearly that they need a drawing with real lines, instead of giving a bad result.
 
 ## 4.2 — 2026-12-27
