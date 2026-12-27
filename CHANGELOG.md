@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.3 — 2026-12-27
+Claims and scans.
+- **Progress claim** (Reports › QS Reports): type what is done to date for each item, as a percentage or a quantity, or for a whole folder. The report shows previous, this period, total to date and balance, then retention, amounts claimed before, VAT and the amount due. Each new claim starts from the last one. Variations are included. Excel with formulas, and PDF.
+- **Read Scanned Text** (Auto tab): reads the text of scanned drawings on your own computer, without internet. Text that is turned or slanted is read too. After that Search, Auto Name and Auto Scale work on a scan. A large sheet takes about one minute, never more than five.
+- **Auto Rooms and Walls & Openings on a scan** now say clearly that they need a drawing with real lines, instead of giving a bad result.
+
 ## 4.2 — 2026-12-27
 Variations.
 - **Compare Revisions** is new inside. The two sheets are lined up by the texts of the plan (or by long lines), also when the new sheet has another scale or place on the paper. Walls, doors and windows are measured on both, and the ends of each change are found exactly. Green = added, red = omitted; correct them on the drawing before you accept.
